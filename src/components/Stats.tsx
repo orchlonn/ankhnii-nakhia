@@ -18,7 +18,7 @@ export default async function Stats({ className = "" }: { className?: string }) 
             style={{ "--i": i } as CSSProperties}
           >
             <dt className="mt-1.5">{t(`${key}.label`)}</dt>
-            <dd className="text-[clamp(3rem,5vw,4.75rem)] font-semibold leading-none tracking-[-0.055em] text-deep tabular-nums">
+            <dd className="text-[clamp(3rem,5vw,4.75rem)] font-semibold leading-none tracking-[-0.055em] text-deep">
               {t(`${key}.value`)}
             </dd>
           </div>

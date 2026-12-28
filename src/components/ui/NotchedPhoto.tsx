@@ -29,7 +29,7 @@ export default function NotchedPhoto({
   const left = side === "left";
 
   return (
-    <div className="relative flex flex-col-reverse gap-9 lg:grid lg:grid-cols-12 lg:items-end">
+    <div className="relative flex flex-col-reverse gap-9 lg:grid lg:grid-cols-12 lg:items-end lg:gap-0">
       <Reveal
         className={`lg:row-start-1 ${left ? "lg:col-start-5 lg:col-end-13" : "lg:col-start-1 lg:col-end-9"}`}
       >

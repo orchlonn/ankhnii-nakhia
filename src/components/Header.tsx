@@ -1,26 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import LanguageSwitcher from "./LanguageSwitcher";
+import { Logo } from "./ui/Logo";
 
-interface NavItem {
+interface NavLink {
   label: string;
   href: string;
-  children?: { label: string; href: string }[];
 }
 
-const isActive = (item: NavItem, pathname: string) =>
-  pathname === item.href || !!item.children?.some((c) => c.href === pathname);
+interface NavItem extends NavLink {
+  children?: NavLink[];
+}
 
-function DesktopDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
+const navLink =
+  "flex min-h-11 items-center rounded-full px-5 transition-colors duration-200 hover:bg-sky aria-[current=page]:bg-sky";
+
+function Submenu({ item, pathname }: { item: NavItem; pathname: string }) {
   const [open, setOpen] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const hoveredByMouse = useRef(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const t = useTranslations("controls");
 
   const cancelClose = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -28,18 +31,18 @@ function DesktopDropdown({ item, pathname }: { item: NavItem; pathname: string }
 
   useEffect(() => cancelClose, []);
 
+  const inside = item.children!.some((child) => child.href === pathname);
+
   return (
-    <div
+    <li
       className="relative"
       onPointerEnter={(e) => {
         if (e.pointerType !== "mouse") return;
-        hoveredByMouse.current = true;
         cancelClose();
         setOpen(true);
       }}
       onPointerLeave={(e) => {
         if (e.pointerType !== "mouse") return;
-        hoveredByMouse.current = false;
         // A short grace period, so a diagonal move to the panel keeps it open.
         closeTimer.current = setTimeout(() => setOpen(false), 150);
       }}
@@ -49,85 +52,47 @@ function DesktopDropdown({ item, pathname }: { item: NavItem; pathname: string }
       onKeyDown={(e) => {
         if (e.key !== "Escape" || !open) return;
         setOpen(false);
-        buttonRef.current?.focus();
+        toggle.current?.focus();
       }}
     >
-      <button
-        ref={buttonRef}
-        type="button"
-        aria-expanded={open}
-        // Hover has already opened it for a mouse; a click must not close it.
-        // Keyboard clicks have detail 0.
-        onClick={(e) =>
-          setOpen((o) => (hoveredByMouse.current && e.detail > 0 ? true : !o))
-        }
-        className="flex min-h-11 cursor-pointer items-center gap-1 px-4 font-medium text-ink"
+      <div
+        data-inside={inside}
+        className="flex rounded-full transition-colors duration-200 hover:bg-sky has-aria-[current=page]:bg-sky data-[inside=true]:bg-sky"
       >
-        <span className="link-line py-1" data-active={isActive(item, pathname)}>
+        <Link
+          href={item.href}
+          onClick={() => setOpen(false)}
+          aria-current={pathname === item.href ? "page" : undefined}
+          className="flex min-h-11 items-center rounded-s-full pl-5"
+        >
           {item.label}
-        </span>
-        <ChevronDown
-          aria-hidden
-          className={`size-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-        />
-      </button>
-
-      <div data-open={open} className="drop-panel absolute left-0 top-full z-50 pt-2">
-        <ul className="w-72 rounded-xl border border-line bg-white p-2 shadow-xl shadow-forest/10">
-          {item.children!.map((sub) => (
-            <li key={sub.href}>
-              <Link
-                href={sub.href}
-                onClick={() => setOpen(false)}
-                aria-current={pathname === sub.href ? "page" : undefined}
-                className="block rounded-lg px-4 py-3 text-ink transition-colors duration-150 hover:bg-mist aria-[current=page]:bg-mist aria-[current=page]:font-medium aria-[current=page]:text-pine"
-              >
-                {sub.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        </Link>
+        <button
+          ref={toggle}
+          type="button"
+          aria-expanded={open}
+          aria-label={`${item.label}: ${t("submenu")}`}
+          onClick={() => setOpen((o) => !o)}
+          className="grid h-11 w-10 cursor-pointer place-items-center rounded-e-full pr-1.5"
+        >
+          <ChevronDown
+            aria-hidden
+            className={`size-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          />
+        </button>
       </div>
-    </div>
-  );
-}
 
-function MobileGroup({
-  item,
-  pathname,
-  onNavigate,
-}: {
-  item: NavItem;
-  pathname: string;
-  onNavigate: () => void;
-}) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <li>
-      <button
-        type="button"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
-        className="flex min-h-14 w-full items-center justify-between text-left text-lg font-medium text-ink"
-      >
-        <span className={isActive(item, pathname) ? "text-pine" : ""}>{item.label}</span>
-        <ChevronDown
-          aria-hidden
-          className={`size-5 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-        />
-      </button>
-      <div className="collapse-rows" data-open={open}>
-        <ul>
-          {item.children!.map((sub) => (
-            <li key={sub.href}>
+      <div data-open={open} className="menu-panel absolute left-1/2 top-full w-80 -ml-40 pt-5">
+        <ul className="rounded-[2rem] bg-white p-2.5 shadow-float">
+          {item.children!.map((child) => (
+            <li key={child.href}>
               <Link
-                href={sub.href}
-                onClick={onNavigate}
-                aria-current={pathname === sub.href ? "page" : undefined}
-                className="flex min-h-12 items-center pl-4 aria-[current=page]:font-medium aria-[current=page]:text-pine"
+                href={child.href}
+                onClick={() => setOpen(false)}
+                aria-current={pathname === child.href ? "page" : undefined}
+                className={`${navLink} min-h-12`}
               >
-                {sub.label}
+                {child.label}
               </Link>
             </li>
           ))}
@@ -139,22 +104,35 @@ function MobileGroup({
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const sentinel = useRef<HTMLDivElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const t = useTranslations("header");
+  const footer = useTranslations("footer");
   const controls = useTranslations("controls");
   const pathname = usePathname();
 
+  // While the menu covers the screen, the page behind it is out of reach.
   useEffect(() => {
-    const el = sentinel.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([entry]) => setScrolled(!entry.isIntersecting));
-    io.observe(el);
-    return () => io.disconnect();
+    if (!menuOpen) return;
+    const behind = document.querySelectorAll<HTMLElement>("#main, footer");
+    behind.forEach((el) => (el.inert = true));
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      behind.forEach((el) => (el.inert = false));
+      document.documentElement.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  // Widening the window past the breakpoint puts the full navigation back.
+  useEffect(() => {
+    const wide = matchMedia("(min-width: 64rem)");
+    const close = () => setMenuOpen(false);
+    wide.addEventListener("change", close);
+    return () => wide.removeEventListener("change", close);
   }, []);
 
-  const navItems: NavItem[] = [
+  const closeMenu = () => setMenuOpen(false);
+
+  const nav: NavItem[] = [
     { label: t("nav.home"), href: "/" },
     {
       label: t("nav.about"),
@@ -182,118 +160,120 @@ export default function Header() {
         },
       ],
     },
-    { label: t("contactButton"), href: "/contact" },
   ];
 
-  const closeMenu = () => setMenuOpen(false);
+  const sheetLinks = nav.flatMap((item) => [
+    { ...item, top: true },
+    ...(item.children ?? []).map((child) => ({ ...child, top: false })),
+  ]);
 
   return (
-    <>
-      <div ref={sentinel} aria-hidden className="absolute top-0 h-2 w-px" />
+    <div
+      onKeyDown={(e) => {
+        if (e.key !== "Escape" || !menuOpen) return;
+        closeMenu();
+        menuButton.current?.focus();
+      }}
+    >
       <header
-        className="sticky top-0 z-50 bg-white"
-        onKeyDown={(e) => {
-          if (e.key !== "Escape" || !menuOpen) return;
-          closeMenu();
-          menuButton.current?.focus();
-        }}
+        className="fixed inset-x-3 top-3 z-50 mx-auto flex h-16 max-w-[87rem] items-center justify-between rounded-full bg-white pl-5 pr-2 shadow-float sm:inset-x-5 lg:inset-x-6 lg:top-5 lg:h-17 lg:pl-7 lg:pr-2.5"
+        style={{ viewTransitionName: "site-header" }}
       >
-        {/* The shadow is its own layer, so only its opacity animates. */}
-        <div
-          aria-hidden
-          className={`pointer-events-none absolute inset-0 shadow-lg shadow-forest/10 transition-opacity duration-200 ${
-            scrolled ? "opacity-100" : "opacity-0"
-          }`}
-        />
-        <div className="relative mx-auto flex h-[72px] max-w-7xl items-center justify-between bg-white px-4 sm:px-6 lg:px-8">
-          <Link href="/" onClick={closeMenu} className="shrink-0">
-            <Image
-              src="/Company Logo.png"
-              alt={t("companyName")}
-              width={1768}
-              height={410}
-              sizes="200px"
-              className="h-auto w-44 sm:w-50"
-            />
-          </Link>
+        <Link href="/" onClick={closeMenu} className="shrink-0 rounded-full">
+          <span className="sr-only">{t("companyName")}</span>
+          <Logo className="h-auto w-36 sm:w-44 lg:w-47" />
+        </Link>
 
-          <nav className="hidden items-center lg:flex">
-            {navItems.map((item) =>
+        <nav className="absolute left-1/2 hidden -translate-x-1/2 lg:block">
+          <ul className="flex items-center gap-1 font-[450] text-ink">
+            {nav.map((item) =>
               item.children ? (
-                <DesktopDropdown key={item.href} item={item} pathname={pathname} />
+                <Submenu key={item.href} item={item} pathname={pathname} />
               ) : (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={pathname === item.href ? "page" : undefined}
-                  className="flex min-h-11 items-center px-4 font-medium text-ink"
-                >
-                  <span className="link-line py-1" data-active={pathname === item.href}>
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    className={navLink}
+                  >
                     {item.label}
-                  </span>
-                </Link>
+                  </Link>
+                </li>
               )
             )}
-          </nav>
+          </ul>
+        </nav>
 
-          <div className="hidden lg:block">
-            <LanguageSwitcher />
-          </div>
-
+        <div className="flex items-center gap-1 lg:gap-2">
+          <LanguageSwitcher />
+          <Link href="/contact" className="btn btn-brand hidden min-h-12 px-6 py-0 text-base lg:flex">
+            {t("contactButton")}
+          </Link>
           <button
             ref={menuButton}
             type="button"
             aria-expanded={menuOpen}
             aria-label={menuOpen ? controls("closeMenu") : controls("openMenu")}
             onClick={() => setMenuOpen(!menuOpen)}
-            className="relative -mr-2.5 size-11 text-ink lg:hidden"
+            className="relative size-12 cursor-pointer rounded-full bg-brand text-white lg:hidden"
           >
-            {["-translate-y-[7px]", "", "translate-y-[7px]"].map((rest, i) => (
+            {["-translate-y-[5px]", "translate-y-[5px]"].map((rest, i) => (
               <span
-                key={i}
+                key={rest}
                 aria-hidden
-                className={`absolute left-2.5 top-[21px] h-0.5 w-6 rounded-full bg-current transition-[transform,opacity] duration-200 ${
-                  menuOpen ? ["rotate-45", "opacity-0", "-rotate-45"][i] : rest
+                className={`absolute left-3.5 top-[23px] h-0.5 w-5 rounded-full bg-current transition-transform duration-300 ${
+                  menuOpen ? ["rotate-45", "-rotate-45"][i] : rest
                 }`}
               />
             ))}
           </button>
         </div>
-
-        <div
-          data-open={menuOpen}
-          className="drop-panel absolute inset-x-0 top-full max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain border-t border-line bg-white px-4 pb-6 pt-2 shadow-xl shadow-forest/10 sm:px-6 lg:hidden"
-        >
-          <nav>
-            <ul className="divide-y divide-line">
-              {navItems.map((item) =>
-                item.children ? (
-                  <MobileGroup
-                    key={item.href}
-                    item={item}
-                    pathname={pathname}
-                    onNavigate={closeMenu}
-                  />
-                ) : (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={closeMenu}
-                      aria-current={pathname === item.href ? "page" : undefined}
-                      className="flex min-h-14 items-center text-lg font-medium text-ink aria-[current=page]:text-pine"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                )
-              )}
-            </ul>
-          </nav>
-          <div className="-ml-3 mt-4">
-            <LanguageSwitcher />
-          </div>
-        </div>
       </header>
-    </>
+
+      <div
+        data-open={menuOpen}
+        className="menu-sheet on-dark fixed inset-x-0 top-0 z-40 h-dvh overflow-y-auto overscroll-contain rounded-b-[2.5rem] bg-forest text-white lg:hidden"
+      >
+        <nav className="shell flex min-h-full flex-col justify-between gap-8 pb-8 pt-24">
+          <ul>
+            {sheetLinks.map((link, i) => (
+              <li key={link.href} style={{ "--i": i } as CSSProperties}>
+                <Link
+                  href={link.href}
+                  onClick={closeMenu}
+                  aria-current={pathname === link.href ? "page" : undefined}
+                  className={`flex items-center aria-[current=page]:text-sprout ${
+                    link.top
+                      ? "mt-3 min-h-12 text-[1.75rem] font-semibold tracking-[-0.025em]"
+                      : "min-h-11 text-lg text-dew"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="grid gap-3">
+            <li style={{ "--i": 8 } as CSSProperties}>
+              <Link
+                href="/contact"
+                onClick={closeMenu}
+                className="btn w-full bg-sprout font-semibold text-ink"
+              >
+                {t("contactButton")}
+              </Link>
+            </li>
+            <li className="flex justify-between" style={{ "--i": 9 } as CSSProperties}>
+              <a href="tel:+97698009898" className="flex min-h-11 items-center text-lg">
+                {footer("phone")}
+              </a>
+              <a href="tel:+97699822129" className="flex min-h-11 items-center text-lg">
+                {footer("phone2")}
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
   );
 }

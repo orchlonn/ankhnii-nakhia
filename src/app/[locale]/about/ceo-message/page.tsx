@@ -1,41 +1,43 @@
+import type { CSSProperties } from "react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import CTABanner from "@/components/CTABanner";
 import PageBanner from "@/components/PageBanner";
 import PageMain from "@/components/PageMain";
-import Reveal from "@/components/Reveal";
-import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import Reveal from "@/components/ui/Reveal";
+import { ceo } from "@/photos";
 
-export default async function CeoMessagePage() {
+export default async function CeoMessagePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale((await params).locale);
   const t = await getTranslations("about.ceoMessage");
 
   return (
     <PageMain>
-      <PageBanner title={t("title")} image="/Home/Starting photo.png" />
-      <section className="bg-white py-16 sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16 lg:px-8">
-          <Reveal variant="leaf" className="lg:sticky lg:top-26">
-            <div className="leaf relative aspect-[4/5] overflow-hidden">
-              <Image
-                src="/About Us/CEO message.png"
-                alt={t("name")}
-                fill
-                sizes="(min-width: 1280px) 460px, (min-width: 1024px) 38vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </Reveal>
+      <PageBanner title={t("title")} photo={ceo} photoAlt={t("name")} focus="50% 80%" tall />
+      <section className="shell grid gap-10 py-16 lg:grid-cols-[4fr_8fr] lg:gap-20 lg:py-28">
+        <Reveal className="order-2 lg:sticky lg:top-32 lg:order-none lg:self-start">
+          <p className="enter text-heading text-ink">{t("name")}</p>
+          <p className="enter mt-2 max-w-xs text-lg" style={{ "--i": 1 } as CSSProperties}>
+            {t("position")}
+          </p>
+        </Reveal>
+        <div>
           <Reveal>
-            <div className="max-w-prose space-y-5 text-lg leading-[1.8]">
-              <p className="font-serif text-2xl leading-relaxed text-ink">{t("p1")}</p>
-              <p>{t("p2")}</p>
-              <p>{t("p3")}</p>
-              <p>{t("p4")}</p>
-              <p>{t("p5")}</p>
-            </div>
-            <p className="mt-10 font-serif text-2xl font-semibold text-ink">{t("name")}</p>
-            <p className="mt-1">{t("position")}</p>
+            <p className="enter text-lead text-ink">{t("p1")}</p>
+          </Reveal>
+          <Reveal className="mt-10 max-w-3xl space-y-6 text-lg leading-[1.75]">
+            {(["p2", "p3", "p4", "p5"] as const).map((key, i) => (
+              <p key={key} className="enter" style={{ "--i": i } as CSSProperties}>
+                {t(key)}
+              </p>
+            ))}
           </Reveal>
         </div>
       </section>
+      <CTABanner />
     </PageMain>
   );
 }

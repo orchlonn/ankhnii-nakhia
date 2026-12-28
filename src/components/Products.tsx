@@ -1,31 +1,35 @@
+import type { CSSProperties } from "react";
 import { getTranslations } from "next-intl/server";
-import Reveal from "./Reveal";
+import { tones } from "./ui/Capsule";
+import Reveal from "./ui/Reveal";
 
 const branches = [
-  "ankhnyNakhia",
-  "azynNakhia1",
-  "azynNakhia2",
-  "shineNakhia",
-  "azKids",
-  "supply",
+  { key: "ankhnyNakhia", tone: "brand" },
+  { key: "azynNakhia1", tone: "sprout" },
+  { key: "azynNakhia2", tone: "skyDeep" },
+  { key: "shineNakhia", tone: "forest" },
+  { key: "azKids", tone: "sky" },
+  { key: "supply", tone: "brand" },
 ] as const;
 
+/** The branches, a capsule each. */
 export default async function Products() {
   const t = await getTranslations("products");
 
   return (
-    <section id="products" className="bg-white py-16 sm:py-24">
-      <Reveal
-        variant="group"
-        className="mx-auto grid max-w-7xl gap-x-10 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:gap-x-16 lg:px-8"
-      >
-        {branches.map((key) => (
-          <div key={key} className="border-t border-line py-7">
-            <h2 className="font-serif text-2xl font-semibold text-ink">{t(`${key}.name`)}</h2>
-            <p className="mt-2 leading-relaxed">{t(`${key}.desc`)}</p>
-          </div>
+    <Reveal className="shell py-16 lg:py-28">
+      <ul className="grid gap-4 lg:grid-cols-2 lg:gap-6">
+        {branches.map(({ key, tone }, i) => (
+          <li
+            key={key}
+            className={`enter grid min-h-44 content-center rounded-full px-14 py-8 lg:min-h-56 lg:px-20 ${tones[tone]}`}
+            style={{ "--i": i, "--from": i % 2 ? "6rem 0" : "-6rem 0" } as CSSProperties}
+          >
+            <h2 className="text-heading">{t(`${key}.name`)}</h2>
+            <p className="mt-2 max-w-sm text-lg leading-snug">{t(`${key}.desc`)}</p>
+          </li>
         ))}
-      </Reveal>
-    </section>
+      </ul>
+    </Reveal>
   );
 }

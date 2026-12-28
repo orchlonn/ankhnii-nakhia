@@ -1,57 +1,57 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { building, counter, healthDayPhotos, stockroom } from "@/photos";
+import Cross from "./ui/Cross";
 
-const order = (i: number) => ({ "--i": i }) as CSSProperties;
+/** "Чанар. Итгэл. Эрүүл ирээдүй." sets one word to a line, and never strands a short one. */
+function toLines(headline: string) {
+  const lines: string[] = [];
+  for (const word of headline.split(" ")) {
+    const last = lines.at(-1);
+    if (last !== undefined && last.length < 3) lines[lines.length - 1] = `${last} ${word}`;
+    else lines.push(word);
+  }
+  return lines;
+}
 
 export default async function Hero() {
   const t = await getTranslations("hero");
-  const nav = await getTranslations("header.nav");
+  const photos = await getTranslations("photos");
 
   return (
-    <section id="hero" className="overflow-hidden bg-mist">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 sm:py-14 lg:min-h-[min(calc(100svh-72px),760px)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14 lg:px-8">
-        <div>
-          <h1 className="font-serif text-[2.6rem] font-bold leading-[1.1] text-ink sm:text-6xl xl:text-7xl">
-            {t("titleHighlight")
-              .trim()
-              .split(/(?<=\.)\s+/)
-              .map((phrase, i) => (
-                <span key={phrase} className="enter-rise block" style={order(i)}>
-                  {phrase}{" "}
+    <section className="relative flex bg-sky lg:min-h-[min(100svh,64rem)]">
+      <div className="shell flex flex-col items-start gap-10 pb-12 pt-26 min-[56rem]:flex-row min-[56rem]:items-center min-[56rem]:justify-between lg:gap-6 lg:pb-5 lg:pt-28">
+        <div className="shrink-0 min-[56rem]:w-[38%]">
+          <h1 className="grid text-hero text-ink">
+            {toLines(t("titleHighlight")).map((line, i) => (
+              <span key={line} className="line-mask block">
+                <span className="block whitespace-nowrap" style={{ "--i": i } as CSSProperties}>
+                  {line}{" "}
                 </span>
-              ))}
+              </span>
+            ))}
           </h1>
-          <p
-            className="enter-rise mt-6 max-w-md text-lg leading-relaxed sm:text-xl"
-            style={order(3)}
-          >
-            {t("titleLine1")}
-          </p>
-          <div
-            className="enter-rise mt-9 flex flex-col gap-3 sm:flex-row"
-            style={order(4)}
-          >
-            <Link href="/contact" className="btn btn-primary">
+          <div className="arrive [--delay:450ms]">
+            <p className="mt-5 max-w-sm text-lg leading-normal text-ink sm:text-xl lg:mt-7">
+              {t("titleLine1")}
+            </p>
+            <Link href="/contact" className="btn btn-brand mt-7 lg:mt-8">
               {t("contactButton")}
-            </Link>
-            <Link href="/services" className="btn btn-quiet">
-              {nav("services")}
+              <ArrowRight aria-hidden className="arrow size-5" />
             </Link>
           </div>
         </div>
-
-        <div className="leaf enter-unfurl relative aspect-[4/3] overflow-hidden lg:aspect-[5/4]">
-          <Image
-            src="/Home/Starting photo.png"
-            alt=""
-            fill
-            preload
-            sizes="(min-width: 1280px) 660px, (min-width: 1024px) 52vw, 100vw"
-            className="object-cover object-[30%_50%]"
-          />
-        </div>
+        <Cross
+          className="w-full max-w-[34rem] self-center min-[56rem]:w-[min(56%,calc(100svh-9.25rem),54rem)] min-[56rem]:max-w-none"
+          photos={{
+            top: { photo: building, alt: photos("building"), focus: "22% 0" },
+            right: { photo: stockroom, alt: photos("stockroom"), focus: "75% 0" },
+            bottom: { photo: healthDayPhotos[2], alt: photos("healthDay"), focus: "50% 60%" },
+            left: { photo: counter, alt: photos("counter"), focus: "55% 0" },
+          }}
+        />
       </div>
     </section>
   );

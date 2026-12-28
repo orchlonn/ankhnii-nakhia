@@ -1,58 +1,49 @@
+import type { CSSProperties } from "react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import Achievements from "@/components/Achievements";
+import CTABanner from "@/components/CTABanner";
+import Highlights from "@/components/Highlights";
 import PageBanner from "@/components/PageBanner";
 import PageMain from "@/components/PageMain";
-import Achievements from "@/components/Achievements";
-import Highlights from "@/components/Highlights";
-import Reveal from "@/components/Reveal";
-import Stats from "@/components/Stats";
-import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import StatPills from "@/components/StatPills";
+import PhotoStrip from "@/components/ui/PhotoStrip";
+import Reveal from "@/components/ui/Reveal";
+import { companyPhotos } from "@/photos";
 
-const photos = [
-  "/About Us/About the company/Company introduction photo -1.JPG",
-  "/About Us/About the company/Company introduction photo -2.jpg",
-  "/About Us/About the company/Company introduction photo -4.JPG",
-  "/About Us/About the company/Company introduction photo -5.JPG",
-];
-
-export default async function CompanyPage() {
+export default async function CompanyPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale);
   const t = await getTranslations("about");
+  const controls = await getTranslations("controls");
 
   return (
     <PageMain>
-      <PageBanner title={t("history.title")} image="/Home/Starting photo.png" />
-      <section className="bg-white pt-16 sm:pt-24">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16 lg:px-8">
-          <Reveal>
-            <div className="max-w-prose space-y-5 text-lg leading-[1.8]">
-              <p className="font-serif text-2xl leading-relaxed text-ink">{t("history.p1")}</p>
-              <p>{t("history.p2")}</p>
-              <p>{t("history.p3")}</p>
-              <p>{t("history.p4")}</p>
-            </div>
-          </Reveal>
-          <Highlights />
-        </div>
-      </section>
-      <Stats />
-      <section className="bg-mist py-14 sm:py-20">
-        <Reveal
-          variant="group"
-          className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 sm:gap-6 sm:px-6 lg:grid-cols-4 lg:px-8"
-        >
-          {photos.map((src, i) => (
-            <div key={src} className="leaf-sm relative aspect-[4/3] overflow-hidden">
-              <Image
-                src={src}
-                alt={`${t("history.title")} ${i + 1}`}
-                fill
-                sizes="(min-width: 1280px) 290px, (min-width: 1024px) 24vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-          ))}
+      <PageBanner title={t("history.title")} photo={companyPhotos[0]} focus="50% 55%" />
+      <section className="shell py-16 lg:py-28">
+        <Reveal className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:gap-20">
+          <p className="enter text-lead text-ink">{t("history.p1")}</p>
+          <div className="enter prose-text space-y-5" style={{ "--i": 1 } as CSSProperties}>
+            <p>{t("history.p2")}</p>
+            <p>{t("history.p3")}</p>
+            <p>{t("history.p4")}</p>
+          </div>
         </Reveal>
+        <div className="mt-14 lg:mt-24">
+          <StatPills inRow />
+        </div>
+        <Highlights className="mt-14 lg:mt-24" />
       </section>
+      <Reveal>
+        <div className="enter">
+          <PhotoStrip
+            photos={companyPhotos}
+            label={t("history.title")}
+            previousLabel={controls("previous")}
+            nextLabel={controls("next")}
+          />
+        </div>
+      </Reveal>
       <Achievements />
+      <CTABanner />
     </PageMain>
   );
 }

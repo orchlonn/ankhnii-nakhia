@@ -1,47 +1,64 @@
+import type { CSSProperties } from "react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import CTABanner from "@/components/CTABanner";
 import PageBanner from "@/components/PageBanner";
 import PageMain from "@/components/PageMain";
-import ImageCarousel from "@/components/ImageCarousel";
-import PhotoText from "@/components/PhotoText";
-import { getTranslations } from "next-intl/server";
+import PhotoStrip from "@/components/ui/PhotoStrip";
+import Reveal from "@/components/ui/Reveal";
+import { conferencePhotos, healthDayPhotos, paradePhotos } from "@/photos";
 
-const section1Images = [1, 2, 4, 5, 6, 7, 8].map(
-  (n) => `/About Us/Social responsibility/Paragraph 1 -${n}.JPG`
-);
+const chapters = [
+  { text: ["p1", "p1b"], photos: conferencePhotos },
+  { text: ["p2"], photos: healthDayPhotos },
+  { text: ["p3"], photos: paradePhotos },
+] as const;
 
-const section2Images = Array.from({ length: 6 }, (_, i) =>
-  `/About Us/Social responsibility/Paragraph 2 -${i + 1}.JPG`
-);
-
-const section3Images = [
-  "/About Us/Social responsibility/Paragraph 3 -1 .JPG",
-  "/About Us/Social responsibility/Paragraph 3 -2.JPG",
-];
-
-export default async function SocialResponsibilityPage() {
+export default async function SocialResponsibilityPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale((await params).locale);
   const t = await getTranslations("about.socialResponsibility");
+  const controls = await getTranslations("controls");
+  const photos = await getTranslations("photos");
 
   return (
     <PageMain>
       <PageBanner
         title={t("title")}
-        image="/About Us/Social responsibility/Paragraph 2 -1.JPG"
+        photo={healthDayPhotos[0]}
+        photoAlt={photos("healthDay")}
+        focus="50% 60%"
       />
-      <PhotoText media={<ImageCarousel images={section1Images} alt={t("title")} />}>
-        <div className="max-w-prose space-y-5 text-lg leading-[1.8]">
-          <p>{t("p1")}</p>
-          <p>{t("p1b")}</p>
-        </div>
-      </PhotoText>
-      <PhotoText
-        flip
-        tone="mist"
-        media={<ImageCarousel images={section2Images} alt={t("title")} />}
-      >
-        <p className="max-w-prose text-lg leading-[1.8]">{t("p2")}</p>
-      </PhotoText>
-      <PhotoText media={<ImageCarousel images={section3Images} alt={t("title")} />}>
-        <p className="max-w-prose text-lg leading-[1.8]">{t("p3")}</p>
-      </PhotoText>
+      <div className="space-y-20 py-16 lg:space-y-32 lg:py-28">
+        {chapters.map(({ text, photos }) => (
+          <section key={text[0]}>
+            <Reveal className="shell grid gap-6 lg:grid-cols-[7fr_5fr] lg:gap-20">
+              {text.map((key, i) => (
+                <p
+                  key={key}
+                  className={`enter ${i ? "prose-text" : "text-intro text-ink"}`}
+                  style={{ "--i": i } as CSSProperties}
+                >
+                  {t(key)}
+                </p>
+              ))}
+            </Reveal>
+            <Reveal className="mt-10 lg:mt-14">
+              <div className="enter">
+                <PhotoStrip
+                  photos={[...photos]}
+                  label={t("title")}
+                  previousLabel={controls("previous")}
+                  nextLabel={controls("next")}
+                />
+              </div>
+            </Reveal>
+          </section>
+        ))}
+      </div>
+      <CTABanner />
     </PageMain>
   );
 }

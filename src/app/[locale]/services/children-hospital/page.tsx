@@ -1,24 +1,22 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import ServiceDetail from "@/components/ServiceDetail";
-import { getTranslations } from "next-intl/server";
+import { hospitalPhotos } from "@/photos";
 
-const images = [
-  "/Our services/hospital/Childrens hospital-1.jpg",
-  "/Our services/hospital/Childrens hospital-2.jpg",
-  "/Our services/hospital/Childrens hospital-3.jpg",
-];
-
-export default async function ChildrenHospitalPage() {
-  const t = await getTranslations("services");
+export default async function ChildrenHospitalPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale((await params).locale);
+  const t = await getTranslations("services.childrenHospitalPage");
 
   return (
     <ServiceDetail
-      title={t("childrenHospital.title")}
-      heading={t("childrenHospitalPage.heading")}
-      images={images}
-    >
-      <p>{t("childrenHospitalPage.p1")}</p>
-      <p>{t("childrenHospitalPage.p2")}</p>
-      <p>{t("childrenHospitalPage.p3")}</p>
-    </ServiceDetail>
+      service="childrenHospital"
+      heading={t("heading")}
+      text={[t("p1"), t("p2"), t("p3")]}
+      photos={hospitalPhotos}
+      photoHeight="13rem"
+    />
   );
 }

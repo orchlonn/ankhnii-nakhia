@@ -1,6 +1,8 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import Reveal from "./Reveal";
+import { awards } from "@/photos";
+import Reveal from "./ui/Reveal";
 
 const years = ["2009", "2013", "2015", "2017", "2021", "2023"] as const;
 
@@ -8,36 +10,34 @@ export default async function Achievements() {
   const t = await getTranslations("about.timeline");
 
   return (
-    <section className="bg-white py-16 sm:py-24">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16 lg:px-8">
-        <Reveal variant="leaf">
-          <div className="leaf relative aspect-[4/3] overflow-hidden lg:aspect-[4/5]">
-            <Image
-              src="/About Us/About the company/Our achievements.jpg"
-              alt={t("title")}
-              fill
-              sizes="(min-width: 1280px) 460px, (min-width: 1024px) 38vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-        </Reveal>
-        <div>
-          <h2 className="font-serif text-3xl font-bold text-ink sm:text-4xl">{t("title")}</h2>
-          <Reveal variant="group" className="mt-8">
-            {years.map((year) => (
-              <div
-                key={year}
-                className="grid grid-cols-[4.5rem_1fr] items-baseline gap-4 border-b border-line py-4 last:border-0 sm:grid-cols-[6rem_1fr]"
-              >
-                <span className="font-serif text-2xl font-semibold text-pine lining-nums">
-                  {year}
-                </span>
-                <p className="text-lg text-ink">{t(`y${year}`)}</p>
-              </div>
-            ))}
-          </Reveal>
+    <section className="shell grid items-center gap-12 py-16 lg:grid-cols-[5fr_7fr] lg:gap-24 lg:py-28">
+      <Reveal className="mx-auto w-full max-w-md">
+        <div className="enter relative aspect-[4/6.4] overflow-hidden rounded-full max-sm:mx-8">
+          <Image
+            src={awards}
+            alt={t("title")}
+            fill
+            placeholder="blur"
+            sizes="(min-width: 64rem) 30vw, 90vw"
+            className="object-cover"
+          />
         </div>
-      </div>
+      </Reveal>
+      <Reveal>
+        <h2 className="enter text-title text-ink">{t("title")}</h2>
+        <ol className="mt-6 lg:mt-10">
+          {years.map((year, i) => (
+            <li
+              key={year}
+              className="enter grid grid-cols-[6.5rem_1fr] items-baseline gap-4 border-t border-line py-4 sm:grid-cols-[10rem_1fr] lg:py-5"
+              style={{ "--i": i + 1 } as CSSProperties}
+            >
+              <span className="text-heading text-brand">{year}</span>
+              <span className="text-lg leading-snug text-ink">{t(`y${year}`)}</span>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
     </section>
   );
 }

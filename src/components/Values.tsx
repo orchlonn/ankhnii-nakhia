@@ -1,30 +1,42 @@
-import { BadgeCheck, Tag, Truck } from "lucide-react";
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import Reveal from "./Reveal";
+import { counter } from "@/photos";
+import Reveal from "./ui/Reveal";
 
+const keys = ["quality", "affordability", "reliability"] as const;
+
+/** Three promises beside a photo that stays while they pass, each lit in turn. */
 export default async function Values() {
   const t = await getTranslations("values");
-
-  const values = [
-    { icon: BadgeCheck, title: t("quality.title"), desc: t("quality.desc") },
-    { icon: Tag, title: t("affordability.title"), desc: t("affordability.desc") },
-    { icon: Truck, title: t("reliability.title"), desc: t("reliability.desc") },
-  ];
+  const photos = await getTranslations("photos");
 
   return (
-    <section className="on-dark bg-forest py-16 text-white sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal variant="group" className="grid gap-12 md:grid-cols-3 md:gap-10 lg:gap-16">
-          {values.map((item) => (
-            <div key={item.title}>
-              <item.icon className="size-9 text-leaf-soft" strokeWidth={1.5} aria-hidden />
-              <h2 className="mt-5 font-serif text-2xl font-semibold leading-snug">
-                {item.title}
-              </h2>
-              <p className="mt-3 leading-relaxed text-white/80">{item.desc}</p>
-            </div>
-          ))}
+    <section className="on-dark bg-forest text-white">
+      <div className="shell grid gap-14 py-20 lg:grid-cols-[5fr_7fr] lg:gap-24 lg:py-28">
+        <Reveal className="lg:sticky lg:top-28 lg:self-start">
+          <div className="enter relative h-[26rem] overflow-hidden rounded-full max-sm:mx-6 lg:h-[min(45rem,calc(100svh-9rem))]">
+            <Image
+              src={counter}
+              alt={photos("counter")}
+              fill
+              placeholder="blur"
+              sizes="(min-width: 64rem) 75vw, 170vw"
+              className="object-cover object-[48%_0]"
+            />
+          </div>
         </Reveal>
+        <div className="flex flex-col gap-14 lg:gap-0 lg:py-[6vh]">
+          {keys.map((key) => (
+            <Reveal key={key} className="lg:grid lg:min-h-[52vh] lg:content-center">
+              <div className="enter">
+                <div className="focus-line">
+                  <h2 className="text-title">{t(`${key}.title`)}</h2>
+                  <p className="prose-text mt-5 text-dew">{t(`${key}.desc`)}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

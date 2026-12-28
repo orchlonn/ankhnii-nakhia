@@ -1,9 +1,11 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import HR from "@/components/HR";
 import PageBanner from "@/components/PageBanner";
 import PageMain from "@/components/PageMain";
-import { getTranslations } from "next-intl/server";
+import { companyPhotos } from "@/photos";
 
-export default async function HRPage() {
+export default async function HRPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale);
   const t = await getTranslations("hr");
 
   return (
@@ -11,7 +13,8 @@ export default async function HRPage() {
       <PageBanner
         title={`${t("heroTitle")} ${t("heroHighlight")}`}
         subtitle={t("heroDescription")}
-        image="/About Us/About the company/Company introduction photo -4.JPG"
+        photo={companyPhotos[1]}
+        focus="50% 55%"
       />
       <HR />
     </PageMain>

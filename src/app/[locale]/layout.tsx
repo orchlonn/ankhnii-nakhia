@@ -1,26 +1,18 @@
 import type { Metadata } from "next";
-import { Playfair, Roboto } from "next/font/google";
+import { Geologica } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "../globals.css";
 
-// Mongolian Ө and Ү live in the cyrillic-ext subset. Playfair has it; the older
-// Playfair Display does not, and mixed in letters from a fallback font.
-const roboto = Roboto({
+// Mongolian Ө and Ү live in the cyrillic-ext subset, which many families lack.
+const geologica = Geologica({
   variable: "--ff-sans",
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
   weight: "variable",
-});
-
-const playfair = Playfair({
-  variable: "--ff-serif",
-  subsets: ["latin", "cyrillic", "cyrillic-ext"],
-  weight: "variable",
-  axes: ["opsz"],
 });
 
 export function generateStaticParams() {
@@ -63,20 +55,15 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   setRequestLocale(locale);
 
-  const messages = await getMessages();
   const t = await getTranslations("controls");
 
   return (
-    <html
-      lang={locale}
-      data-scroll-behavior="smooth"
-      className={`${playfair.variable} ${roboto.variable}`}
-    >
+    <html lang={locale} className={geologica.variable}>
       <body className="antialiased">
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider>
           <a
             href="#main"
-            className="btn btn-primary fixed left-4 top-3 z-[60] -translate-y-20 focus:translate-y-0"
+            className="btn btn-brand fixed left-4 top-4 z-60 -translate-y-24 focus:translate-y-0"
           >
             {t("skipToContent")}
           </a>

@@ -1,361 +1,610 @@
 @import "tailwindcss";
 
-:root {
-  /* Greens come from the logo; "leaf" is the existing brand teal. */
-  --leaf: #00ac94;
-  --leaf-soft: #8fdccf;
-  --pine: #006b5c;
-  --pine-dark: #00564a;
-  --forest: #06382f;
-  --mist: #edf6f3;
-  --line: #d5e5df;
-  --ink: #12302a;
-  --body: #45605a;
+/*
+ * Colours and shapes come from the company logo: its two greens, the sky behind
+ * it on the building, and its rounded arms, which read as medicine capsules.
+ */
+@theme {
+  --color-brand: #0a7937;
+  --color-brand-dark: #07602b;
+  --color-sprout: #2be477;
+  --color-forest: #04381b;
+  --color-sky: #e3f0fb;
+  --color-sky-deep: #cbe3f6;
+  --color-ink: #0a2416;
+  --color-body: #40584a;
+  --color-dew: #cfe3d6;
+  --color-line: #d5e3da;
 
-  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  --text-hero: clamp(3.5rem, 6.4vw, 7rem);
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.035em;
+  --text-hero--font-weight: 600;
+  --text-banner: clamp(2.5rem, 5.2vw, 5.25rem);
+  --text-banner--line-height: 1.04;
+  --text-banner--letter-spacing: -0.03em;
+  --text-banner--font-weight: 600;
+  --text-title: clamp(2.125rem, 4.2vw, 3.75rem);
+  --text-title--line-height: 1.06;
+  --text-title--letter-spacing: -0.03em;
+  --text-title--font-weight: 600;
+  --text-heading: clamp(1.625rem, 2.9vw, 2.625rem);
+  --text-heading--line-height: 1.1;
+  --text-heading--letter-spacing: -0.025em;
+  --text-heading--font-weight: 600;
+  --text-lead: clamp(1.25rem, 2.3vw, 2rem);
+  --text-lead--line-height: 1.38;
+  --text-lead--letter-spacing: -0.015em;
+  --text-lead--font-weight: 450;
+
+  --text-intro: clamp(1.25rem, 1.75vw, 1.5rem);
+  --text-intro--line-height: 1.55;
+  --text-intro--letter-spacing: -0.008em;
+  --text-intro--font-weight: 400;
+
+  --shadow-float: 0 0.5rem 2rem rgb(4 56 27 / 0.1);
+
+  /* Starts fast and settles for a long time. Everything that travels uses it. */
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --color-leaf: var(--leaf);
-  --color-leaf-soft: var(--leaf-soft);
-  --color-pine: var(--pine);
-  --color-pine-dark: var(--pine-dark);
-  --color-forest: var(--forest);
-  --color-mist: var(--mist);
-  --color-line: var(--line);
-  --color-ink: var(--ink);
-  --color-body: var(--body);
-  --font-sans: var(--ff-sans), Arial, Helvetica, sans-serif;
-  --font-serif: var(--ff-serif), Georgia, serif;
-  --ease-out: var(--ease-out-strong);
-  --ease-in-out: var(--ease-in-out-strong);
+  --font-sans: var(--ff-sans), system-ui, sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+:root {
+  --gutter: clamp(1.25rem, 4.45vw, 4rem);
 }
 
-body {
-  background: #fff;
-  color: var(--body);
-  font-family: var(--font-sans);
+@layer base {
+  /* No background here: pages carry their own, so one can fade into the next. */
+  html {
+    color: var(--color-body);
+    font-weight: 350;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-sprout);
+  }
 }
 
-:focus-visible {
-  outline: 2px solid var(--pine);
-  outline-offset: 3px;
+/* Page width and side margins. */
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 90rem;
+  padding-inline: var(--gutter);
 }
 
-.on-dark :focus-visible {
-  outline-color: #fff;
+/* Long text. */
+@utility prose-text {
+  max-width: 40rem;
+  font-size: 1.125rem;
+  line-height: 1.7;
 }
 
 @layer components {
-  /* The leaf in the logo: two opposite corners open wide, two stay tight. */
-  .leaf {
-    --leaf-wide: clamp(3rem, 9vw, 7rem);
-    border-radius: var(--leaf-wide) 0.5rem var(--leaf-wide) 0.5rem;
-  }
-
-  .leaf-sm {
-    --leaf-wide: 2.25rem;
-    border-radius: var(--leaf-wide) 0.375rem var(--leaf-wide) 0.375rem;
-  }
-
   .btn {
     display: inline-flex;
-    min-height: 3rem;
+    min-height: 3.5rem;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.75rem;
+    border-radius: 999px;
     padding: 0.75rem 1.75rem;
-    border-radius: 1.5rem 0.375rem 1.5rem 0.375rem;
+    font-size: 1.0625rem;
     font-weight: 500;
+    cursor: pointer;
     transition:
-      background-color 180ms var(--ease-out-strong),
-      color 180ms var(--ease-out-strong),
-      transform 140ms var(--ease-out-strong);
-  }
+      background-color 200ms ease-out,
+      transform 200ms ease-out;
 
-  .btn:active {
-    transform: scale(0.97);
-  }
-
-  .btn-primary {
-    background: var(--pine);
-    color: #fff;
-  }
-
-  .btn-quiet {
-    color: var(--pine);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pine) 40%, transparent);
-  }
-
-  .btn-light {
-    background: #fff;
-    color: var(--pine);
-  }
-
-  @media (hover: hover) {
-    .btn-primary:hover {
-      background: var(--pine-dark);
+    &:active {
+      transform: scale(0.97);
     }
 
-    .btn-quiet:hover,
-    .btn-light:hover {
-      background: var(--mist);
+    & .arrow {
+      transition: transform 350ms var(--ease-settle);
+    }
+
+    @media (hover: hover) {
+      &:hover .arrow {
+        transform: translateX(0.3rem);
+      }
+    }
+  }
+
+  .btn-brand {
+    background: var(--color-brand);
+    color: white;
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--color-brand-dark);
+      }
+    }
+  }
+
+  .btn-sky {
+    background: var(--color-sky);
+    color: var(--color-ink);
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--color-sky-deep);
+      }
+    }
+  }
+
+  .btn-white {
+    background: white;
+    color: var(--color-ink);
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--color-sky);
+      }
     }
   }
 
   .field {
+    display: block;
     width: 100%;
-    min-height: 2.875rem;
-    padding: 0.625rem 1rem;
-    border: 1px solid #7f9b93;
-    border-radius: 0.5rem;
-    background: #fff;
-    color: var(--ink);
-    /* 16px keeps iOS from zooming the page when a field is focused. */
-    font-size: 1rem;
+    min-height: 3.5rem;
+    border: 1px solid #7f9489;
+    border-radius: 1.75rem;
+    background: white;
+    padding: 0.875rem 1.5rem;
+    color: var(--color-ink);
+    transition: border-color 150ms ease-out;
+
+    &::placeholder {
+      color: #62766b;
+    }
+
+    &:focus {
+      border-color: var(--color-brand);
+      outline: 2px solid var(--color-brand);
+      outline-offset: 0;
+    }
+  }
+
+  /* Desktop submenu. */
+  .menu-panel {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.5rem);
     transition:
-      border-color 150ms var(--ease-out-strong),
-      box-shadow 150ms var(--ease-out-strong);
+      opacity 140ms ease-out,
+      transform 140ms ease-out,
+      visibility 0s 140ms;
+
+    &[data-open="true"] {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 200ms ease-out,
+        transform 350ms var(--ease-settle),
+        visibility 0s;
+    }
   }
 
-  .field::placeholder {
-    color: #67807a;
+  /* Full-screen menu on small screens. */
+  .menu-sheet {
+    visibility: hidden;
+    transform: translateY(-101%);
+    transition:
+      transform 450ms cubic-bezier(0.6, 0, 0.2, 1),
+      visibility 0s 450ms;
+
+    & li {
+      opacity: 0;
+      transform: translateY(1.5rem);
+      transition:
+        opacity 200ms ease-out,
+        transform 200ms ease-out;
+    }
+
+    &[data-open="true"] {
+      visibility: visible;
+      transform: none;
+      transition:
+        transform 600ms var(--ease-settle),
+        visibility 0s;
+
+      & li {
+        opacity: 1;
+        transform: none;
+        transition:
+          opacity 400ms ease-out calc(120ms + var(--i, 0) * 35ms),
+          transform 700ms var(--ease-settle) calc(120ms + var(--i, 0) * 35ms);
+      }
+    }
   }
 
-  .field:focus {
-    outline: none;
-    border-color: var(--pine);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--leaf) 28%, transparent);
+  /* A capsule in two halves. They ease apart when it is pointed at. */
+  .capsule-half {
+    transition: transform 500ms var(--ease-settle);
+  }
+
+  @media (hover: hover) {
+    .capsule:hover > .capsule-start {
+      transform: translate(var(--part-x, 0), var(--part-y, 0));
+    }
+
+    .capsule:hover > .capsule-end {
+      transform: translate(calc(var(--part-x, 0) * -1), calc(var(--part-y, 0) * -1));
+    }
+
+    .capsule:hover .capsule-arrow {
+      transform: scale(1.12);
+    }
+  }
+
+  .capsule-arrow {
+    transition: transform 500ms var(--ease-settle);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    min-width: 200%;
+    animation: marquee var(--duration, 60s) linear infinite;
+
+    & > * {
+      min-width: 50%;
+    }
+  }
+
+  .marquee[data-paused="true"] .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .marquee-reverse .marquee-track {
+    animation-direction: reverse;
+  }
+
+  @media (hover: hover) {
+    .marquee:hover .marquee-track {
+      animation-play-state: paused;
+    }
+  }
+
+  .strip {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
 }
 
-/* Links that draw an underline on hover, and keep it on the current page. */
-.link-line {
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
-  transition: background-size 220ms var(--ease-out-strong);
-}
-
-.link-line[aria-current="page"],
-.link-line[data-active="true"] {
-  background-size: 100% 2px;
-}
-
-@media (hover: hover) {
-  .link-line:hover,
-  .group:hover .link-line {
-    background-size: 100% 2px;
-  }
-}
-
-/* Expand and collapse without a measured height. */
-.collapse-rows {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  transition:
-    grid-template-rows 240ms var(--ease-out-strong),
-    visibility 240ms;
-}
-
-.collapse-rows[data-open="true"] {
-  grid-template-rows: 1fr;
-  visibility: visible;
-}
-
-.collapse-rows > * {
-  min-height: 0;
-  overflow: hidden;
-}
-
-/* Panels that fade and drop into place from the header. */
-.drop-panel {
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(-8px);
-  transition:
-    opacity 150ms var(--ease-out-strong),
-    transform 150ms var(--ease-out-strong),
-    visibility 150ms;
-}
-
-.drop-panel[data-open="true"] {
-  visibility: visible;
-  opacity: 1;
-  transform: none;
-  transition-duration: 200ms;
-}
-
-/* Endless strip. Each copy carries its own trailing gap, so -50% lands exactly
-   on the start of the second copy and the loop has no jump. */
 @keyframes marquee {
   to {
     transform: translateX(-50%);
   }
 }
 
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee var(--marquee-duration, 60s) linear infinite;
-}
+/*
+ * Motion. Everything here moves with transform and opacity alone, so the
+ * browser can run it on the graphics card and scrolling never waits for it.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /*
+   * Scroll reveals. Reveal.tsx sets data-in on the wrapper once it is on screen
+   * and its photos are ready; each .enter inside then travels home. --from is
+   * where it starts, --i its place in the queue.
+   */
+  .enter {
+    transition:
+      opacity 700ms ease-out calc(var(--i, 0) * 90ms),
+      translate 1100ms var(--ease-settle) calc(var(--i, 0) * 90ms),
+      rotate 1100ms var(--ease-settle) calc(var(--i, 0) * 90ms);
+  }
 
-.marquee[data-paused="true"] .marquee-track,
-.marquee-track:focus-within {
-  animation-play-state: paused;
-}
+  [data-reveal]:not([data-in]) .enter,
+  .enter[data-reveal]:not([data-in]) {
+    opacity: 0;
+    translate: var(--from, 0 3rem);
+    rotate: var(--turn, 0deg);
+  }
 
-@media (hover: hover) {
-  .marquee-track:hover {
-    animation-play-state: paused;
+  /* Keeps its own hover movement alongside the entrance. */
+  .enter.capsule-half {
+    transition:
+      opacity 700ms ease-out calc(var(--i, 0) * 90ms),
+      translate 1200ms var(--ease-settle) calc(var(--i, 0) * 90ms),
+      transform 500ms var(--ease-settle);
+  }
+
+  /*
+   * A tablet rolls in: half a turn covers half its circumference, which is
+   * pi / 2 of its width.
+   */
+  .roll {
+    --from: 157% 0;
+    --turn: 180deg;
+  }
+
+  .roll.enter {
+    transition-duration: 500ms, 1400ms, 1400ms;
+  }
+
+  /* First screen of a page. Plain keyframes, so it does not wait for scripts. */
+  .line-mask {
+    overflow: clip;
+    padding-block: 0.16em;
+    margin-block: -0.16em;
+  }
+
+  .line-mask > * {
+    animation: rise-line 1100ms var(--ease-settle) calc(var(--delay, 0ms) + var(--i, 0) * 80ms) both;
+  }
+
+  .arrive {
+    animation: arrive 1000ms var(--ease-settle) calc(var(--delay, 0ms) + var(--i, 0) * 80ms) both;
+  }
+
+  .slide-home {
+    animation: slide-home 1200ms var(--ease-settle) both;
+  }
+
+  .settle {
+    animation: settle 1600ms var(--ease-settle) both;
+  }
+
+  /* The cross: the centre lands, then the arms push out from behind it. */
+  .cross-centre {
+    animation: cross-centre 700ms var(--ease-settle) both;
+  }
+
+  .cross-arm {
+    animation: cross-arm 1100ms var(--ease-settle) calc(280ms + var(--i, 0) * 70ms) both;
+  }
+
+  .leaf-left,
+  .leaf-right {
+    animation: unfurl 1100ms var(--ease-settle) both;
+  }
+
+  .leaf-left {
+    --turn: 50deg;
+    transform-origin: 47% 69%;
+    animation-delay: 420ms;
+  }
+
+  .leaf-right {
+    --turn: -50deg;
+    transform-origin: 38% 95%;
+    animation-delay: 520ms;
+  }
+
+  /* Tied to the scroll position, where the browser can do that by itself. */
+  @supports (animation-timeline: view()) {
+    .cross-arm {
+      animation:
+        cross-arm 1100ms var(--ease-settle) calc(280ms + var(--i, 0) * 70ms) both,
+        cross-drift linear both;
+      animation-timeline: auto, scroll();
+      animation-range: normal, 0 100svh;
+    }
+
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+
+    .surface {
+      animation: surface linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    @media (min-width: 64rem) {
+      .focus-line {
+        animation: focus-line linear both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 100%;
+      }
+    }
   }
 }
 
-/* Counting numbers, drawn by CSS so React does not render on every step. */
-@property --n {
-  syntax: "<integer>";
-  inherits: false;
-  initial-value: 0;
+@keyframes rise-line {
+  from {
+    transform: translateY(125%);
+  }
 }
 
-.count::after {
-  --n: var(--to);
-  counter-reset: n var(--n);
-  content: counter(n) attr(data-suffix);
-  font-variant-numeric: lining-nums;
-}
-
-@keyframes page-enter {
+@keyframes arrive {
   from {
     opacity: 0;
+    transform: translateY(2rem);
   }
 }
 
-@keyframes rise {
+@keyframes slide-home {
   from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-}
-
-/* The brand name means "first bud": photos open from a small closed leaf. */
-@keyframes unfurl {
-  from {
-    clip-path: inset(24% 30% 24% 30% round 50% 0 50% 0);
-  }
-  to {
-    clip-path: inset(0 round var(--leaf-wide) 0.5rem var(--leaf-wide) 0.5rem);
+    transform: translateX(100%);
   }
 }
 
 @keyframes settle {
   from {
-    transform: scale(1.14);
+    transform: scale(1.18);
   }
 }
 
-@media screen and (prefers-reduced-motion: no-preference) {
-  .page-enter {
-    animation: page-enter 280ms var(--ease-out-strong);
-  }
-
-  .enter-rise {
-    animation: rise 700ms var(--ease-out-strong) backwards;
-    animation-delay: calc(var(--i, 0) * 80ms);
-  }
-
-  .enter-unfurl {
-    animation: unfurl 1100ms var(--ease-in-out-strong) backwards;
-  }
-
-  .enter-unfurl img {
-    animation: settle 1500ms var(--ease-out-strong) backwards;
+@keyframes cross-centre {
+  from {
+    transform: scale(0);
   }
 }
 
-/* Scroll reveals. Content is only hidden when a script is there to show it, so
-   it stays visible without JavaScript, in print and with reduced motion. */
-@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  [data-reveal="rise"],
-  [data-reveal="group"] > * {
-    transition:
-      opacity 600ms var(--ease-out-strong),
-      transform 600ms var(--ease-out-strong);
-  }
-
-  [data-reveal="rise"]:not([data-in]),
-  [data-reveal="group"]:not([data-in]) > * {
+@keyframes cross-arm {
+  from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translate(var(--tuck));
   }
 
-  [data-reveal="group"] > :nth-child(2) { transition-delay: 70ms; }
-  [data-reveal="group"] > :nth-child(3) { transition-delay: 140ms; }
-  [data-reveal="group"] > :nth-child(4) { transition-delay: 210ms; }
-  [data-reveal="group"] > :nth-child(5) { transition-delay: 280ms; }
-  [data-reveal="group"] > :nth-child(n + 6) { transition-delay: 350ms; }
+  8% {
+    opacity: 1;
+  }
+}
 
-  [data-reveal="leaf"]:not([data-in]) > * {
-    clip-path: inset(24% 30% 24% 30% round 50% 0 50% 0);
+@keyframes cross-drift {
+  to {
+    translate: var(--drift);
+  }
+}
+
+@keyframes unfurl {
+  from {
+    transform: scale(0) rotate(var(--turn));
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(-7%);
   }
 
-  [data-reveal="leaf"][data-in] > * {
-    animation: unfurl 900ms var(--ease-in-out-strong);
+  to {
+    transform: translateY(7%);
+  }
+}
+
+@keyframes surface {
+  from {
+    transform: translateY(45%);
+  }
+}
+
+@keyframes focus-line {
+  0%,
+  22% {
+    opacity: 0.6;
   }
 
-  [data-reveal] .count::after {
-    transition: --n 1400ms var(--ease-out-strong) 150ms;
+  42%,
+  62% {
+    opacity: 1;
   }
 
-  [data-reveal]:not([data-in]) .count::after {
-    --n: 0;
+  85%,
+  100% {
+    opacity: 0.6;
+  }
+}
+
+/*
+ * Moving between pages. The old page fades out to sky and the new one fades in
+ * over it; the header stays put, and a service's photo travels to its page.
+ */
+::view-transition {
+  background: var(--color-sky);
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-old(.page),
+::view-transition-old(.photo):only-child {
+  animation: 180ms ease-out both fade-out;
+}
+
+::view-transition-new(.page) {
+  animation: 350ms ease-out 90ms both fade-in;
+}
+
+::view-transition-group(.photo) {
+  z-index: 1;
+  animation-duration: 700ms;
+  animation-timing-function: var(--ease-settle);
+}
+
+::view-transition-old(.photo),
+::view-transition-new(.photo) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+::view-transition-group(site-header) {
+  z-index: 2;
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .marquee {
-    overflow-x: auto;
-  }
-
+  /* The moving rows become a still list. */
   .marquee-track {
-    animation: none;
+    width: auto;
+    min-width: 0;
+
+    & > * {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
   }
 
-  .marquee-copy,
-  .marquee-toggle {
+  .marquee-copy {
     display: none;
   }
 
-  .btn:active {
-    transform: none;
-  }
-
-  .drop-panel {
-    transform: none;
-  }
-
-  .collapse-rows,
-  .zoom img {
-    transition: none;
+  *,
+  ::before,
+  ::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
   }
 }
 
-/* Photos inside a link lean in slightly when the link is hovered. */
-.zoom img {
-  transition: transform 600ms var(--ease-out-strong);
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .zoom:hover img {
-    transform: scale(1.04);
+@media print {
+  .enter {
+    opacity: 1 !important;
+    translate: none !important;
+    rotate: none !important;
   }
 }

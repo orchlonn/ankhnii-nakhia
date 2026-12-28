@@ -1,7 +1,10 @@
-import Image from "next/image";
-import { Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
+import { Facebook, Instagram } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { Wordmark } from "./ui/Logo";
+
+const social =
+  "grid size-12 place-items-center rounded-full bg-white/10 text-white transition-colors duration-200 hover:bg-white/20";
 
 export default async function Footer() {
   const t = await getTranslations("footer");
@@ -26,79 +29,61 @@ export default async function Footer() {
     },
   ];
 
-  const social =
-    "grid size-11 place-items-center rounded-full bg-white/10 transition-colors duration-150 hover:bg-white/20";
-
   return (
-    <footer className="on-dark bg-forest text-white">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 sm:gap-12 lg:grid-cols-4">
-          <div>
-            <Link href="/" className="leaf-sm inline-block bg-white px-6 py-4">
-              <Image
-                src="/Company Logo.png"
-                alt={t("companyName")}
-                width={1768}
-                height={410}
-                sizes="180px"
-                className="h-auto w-44"
-              />
-            </Link>
-            <div className="mt-6 flex gap-3">
-              <a href="#" className={social} aria-label="Facebook">
-                <Facebook className="size-5" />
-              </a>
-              <a href="#" className={social} aria-label="Instagram">
-                <Instagram className="size-5" />
-              </a>
-            </div>
-          </div>
-
-          {columns.map((column) => (
-            <div key={column.title}>
-              <h2 className="font-serif text-xl font-semibold">{column.title}</h2>
-              <ul className="mt-3">
-                {column.links.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="flex min-h-11 w-fit items-center text-white/85 transition-colors duration-150 hover:text-white"
-                    >
-                      <span className="link-line py-0.5">{link.label}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-
-          <div>
-            <h2 className="font-serif text-xl font-semibold">{t("contactTitle")}</h2>
-            <ul className="mt-5 space-y-4 text-white/85">
-              <li className="flex gap-3">
-                <MapPin className="mt-0.5 size-5 shrink-0 text-leaf-soft" aria-hidden />
-                <span>{t("address")}</span>
-              </li>
-              <li className="flex gap-3">
-                <Phone className="mt-0.5 size-5 shrink-0 text-leaf-soft" aria-hidden />
-                <div className="flex flex-col items-start gap-2">
-                  <a href="tel:+97698009898" className="link-line">{t("phone")}</a>
-                  <a href="tel:+97699822129" className="link-line">{t("phone2")}</a>
-                </div>
-              </li>
-              <li className="flex gap-3">
-                <Mail className="mt-0.5 size-5 shrink-0 text-leaf-soft" aria-hidden />
-                <a href="mailto:anhnii.nahia@gmail.com" className="link-line break-all">
-                  {t("email")}
-                </a>
-              </li>
+    <footer className="on-dark overflow-clip bg-forest text-dew">
+      <div className="shell grid gap-12 pb-14 pt-16 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.6fr] lg:pb-24 lg:pt-28">
+        {columns.map((column) => (
+          <div key={column.title}>
+            <h2 className="text-lg font-semibold text-white">{column.title}</h2>
+            <ul className="mt-3">
+              {column.links.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="flex min-h-11 w-fit items-center text-lg transition-colors duration-200 hover:text-white"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
-        </div>
+        ))}
 
-        <p className="mt-14 border-t border-white/15 pt-8 text-sm text-white/75">
-          {t("copyright")}
-        </p>
+        <div className="sm:col-span-2 lg:col-span-1">
+          <h2 className="sr-only">{t("contactTitle")}</h2>
+          <p className="flex flex-col items-start gap-1 text-heading text-white lg:-mt-1.5">
+            <a href="tel:+97698009898" className="transition-colors duration-200 hover:text-sprout">
+              {t("phone")}
+            </a>
+            <a href="tel:+97699822129" className="transition-colors duration-200 hover:text-sprout">
+              {t("phone2")}
+            </a>
+          </p>
+          <address className="mt-5 text-lg not-italic leading-relaxed">
+            <a
+              href="mailto:anhnii.nahia@gmail.com"
+              className="inline-flex min-h-11 items-center break-all transition-colors duration-200 hover:text-white"
+            >
+              {t("email")}
+            </a>
+            <br />
+            {t("address")}
+          </address>
+          <div className="mt-6 flex gap-2">
+            <a href="#" className={social} aria-label="Facebook">
+              <Facebook aria-hidden className="size-5" />
+            </a>
+            <a href="#" className={social} aria-label="Instagram">
+              <Instagram aria-hidden className="size-5" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p className="shell text-sm">{t("copyright")}</p>
+      <div className="shell mt-8">
+        <Wordmark className="surface block w-full translate-y-[8%] fill-brand" />
       </div>
     </footer>
   );

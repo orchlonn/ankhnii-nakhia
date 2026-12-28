@@ -1,34 +1,24 @@
-import {
-  Award,
-  Briefcase,
-  Building2,
-  DollarSign,
-  GraduationCap,
-  Heart,
-  Scale,
-  Smile,
-  Target,
-  TrendingUp,
-  Users,
-} from "lucide-react";
+import type { CSSProperties } from "react";
+import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import Reveal from "./Reveal";
+import Capsule, { tones } from "./ui/Capsule";
+import Reveal from "./ui/Reveal";
 
 const policies = [
-  { icon: Target, key: "rightFit" },
-  { icon: Scale, key: "fairEvaluation" },
-  { icon: TrendingUp, key: "resultBasedReward" },
-  { icon: GraduationCap, key: "continuousGrowth" },
-  { icon: Heart, key: "teamCulture" },
+  "rightFit",
+  "fairEvaluation",
+  "resultBasedReward",
+  "continuousGrowth",
+  "teamCulture",
 ] as const;
 
-const whyUs = [
-  { icon: Award, key: "resultBasedReward" },
-  { icon: Briefcase, key: "careerMobility" },
-  { icon: Users, key: "equalOpportunity" },
-  { icon: DollarSign, key: "competitiveSalary" },
-  { icon: Building2, key: "workEnvironment" },
-  { icon: Smile, key: "friendlyTeam" },
+const reasons = [
+  { key: "resultBasedReward", tone: "brand" },
+  { key: "careerMobility", tone: "sprout" },
+  { key: "equalOpportunity", tone: "skyDeep" },
+  { key: "competitiveSalary", tone: "sprout" },
+  { key: "workEnvironment", tone: "sky" },
+  { key: "friendlyTeam", tone: "brand" },
 ] as const;
 
 const steps = [
@@ -40,83 +30,106 @@ const steps = [
   "hiring",
 ] as const;
 
-const container = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
-const heading = "font-serif text-3xl font-bold leading-tight sm:text-4xl";
-
 export default async function HR() {
   const t = await getTranslations("hr");
 
   return (
-    <div id="hr">
-      <section className="bg-white py-16 sm:py-24">
-        <div className={container}>
-          <Reveal className="max-w-3xl">
-            <h2 className={`${heading} text-ink`}>{t("policy.title")}</h2>
-            <p className="mt-4 text-lg leading-relaxed">{t("policy.subtitle")}</p>
-          </Reveal>
-          <Reveal variant="group" className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-16">
-            {policies.map(({ icon: Icon, key }) => (
-              <div key={key}>
-                <Icon className="size-8 text-pine" strokeWidth={1.5} aria-hidden />
-                <h3 className="mt-4 font-serif text-xl font-semibold text-ink">
-                  {t(`policy.${key}.title`)}
-                </h3>
-                <p className="mt-2 leading-relaxed">{t(`policy.${key}.desc`)}</p>
+    <>
+      <section className="shell grid gap-12 py-16 lg:grid-cols-[5fr_7fr] lg:gap-20 lg:py-28">
+        <Reveal className="lg:sticky lg:top-32 lg:self-start">
+          <h2 className="enter text-title text-ink">{t("policy.title")}</h2>
+          <p className="enter mt-6 text-intro" style={{ "--i": 1 } as CSSProperties}>
+            {t("policy.subtitle")}
+          </p>
+        </Reveal>
+        <Reveal>
+          <dl>
+            {policies.map((key, i) => (
+              <div
+                key={key}
+                className="enter border-t border-line py-7 last:border-b lg:py-9"
+                style={{ "--i": i } as CSSProperties}
+              >
+                <dt className="text-heading text-ink">{t(`policy.${key}.title`)}</dt>
+                <dd className="prose-text mt-3">{t(`policy.${key}.desc`)}</dd>
               </div>
             ))}
-          </Reveal>
-        </div>
+          </dl>
+        </Reveal>
       </section>
 
-      <section className="bg-forest py-16 text-white sm:py-24">
-        <div className={`${container} grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16`}>
-          <Reveal>
-            <h2 className={heading}>{t("whyUs.title")}</h2>
-            <p className="mt-4 text-lg text-white/80">{t("whyUs.subtitle")}</p>
-          </Reveal>
-          <Reveal variant="group" className="grid gap-x-10 sm:grid-cols-2">
-            {whyUs.map(({ icon: Icon, key }) => (
-              <div key={key} className="flex items-center gap-4 border-b border-white/15 py-5">
-                <Icon className="size-6 shrink-0 text-leaf-soft" strokeWidth={1.5} aria-hidden />
-                <span className="leading-snug">{t(`whyUs.${key}`)}</span>
-              </div>
+      <section className="on-dark bg-forest py-20 text-white lg:py-28">
+        <Reveal className="shell">
+          <h2 className="enter text-title">{t("whyUs.title")}</h2>
+          <p className="enter mt-4 text-intro text-dew" style={{ "--i": 1 } as CSSProperties}>
+            {t("whyUs.subtitle")}
+          </p>
+          <ul className="mt-10 flex flex-wrap gap-3 lg:mt-14 lg:gap-4">
+            {reasons.map(({ key, tone }, i) => (
+              <li
+                key={key}
+                className={`enter flex min-h-20 items-center rounded-full px-8 py-4 text-lg font-medium leading-snug [--from:50vw_0] lg:min-h-28 lg:px-12 lg:text-2xl lg:tracking-tight ${tones[tone]}`}
+                style={{ "--i": i } as CSSProperties}
+              >
+                {t(`whyUs.${key}`)}
+              </li>
             ))}
-          </Reveal>
-        </div>
+          </ul>
+        </Reveal>
       </section>
 
-      <section className="bg-white py-16 sm:py-24">
-        <div className={container}>
-          <Reveal className="max-w-3xl">
-            <h2 className={`${heading} text-ink`}>{t("recruitment.title")}</h2>
-            <p className="mt-4 text-lg leading-relaxed">{t("recruitment.subtitle")}</p>
-          </Reveal>
-          <Reveal variant="group" className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-16">
+      <section className="shell py-16 lg:py-28">
+        <Reveal>
+          <h2 className="enter text-title text-ink">{t("recruitment.title")}</h2>
+          <p className="enter mt-6 max-w-2xl text-intro" style={{ "--i": 1 } as CSSProperties}>
+            {t("recruitment.subtitle")}
+          </p>
+        </Reveal>
+        <Reveal className="mt-12 lg:mt-16">
+          <ol className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-16">
             {steps.map((key, i) => (
-              <div key={key} className="flex gap-5">
-                <span className="font-serif text-4xl font-semibold text-pine lining-nums">{i + 1}</span>
-                <div>
-                  <h3 className="font-serif text-xl font-semibold text-ink">
-                    {t(`recruitment.${key}.title`)}
-                  </h3>
-                  <p className="mt-2 leading-relaxed">{t(`recruitment.${key}.desc`)}</p>
-                </div>
-              </div>
+              <li key={key} className="enter" style={{ "--i": i } as CSSProperties}>
+                <span
+                  aria-hidden
+                  className="grid size-16 place-items-center rounded-full bg-sky-deep text-2xl font-semibold text-ink"
+                >
+                  {i + 1}
+                </span>
+                <h3 className="mt-5 text-heading text-ink">{t(`recruitment.${key}.title`)}</h3>
+                <p className="mt-3 max-w-sm text-lg leading-relaxed">{t(`recruitment.${key}.desc`)}</p>
+              </li>
             ))}
-          </Reveal>
-          <Reveal className="mt-16">
-            <div className="leaf on-dark flex flex-col items-start justify-between gap-6 bg-pine px-8 py-12 text-white sm:flex-row sm:items-center sm:px-14">
-              <div>
-                <h2 className="font-serif text-2xl font-bold sm:text-3xl">{t("cta.title")}</h2>
-                <p className="mt-2 text-white/90">{t("cta.description")}</p>
-              </div>
-              <a href="#" className="btn btn-light shrink-0">
-                {t("cta.button")}
-              </a>
-            </div>
-          </Reveal>
-        </div>
+          </ol>
+        </Reveal>
+        <Reveal className="mt-16 lg:mt-24">
+          <Capsule
+            className="@3xl:min-h-64"
+            start={{
+              className: `${tones.brand} grid content-center px-8 pb-10 pt-16 text-center @3xl:flex-1 @3xl:py-8 @3xl:pl-[10%] @3xl:text-left`,
+              content: (
+                <>
+                  <h2 className="text-heading">{t("cta.title")}</h2>
+                  <p className="mt-3 text-lg">{t("cta.description")}</p>
+                </>
+              ),
+            }}
+            end={{
+              className: `${tones.sprout} @3xl:w-[36%]`,
+              content: (
+                <a
+                  href="#"
+                  className="flex h-full items-center justify-center gap-3 px-8 pb-16 pt-10 text-xl font-semibold focus-visible:-outline-offset-8 focus-visible:outline-ink @3xl:py-8 @3xl:pr-14"
+                >
+                  <span className="max-w-52 text-center text-balance @3xl:max-w-none @3xl:text-left">
+                    {t("cta.button")}
+                  </span>
+                  <ArrowRight aria-hidden className="capsule-arrow size-6 shrink-0" />
+                </a>
+              ),
+            }}
+          />
+        </Reveal>
       </section>
-    </div>
+    </>
   );
 }

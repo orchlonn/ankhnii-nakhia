@@ -426,6 +426,13 @@
     "previous": "Previous photo",
     "next": "Next photo",
     "pause": "Pause",
-    "play": "Play"
+    "play": "Play",
+    "submenu": "submenu"
+  },
+  "photos": {
+    "building": "The Ankhnii Nakhia building",
+    "counter": "A pharmacist advising a customer",
+    "stockroom": "A pharmacist checking stock on the shelves",
+    "healthDay": "A health open day for the local community"
   }
 }

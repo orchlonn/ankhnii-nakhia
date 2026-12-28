@@ -1,28 +1,27 @@
-import { Award, Building2, HeartPulse, Users } from "lucide-react";
+import type { CSSProperties } from "react";
 import { getTranslations } from "next-intl/server";
-import Reveal from "./Reveal";
+import Reveal from "./ui/Reveal";
 
-export default async function Highlights({ className }: { className?: string }) {
+const keys = ["standard", "sixBranches", "team", "insurance"] as const;
+
+/** What sets the company apart, one fact to a line. */
+export default async function Highlights({ className = "" }: { className?: string }) {
   const t = await getTranslations("about.highlights");
 
-  const items = [
-    { icon: Award, title: t("standard.title"), desc: t("standard.desc") },
-    { icon: Building2, title: t("sixBranches.title"), desc: t("sixBranches.desc") },
-    { icon: Users, title: t("team.title"), desc: t("team.desc") },
-    { icon: HeartPulse, title: t("insurance.title"), desc: t("insurance.desc") },
-  ];
-
   return (
-    <Reveal variant="group" className={className}>
-      {items.map((item) => (
-        <div key={item.title} className="flex gap-4 border-b border-line py-5 first:pt-0 last:border-0">
-          <item.icon className="mt-0.5 size-6 shrink-0 text-pine" strokeWidth={1.5} aria-hidden />
-          <div>
-            <h3 className="text-lg font-medium text-ink">{item.title}</h3>
-            <p className="mt-1 leading-relaxed">{item.desc}</p>
+    <Reveal className={className}>
+      <dl>
+        {keys.map((key, i) => (
+          <div
+            key={key}
+            className="enter grid gap-x-10 gap-y-2 border-t border-line py-7 last:border-b md:grid-cols-[5fr_7fr] lg:py-9"
+            style={{ "--i": i } as CSSProperties}
+          >
+            <dt className="text-heading text-ink">{t(`${key}.title`)}</dt>
+            <dd className="max-w-xl text-lg leading-relaxed md:pt-1.5">{t(`${key}.desc`)}</dd>
           </div>
-        </div>
-      ))}
+        ))}
+      </dl>
     </Reveal>
   );
 }

@@ -1,25 +1,24 @@
 "use client";
 
-import { Globe } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 
-export default function LanguageSwitcher() {
-  const locale = useLocale();
-  const router = useRouter();
+export default function LanguageSwitcher({ className = "" }: { className?: string }) {
   const pathname = usePathname();
   const t = useTranslations("languageSwitcher");
-  const other = locale === "mn" ? "en" : "mn";
+  const other = useLocale() === "mn" ? "en" : "mn";
 
   return (
-    <button
-      type="button"
+    <Link
+      href={pathname}
+      locale={other}
       lang={other}
-      onClick={() => router.replace(pathname, { locale: other, scroll: false })}
-      className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-3 text-base font-medium text-ink transition-colors duration-150 hover:bg-mist"
+      hrefLang={other}
+      replace
+      scroll={false}
+      className={`flex min-h-11 items-center rounded-full px-4 font-medium text-ink transition-colors duration-200 hover:bg-sky ${className}`}
     >
-      <Globe className="size-5 text-pine" strokeWidth={1.75} aria-hidden />
       {t(other)}
-    </button>
+    </Link>
   );
 }

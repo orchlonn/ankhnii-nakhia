@@ -1,51 +1,81 @@
 @import "tailwindcss";
 
 /*
- * Colours and shapes come from the company logo: its two greens, the sky behind
- * it on the building, and its rounded arms, which read as medicine capsules.
+ * The company's name means "first sprout". The home page shows one growing out
+ * of a medicine capsule, and the rest of the site is made of the same things:
+ * its teal, its round ends, and small 3D objects that hang in the air.
  */
 @theme {
+  --color-ink: #06332c;
+  --color-body: #3f615b;
+  --color-deep: #00705f;
+  --color-deeper: #005c4e;
+  --color-night: #043b33;
+  --color-foam: #e4fffa;
+  --color-haze: #bfe6de;
+  --color-mint: #cdf3ea;
+  --color-mist: #f0faf7;
+  --color-line: #d3e9e4;
+  --color-lime: #a9dd52;
+  --color-amber: #ffb63a;
+
+  /* The dark panels, and the light in their corner. */
+  --color-night-glow: #0a7a69;
+
+  /* The teal panels, from their dark corner to the light behind the object. */
+  --color-sea-dark: #006a5a;
+  --color-sea: #00806f;
+  --color-sea-light: #00a890;
+  --color-glow: #2ccdb6;
+  --color-glow-light: #6df0db;
+
+  /* The coloured cards, from top to bottom. */
+  --color-mint-top: #d5f7ef;
+  --color-mint-end: #a9ecdc;
+  --color-lime-top: #eef9dc;
+  --color-lime-end: #d3f09c;
+  --color-amber-top: #fff3da;
+  --color-amber-end: #ffdc98;
+
+  /* The logo keeps its own two greens. */
   --color-brand: #0a7937;
-  --color-brand-dark: #07602b;
   --color-sprout: #2be477;
-  --color-forest: #04381b;
-  --color-sky: #e3f0fb;
-  --color-sky-deep: #cbe3f6;
-  --color-ink: #0a2416;
-  --color-body: #40584a;
-  --color-dew: #cfe3d6;
-  --color-line: #d5e3da;
 
-  --text-hero: clamp(3.5rem, 6.4vw, 7rem);
-  --text-hero--line-height: 1;
-  --text-hero--letter-spacing: -0.035em;
+  --text-hero: clamp(3rem, 7.7vw, 8.25rem);
+  --text-hero--line-height: 0.99;
+  --text-hero--letter-spacing: -0.05em;
   --text-hero--font-weight: 600;
-  --text-banner: clamp(2.5rem, 5.2vw, 5.25rem);
-  --text-banner--line-height: 1.04;
-  --text-banner--letter-spacing: -0.03em;
+  --text-banner: clamp(2.625rem, 5.6vw, 5.75rem);
+  --text-banner--line-height: 1.02;
+  --text-banner--letter-spacing: -0.045em;
   --text-banner--font-weight: 600;
-  --text-title: clamp(2.125rem, 4.2vw, 3.75rem);
-  --text-title--line-height: 1.06;
-  --text-title--letter-spacing: -0.03em;
+  --text-title: clamp(2.125rem, 4.5vw, 4.25rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.04em;
   --text-title--font-weight: 600;
-  --text-heading: clamp(1.625rem, 2.9vw, 2.625rem);
-  --text-heading--line-height: 1.1;
-  --text-heading--letter-spacing: -0.025em;
+  --text-heading: clamp(1.5rem, 2.1vw, 1.875rem);
+  --text-heading--line-height: 1.14;
+  --text-heading--letter-spacing: -0.03em;
   --text-heading--font-weight: 600;
-  --text-lead: clamp(1.25rem, 2.3vw, 2rem);
-  --text-lead--line-height: 1.38;
-  --text-lead--letter-spacing: -0.015em;
-  --text-lead--font-weight: 450;
+  --text-lead: clamp(1.3125rem, 2.1vw, 1.875rem);
+  --text-lead--line-height: 1.4;
+  --text-lead--letter-spacing: -0.02em;
+  --text-lead--font-weight: 500;
 
-  --text-intro: clamp(1.25rem, 1.75vw, 1.5rem);
-  --text-intro--line-height: 1.55;
-  --text-intro--letter-spacing: -0.008em;
-  --text-intro--font-weight: 400;
+  --radius-panel: clamp(2rem, 1.65rem + 1.25vw, 2.75rem);
+  --radius-card: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
 
-  --shadow-float: 0 0.5rem 2rem rgb(4 56 27 / 0.1);
+  --shadow-float: 0 0.5rem 2rem rgb(4 59 51 / 0.13);
 
   /* Starts fast and settles for a long time. Everything that travels uses it. */
   --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Goes a little too far and comes back. For the 3D objects. */
+  --ease-spring: linear(
+    0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017,
+    1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%,
+    1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%,
+    0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1
+  );
 }
 
 @theme inline {
@@ -53,21 +83,23 @@
 }
 
 :root {
-  --gutter: clamp(1.25rem, 4.45vw, 4rem);
+  /* From the edge of the screen to the text. Very wide screens get wider ones. */
+  --edge: max(clamp(1.25rem, 5vw, 4.75rem), 50vw - 50.25rem);
+  /* The white frame around the teal and dark panels. */
+  --frame: 0.75rem;
 }
 
 @layer base {
   /* No background here: pages carry their own, so one can fade into the next. */
   html {
     color: var(--color-body);
-    font-weight: 350;
+    font-size: 100%;
     -webkit-tap-highlight-color: transparent;
   }
 
   h1,
   h2,
-  h3,
-  h4 {
+  h3 {
     text-wrap: balance;
   }
 
@@ -76,32 +108,76 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-brand);
+    outline: 3px solid var(--color-deep);
     outline-offset: 3px;
   }
 
   .on-dark :focus-visible,
   .on-dark:focus-visible {
-    outline-color: var(--color-sprout);
+    outline-color: var(--color-amber);
   }
 }
 
-/* Page width and side margins. */
+/* The side margins of every section. */
 @utility shell {
-  margin-inline: auto;
-  width: 100%;
-  max-width: 90rem;
-  padding-inline: var(--gutter);
+  padding-inline: var(--edge);
 }
 
-/* Long text. */
-@utility prose-text {
-  max-width: 40rem;
-  font-size: 1.125rem;
-  line-height: 1.7;
+/* The same margins for text on a panel, which starts one frame further in. */
+@utility panel-shell {
+  padding-inline: calc(var(--edge) - var(--frame));
 }
 
 @layer components {
+  /* The teal panel at the top of every page, lit from behind the object on it. */
+  .screen {
+    background:
+      radial-gradient(
+        var(--glow-size, 105% 38%) at var(--glow-at, 62% 74%),
+        var(--color-glow-light) 0%,
+        var(--color-glow) 38%,
+        transparent 80%
+      ),
+      linear-gradient(
+        165deg,
+        var(--color-sea-dark) 0%,
+        var(--color-sea) 45%,
+        var(--color-sea-light) 100%
+      );
+
+    @media (min-width: 64rem) {
+      background:
+        radial-gradient(
+          var(--glow-size, 46% 66%) at var(--glow-at, 71% 50%),
+          var(--color-glow-light) 0%,
+          var(--color-glow) 36%,
+          transparent 78%
+        ),
+        linear-gradient(
+          112deg,
+          var(--color-sea-dark) 0%,
+          var(--color-sea) 38%,
+          var(--color-sea-light) 100%
+        );
+    }
+  }
+
+  /* On a wide, low panel the light is behind the object at its right. */
+  .banner {
+    --glow-size: 80% 46%;
+    --glow-at: 64% 78%;
+
+    @media (min-width: 64rem) {
+      --glow-size: 38% 92%;
+      --glow-at: 76% 52%;
+    }
+  }
+
+  .night {
+    background: radial-gradient(60% 90% at 85% 0%, var(--color-night-glow), transparent)
+      var(--color-night);
+  }
+
   .btn {
     display: inline-flex;
     min-height: 3.5rem;
@@ -109,59 +185,72 @@
     justify-content: center;
     gap: 0.75rem;
     border-radius: 999px;
-    padding: 0.75rem 1.75rem;
+    padding: 0.75rem 1.9rem;
     font-size: 1.0625rem;
-    font-weight: 500;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     cursor: pointer;
     transition:
       background-color 200ms ease-out,
-      transform 200ms ease-out;
+      scale 500ms var(--ease-spring);
 
     &:active {
-      transform: scale(0.97);
-    }
-
-    & .arrow {
-      transition: transform 350ms var(--ease-settle);
-    }
-
-    @media (hover: hover) {
-      &:hover .arrow {
-        transform: translateX(0.3rem);
-      }
-    }
-  }
-
-  .btn-brand {
-    background: var(--color-brand);
-    color: white;
-
-    @media (hover: hover) {
-      &:hover {
-        background: var(--color-brand-dark);
-      }
-    }
-  }
-
-  .btn-sky {
-    background: var(--color-sky);
-    color: var(--color-ink);
-
-    @media (hover: hover) {
-      &:hover {
-        background: var(--color-sky-deep);
-      }
+      scale: 0.96;
     }
   }
 
   .btn-white {
     background: white;
-    color: var(--color-ink);
+    color: var(--color-deep);
 
     @media (hover: hover) {
       &:hover {
-        background: var(--color-sky);
+        background: var(--color-foam);
       }
+    }
+  }
+
+  .btn-line {
+    color: white;
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.6);
+
+    @media (hover: hover) {
+      &:hover {
+        background: rgb(255 255 255 / 0.14);
+      }
+    }
+  }
+
+  .btn-deep {
+    background: var(--color-deep);
+    color: white;
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--color-deeper);
+      }
+    }
+  }
+
+  /* A picture that fades out towards its upper edge, on small screens only. */
+  @media (max-width: 63.99rem) {
+    .fade-up {
+      mask-image: linear-gradient(transparent, black 40%);
+    }
+  }
+
+  /* The round arrow that says a thing can be opened. */
+  .go {
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    color: white;
+    transition: translate 500ms var(--ease-spring);
+  }
+
+  @media (hover: hover) {
+    :is(.goes, .card):hover .go {
+      translate: 0.35rem 0;
     }
   }
 
@@ -169,29 +258,111 @@
     display: block;
     width: 100%;
     min-height: 3.5rem;
-    border: 1px solid #7f9489;
-    border-radius: 1.75rem;
+    border: 1.5px solid #6f948c;
+    border-radius: 1.25rem;
     background: white;
-    padding: 0.875rem 1.5rem;
+    padding: 0.875rem 1.25rem;
     color: var(--color-ink);
     transition: border-color 150ms ease-out;
 
     &::placeholder {
-      color: #62766b;
+      color: #5c7a74;
     }
 
     &:focus {
-      border-color: var(--color-brand);
-      outline: 2px solid var(--color-brand);
+      border-color: var(--color-deep);
+      outline: 2px solid var(--color-deep);
       outline-offset: 0;
     }
+  }
+
+  /*
+   * The bar at the top. Over the teal it is see-through with white text. Once
+   * the page has moved, Header sets data-scrolled and it turns into a white pill.
+   */
+  .bar {
+    --logo-mark: var(--color-lime);
+    --logo: white;
+    color: white;
+    transition: color 200ms ease-out;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: white;
+      box-shadow: var(--shadow-float);
+      content: "";
+      opacity: 0;
+      scale: 0.97 0.8;
+      transition:
+        opacity 200ms ease-out,
+        scale 450ms var(--ease-settle);
+    }
+
+    &[data-scrolled="true"]:not([data-menu="true"]) {
+      --logo-mark: var(--color-sprout);
+      --logo: var(--color-brand);
+      color: var(--color-ink);
+
+      &::before {
+        opacity: 1;
+        scale: 1;
+      }
+    }
+  }
+
+  /* What the bar's controls sit on: clear glass over teal, pale mint over white. */
+  .bar-glass {
+    background: rgb(255 255 255 / 0.15);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.24);
+    transition:
+      background-color 200ms ease-out,
+      box-shadow 200ms ease-out;
+
+    .bar[data-scrolled="true"]:not([data-menu="true"]) & {
+      background: var(--color-mist);
+      box-shadow: inset 0 0 0 1px var(--color-line);
+    }
+  }
+
+  .bar-link {
+    transition: background-color 200ms ease-out;
+
+    &[aria-current="page"],
+    &[data-inside="true"],
+    &:has(> [aria-current="page"]) {
+      background: rgb(255 255 255 / 0.2);
+
+      .bar[data-scrolled="true"] & {
+        background: var(--color-mint);
+      }
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: rgb(255 255 255 / 0.2);
+
+        .bar[data-scrolled="true"] & {
+          background: var(--color-mint);
+        }
+      }
+    }
+  }
+
+  .logo path {
+    transition:
+      fill 200ms ease-out,
+      stroke 200ms ease-out;
   }
 
   /* Desktop submenu. */
   .menu-panel {
     visibility: hidden;
     opacity: 0;
-    transform: translateY(-0.5rem);
+    transform: translateY(-0.5rem) scale(0.97);
+    transform-origin: 50% 0;
     transition:
       opacity 140ms ease-out,
       transform 140ms ease-out,
@@ -202,19 +373,19 @@
       opacity: 1;
       transform: none;
       transition:
-        opacity 200ms ease-out,
-        transform 350ms var(--ease-settle),
+        opacity 180ms ease-out,
+        transform 400ms var(--ease-settle),
         visibility 0s;
     }
   }
 
-  /* Full-screen menu on small screens. */
+  /* The menu on small screens: a panel that drops in from above. */
   .menu-sheet {
     visibility: hidden;
-    transform: translateY(-101%);
+    transform: translateY(calc(-100% - 2rem));
     transition:
-      transform 450ms cubic-bezier(0.6, 0, 0.2, 1),
-      visibility 0s 450ms;
+      transform 400ms cubic-bezier(0.6, 0, 0.2, 1),
+      visibility 0s 400ms;
 
     & li {
       opacity: 0;
@@ -241,27 +412,90 @@
     }
   }
 
-  /* A capsule in two halves. They ease apart when it is pointed at. */
-  .capsule-half {
-    transition: transform 500ms var(--ease-settle);
+  /* A card with an object standing out of its top edge. */
+  .card,
+  .card-object {
+    transition:
+      translate 800ms var(--ease-spring),
+      rotate 800ms var(--ease-spring),
+      scale 500ms var(--ease-spring);
+  }
+
+  .card:has(a):active {
+    scale: 0.98;
   }
 
   @media (hover: hover) {
-    .capsule:hover > .capsule-start {
-      transform: translate(var(--part-x, 0), var(--part-y, 0));
-    }
-
-    .capsule:hover > .capsule-end {
-      transform: translate(calc(var(--part-x, 0) * -1), calc(var(--part-y, 0) * -1));
-    }
-
-    .capsule:hover .capsule-arrow {
-      transform: scale(1.12);
+    .card:has(a):hover .card-object {
+      translate: 0 -1.1rem;
+      rotate: -4deg;
     }
   }
 
-  .capsule-arrow {
-    transition: transform 500ms var(--ease-settle);
+  /*
+   * Where a white panel is cut into a photo, the photo's two new corners are
+   * rounded like its others. The photo starts 4/7 along the panel (see
+   * NotchedPhoto) and ends 3.5rem above the panel's lower edge.
+   */
+  @media (min-width: 64rem) {
+    .notch-left,
+    .notch-right {
+      --corner: var(--radius-panel);
+
+      &::before,
+      &::after {
+        position: absolute;
+        width: var(--corner);
+        height: var(--corner);
+        content: "";
+      }
+
+      &::before {
+        bottom: 100%;
+      }
+
+      &::after {
+        bottom: 3.5rem;
+      }
+    }
+
+    .notch-left {
+      &::before,
+      &::after {
+        background: radial-gradient(
+          circle at 100% 0,
+          transparent calc(var(--corner) - 0.5px),
+          white var(--corner)
+        );
+      }
+
+      &::before {
+        left: calc(400% / 7);
+      }
+
+      &::after {
+        left: 100%;
+      }
+    }
+
+    .notch-right {
+      &::before,
+      &::after {
+        background: radial-gradient(
+          circle at 0 0,
+          transparent calc(var(--corner) - 0.5px),
+          white var(--corner)
+        );
+      }
+
+      &::before {
+        right: calc(400% / 7);
+      }
+
+      &::after {
+        right: 100%;
+      }
+    }
   }
 
   .marquee-track {
@@ -279,10 +513,6 @@
     animation-play-state: paused;
   }
 
-  .marquee-reverse .marquee-track {
-    animation-direction: reverse;
-  }
-
   @media (hover: hover) {
     .marquee:hover .marquee-track {
       animation-play-state: paused;
@@ -295,6 +525,11 @@
     &::-webkit-scrollbar {
       display: none;
     }
+  }
+
+  /* Nothing keeps moving while it is off screen. Awake.tsx sets it. */
+  [data-asleep] * {
+    animation-play-state: paused;
   }
 }
 
@@ -311,42 +546,33 @@
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   /*
    * Scroll reveals. Reveal.tsx sets data-in on the wrapper once it is on screen
-   * and its photos are ready; each .enter inside then travels home. --from is
+   * and its pictures are ready; each .enter inside then travels home. --from is
    * where it starts, --i its place in the queue.
    */
   .enter {
     transition:
       opacity 700ms ease-out calc(var(--i, 0) * 90ms),
-      translate 1100ms var(--ease-settle) calc(var(--i, 0) * 90ms),
-      rotate 1100ms var(--ease-settle) calc(var(--i, 0) * 90ms);
+      translate 1100ms var(--ease-settle) calc(var(--i, 0) * 90ms);
   }
 
   [data-reveal]:not([data-in]) .enter,
   .enter[data-reveal]:not([data-in]) {
     opacity: 0;
     translate: var(--from, 0 3rem);
-    rotate: var(--turn, 0deg);
   }
 
-  /* Keeps its own hover movement alongside the entrance. */
-  .enter.capsule-half {
+  /* An object that jumps up into place. */
+  [data-reveal]:not([data-in]) .pop {
+    opacity: 0;
+    translate: 0 5rem;
+    scale: 0.7;
+  }
+
+  .pop {
     transition:
-      opacity 700ms ease-out calc(var(--i, 0) * 90ms),
-      translate 1200ms var(--ease-settle) calc(var(--i, 0) * 90ms),
-      transform 500ms var(--ease-settle);
-  }
-
-  /*
-   * A tablet rolls in: half a turn covers half its circumference, which is
-   * pi / 2 of its width.
-   */
-  .roll {
-    --from: 157% 0;
-    --turn: 180deg;
-  }
-
-  .roll.enter {
-    transition-duration: 500ms, 1400ms, 1400ms;
+      translate 900ms var(--ease-spring) calc(var(--i, 0) * 90ms),
+      scale 900ms var(--ease-spring) calc(var(--i, 0) * 90ms),
+      opacity 250ms linear calc(var(--i, 0) * 90ms);
   }
 
   /* First screen of a page. Plain keyframes, so it does not wait for scripts. */
@@ -357,74 +583,83 @@
   }
 
   .line-mask > * {
-    animation: rise-line 1100ms var(--ease-settle) calc(var(--delay, 0ms) + var(--i, 0) * 80ms) both;
+    animation: rise-line 1000ms var(--ease-settle) calc(var(--i, 0) * 90ms) both;
   }
 
   .arrive {
-    animation: arrive 1000ms var(--ease-settle) calc(var(--delay, 0ms) + var(--i, 0) * 80ms) both;
+    animation: arrive 900ms var(--ease-settle) var(--delay, 0ms) both;
   }
 
-  .slide-home {
-    animation: slide-home 1200ms var(--ease-settle) both;
+  /*
+   * The capsule. It lands closed, its cap lifts off, and the sprout grows out
+   * of it. Then all of it keeps swaying a little.
+   */
+  [data-reveal]:not([data-in]) :is(.capsule, .land, .floater) {
+    opacity: 0;
   }
 
-  .settle {
-    animation: settle 1600ms var(--ease-settle) both;
+  [data-in] .capsule {
+    animation: land 950ms var(--ease-settle) both;
   }
 
-  /* The cross: the centre lands, then the arms push out from behind it. */
-  .cross-centre {
-    animation: cross-centre 700ms var(--ease-settle) both;
+  [data-in] .capsule-hover {
+    animation: bob 5.5s ease-in-out 2.9s infinite alternate;
   }
 
-  .cross-arm {
-    animation: cross-arm 1100ms var(--ease-settle) calc(280ms + var(--i, 0) * 70ms) both;
+  [data-in] .capsule-cap {
+    transform-origin: var(--rim);
+    animation:
+      uncap 2.7s var(--ease-spring) both,
+      bob-cap 4.6s ease-in-out 2.9s infinite alternate;
   }
 
-  .leaf-left,
-  .leaf-right {
-    animation: unfurl 1100ms var(--ease-settle) both;
+  [data-in] .capsule-sprout {
+    transform-origin: var(--root);
+    animation:
+      grow 3s var(--ease-spring) both,
+      sway 4.1s ease-in-out 3s infinite alternate;
   }
 
-  .leaf-left {
-    --turn: 50deg;
-    transform-origin: 47% 69%;
-    animation-delay: 420ms;
+  /* The object on the other pages' panels. */
+  [data-in] .land {
+    animation: land 1100ms var(--ease-settle) both;
   }
 
-  .leaf-right {
-    --turn: -50deg;
-    transform-origin: 38% 95%;
-    animation-delay: 520ms;
+  .hover {
+    animation: bob 5.5s ease-in-out infinite alternate;
+  }
+
+  /* The small tablets and beads around it. */
+  [data-in] .floater {
+    animation: fly 1500ms var(--ease-settle) var(--delay, 0ms) both;
+  }
+
+  .drift {
+    animation: drift var(--period, 7s) ease-in-out infinite alternate;
   }
 
   /* Tied to the scroll position, where the browser can do that by itself. */
   @supports (animation-timeline: view()) {
-    .cross-arm {
-      animation:
-        cross-arm 1100ms var(--ease-settle) calc(280ms + var(--i, 0) * 70ms) both,
-        cross-drift linear both;
-      animation-timeline: auto, scroll();
-      animation-range: normal, 0 100svh;
+    .parallax {
+      animation: away linear both;
+      animation-timeline: scroll();
+      animation-range: 0 100svh;
     }
 
-    .drift {
-      animation: drift linear both;
+    .pan {
+      scale: 1.16;
+      animation: pan linear both;
       animation-timeline: view();
     }
 
-    .surface {
-      animation: surface linear both;
+    .turn {
+      animation: turn linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 100%;
     }
 
-    @media (min-width: 64rem) {
-      .focus-line {
-        animation: focus-line linear both;
-        animation-timeline: view();
-        animation-range: cover 0% cover 100%;
-      }
+    .zoom {
+      animation: zoom linear both;
+      animation-timeline: view();
     }
   }
 }
@@ -438,96 +673,147 @@
 @keyframes arrive {
   from {
     opacity: 0;
-    transform: translateY(2rem);
+    transform: translateY(1.5rem);
   }
 }
 
-@keyframes slide-home {
-  from {
-    transform: translateX(100%);
-  }
-}
-
-@keyframes settle {
-  from {
-    transform: scale(1.18);
-  }
-}
-
-@keyframes cross-centre {
-  from {
-    transform: scale(0);
-  }
-}
-
-@keyframes cross-arm {
+@keyframes land {
   from {
     opacity: 0;
-    transform: translate(var(--tuck));
-  }
-
-  8% {
-    opacity: 1;
+    transform: translateY(14%) rotate(-13deg) scale(0.82);
   }
 }
 
-@keyframes cross-drift {
+@keyframes uncap {
+  0%,
+  32% {
+    transform: var(--closed);
+    animation-timing-function: ease-out;
+  }
+
+  36% {
+    transform: var(--closed) translateY(0.9%);
+  }
+
   to {
-    translate: var(--drift);
+    transform: none;
   }
 }
 
-@keyframes unfurl {
+@keyframes grow {
+  0%,
+  33% {
+    transform: scale(0.4, 0.5);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes bob {
   from {
-    transform: scale(0) rotate(var(--turn));
+    translate: 0 -0.55rem;
+    rotate: -0.7deg;
+  }
+
+  to {
+    translate: 0 0.55rem;
+    rotate: 0.7deg;
+  }
+}
+
+@keyframes bob-cap {
+  from {
+    translate: 0 -0.5rem;
+    rotate: -1.6deg;
+  }
+
+  to {
+    translate: 0.25rem 0.35rem;
+    rotate: 1.4deg;
+  }
+}
+
+@keyframes sway {
+  from {
+    rotate: -1.1deg;
+  }
+
+  to {
+    rotate: 1.3deg;
+  }
+}
+
+@keyframes fly {
+  from {
+    opacity: 0;
+    transform: translate(var(--from)) scale(0.2) rotate(-60deg);
+  }
+
+  30% {
+    opacity: 1;
   }
 }
 
 @keyframes drift {
   from {
-    transform: translateY(-7%);
+    translate: 0 -0.9rem;
+    rotate: -5deg;
   }
 
   to {
-    transform: translateY(7%);
+    translate: 0.3rem 0.9rem;
+    rotate: 6deg;
   }
 }
 
-@keyframes surface {
+@keyframes away {
+  to {
+    transform: translateY(var(--depth));
+  }
+}
+
+@keyframes pan {
   from {
-    transform: translateY(45%);
+    transform: translateY(-6%);
+  }
+
+  to {
+    transform: translateY(6%);
   }
 }
 
-@keyframes focus-line {
-  0%,
-  22% {
-    opacity: 0.6;
+@keyframes turn {
+  from {
+    rotate: -38deg;
   }
 
-  42%,
-  62% {
-    opacity: 1;
+  to {
+    rotate: 26deg;
   }
+}
 
-  85%,
-  100% {
-    opacity: 0.6;
+@keyframes zoom {
+  from {
+    transform: scale(1.14);
   }
 }
 
 /*
- * Moving between pages. The old page fades out to sky and the new one fades in
- * over it; the header stays put, and a service's photo travels to its page.
+ * Moving between pages. The old page fades out and the new one fades in, the
+ * header stays put, the teal panel changes size, and a service's object
+ * travels from its card to its page.
  */
 ::view-transition {
-  background: var(--color-sky);
+  background: white;
   pointer-events: none;
 }
 
 ::view-transition-old(root),
 ::view-transition-old(.page),
-::view-transition-old(.photo):only-child {
+::view-transition-old(.object):only-child,
+::view-transition-old(.screen):only-child {
   animation: 180ms ease-out both fade-out;
 }
 
@@ -535,17 +821,27 @@
   animation: 350ms ease-out 90ms both fade-in;
 }
 
-::view-transition-group(.photo) {
-  z-index: 1;
-  animation-duration: 700ms;
+::view-transition-group(.screen) {
+  animation-duration: 650ms;
   animation-timing-function: var(--ease-settle);
 }
 
-::view-transition-old(.photo),
-::view-transition-new(.photo) {
-  width: 100%;
+::view-transition-image-pair(.screen) {
+  overflow: clip;
+  border-radius: var(--radius-panel);
+}
+
+::view-transition-old(.screen),
+::view-transition-new(.screen) {
   height: 100%;
   object-fit: cover;
+  object-position: 0 0;
+}
+
+::view-transition-group(.object) {
+  z-index: 1;
+  animation-duration: 750ms;
+  animation-timing-function: var(--ease-settle);
 }
 
 ::view-transition-group(site-header) {
@@ -574,7 +870,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* The moving rows become a still list. */
+  /* The moving row becomes a still list. */
   .marquee-track {
     width: auto;
     min-width: 0;
@@ -602,9 +898,9 @@
 }
 
 @media print {
-  .enter {
+  :is(.enter, .pop, .capsule, .land, .floater) {
     opacity: 1 !important;
     translate: none !important;
-    rotate: none !important;
+    scale: none !important;
   }
 }

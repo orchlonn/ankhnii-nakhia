@@ -1,8 +1,10 @@
 import { Facebook, Instagram } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Wordmark } from "./ui/Logo";
+import Logo from "./ui/Logo";
 
+const footerLink =
+  "flex min-h-11 w-fit items-center transition-colors duration-200 hover:text-white";
 const social =
   "grid size-12 place-items-center rounded-full bg-white/10 text-white transition-colors duration-200 hover:bg-white/20";
 
@@ -30,46 +32,16 @@ export default async function Footer() {
   ];
 
   return (
-    <footer className="on-dark overflow-clip bg-forest text-dew">
-      <div className="shell grid gap-12 pb-14 pt-16 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.6fr] lg:pb-24 lg:pt-28">
-        {columns.map((column) => (
-          <div key={column.title}>
-            <h2 className="text-lg font-semibold text-white">{column.title}</h2>
-            <ul className="mt-3">
-              {column.links.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="flex min-h-11 w-fit items-center text-lg transition-colors duration-200 hover:text-white"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-
-        <div className="sm:col-span-2 lg:col-span-1">
-          <h2 className="sr-only">{t("contactTitle")}</h2>
-          <p className="flex flex-col items-start gap-1 text-heading text-white lg:-mt-1.5">
-            <a href="tel:+97698009898" className="transition-colors duration-200 hover:text-sprout">
-              {t("phone")}
-            </a>
-            <a href="tel:+97699822129" className="transition-colors duration-200 hover:text-sprout">
-              {t("phone2")}
-            </a>
-          </p>
-          <address className="mt-5 text-lg not-italic leading-relaxed">
-            <a
-              href="mailto:anhnii.nahia@gmail.com"
-              className="inline-flex min-h-11 items-center break-all transition-colors duration-200 hover:text-white"
-            >
-              {t("email")}
-            </a>
-            <br />
-            {t("address")}
-          </address>
+    <footer className="p-(--frame) pt-0">
+      <div className="on-dark panel-shell relative grid grid-cols-2 gap-x-8 gap-y-10 rounded-panel bg-night pb-8 pt-12 text-haze lg:grid-cols-[1.3fr_1fr_1fr_1.4fr] lg:pt-16">
+        <div className="col-span-2 lg:col-span-1">
+          <Link
+            href="/"
+            className="block w-fit rounded-lg [--logo-mark:var(--color-lime)] [--logo:white]"
+          >
+            <span className="sr-only">{t("companyName")}</span>
+            <Logo className="h-auto w-44" />
+          </Link>
           <div className="mt-6 flex gap-2">
             <a href="#" className={social} aria-label="Facebook">
               <Facebook aria-hidden className="size-5" />
@@ -79,11 +51,38 @@ export default async function Footer() {
             </a>
           </div>
         </div>
-      </div>
-
-      <p className="shell text-sm">{t("copyright")}</p>
-      <div className="shell mt-8">
-        <Wordmark className="surface block w-full translate-y-[8%] fill-brand" />
+        {columns.map((column) => (
+          <div key={column.title}>
+            <h2 className="font-semibold text-white">{column.title}</h2>
+            <ul className="mt-2">
+              {column.links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={footerLink}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <div className="col-span-2 lg:col-span-1">
+          <h2 className="font-semibold text-white">{t("contactTitle")}</h2>
+          <address className="mt-2 not-italic">
+            <a href="tel:+97698009898" className={footerLink}>
+              {t("phone")}
+            </a>
+            <a href="tel:+97699822129" className={footerLink}>
+              {t("phone2")}
+            </a>
+            <a href="mailto:anhnii.nahia@gmail.com" className={`${footerLink} break-all`}>
+              {t("email")}
+            </a>
+            <p className="mt-2 max-w-72">{t("address")}</p>
+          </address>
+        </div>
+        <p className="col-span-full border-t border-white/15 pt-6 text-[0.9375rem]">
+          {t("copyright")}
+        </p>
       </div>
     </footer>
   );

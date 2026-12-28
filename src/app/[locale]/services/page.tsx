@@ -3,7 +3,7 @@ import CTABanner from "@/components/CTABanner";
 import PageBanner from "@/components/PageBanner";
 import PageMain from "@/components/PageMain";
 import Services from "@/components/Services";
-import { shelves } from "@/photos";
+import { bottle } from "@/objects";
 
 export default async function ServicesPage({ params }: { params: Promise<{ locale: string }> }) {
   setRequestLocale((await params).locale);
@@ -11,8 +11,8 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
 
   return (
     <PageMain>
-      <PageBanner title={t("title")} subtitle={t("subtitle")} photo={shelves} focus="25% 50%" />
-      <div className="shell py-16 lg:py-24">
+      <PageBanner title={t("title")} subtitle={t("subtitle")} object={bottle} />
+      <div className="shell pt-14 lg:pt-24">
         <Services heading="h2" />
       </div>
       <CTABanner />

@@ -6,15 +6,15 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import Photo from "./Photo";
 
 /**
- * Photos side by side in one long capsule: only its two ends are round. It is
- * an ordinary scroll area, so swiping, trackpads and arrow keys all work.
+ * Photos side by side, as tall as each other. It is an ordinary scroll area, so
+ * swiping, trackpads and arrow keys all work.
  */
 export default function PhotoStrip({
   photos,
   label,
   previousLabel,
   nextLabel,
-  height = "clamp(15rem, 32vw, 27.5rem)",
+  height = "clamp(15rem, 32vw, 28rem)",
 }: {
   photos: StaticImageData[];
   label: string;
@@ -58,7 +58,7 @@ export default function PhotoStrip({
         role="group"
         aria-label={label}
         tabIndex={0}
-        className="strip flex snap-x snap-proximity scroll-px-(--strip-inset) gap-2 overflow-x-auto overscroll-x-contain px-(--strip-inset) py-1 [--strip-inset:max(var(--gutter),calc(50vw-45rem+var(--gutter)))]"
+        className="strip flex snap-x snap-proximity scroll-px-(--edge) gap-3 overflow-x-auto overscroll-x-contain px-(--edge) py-1 lg:gap-4"
         style={{ "--strip-height": height } as CSSProperties}
       >
         {photos.map((photo, i) => (
@@ -67,7 +67,7 @@ export default function PhotoStrip({
             src={photo}
             alt={`${label} ${i + 1}`}
             sizes="(min-width: 64rem) 44vw, 90vw"
-            className="h-(--strip-height) w-auto max-w-[86vw] shrink-0 snap-start object-cover first:rounded-s-full last:rounded-e-full"
+            className="h-(--strip-height) w-auto max-w-[84vw] shrink-0 snap-start rounded-card object-cover"
           />
         ))}
       </div>
@@ -84,9 +84,9 @@ export default function PhotoStrip({
             aria-label={name}
             aria-disabled={spent}
             onClick={() => step(direction)}
-            className="btn btn-sky size-14 p-0 aria-disabled:cursor-default aria-disabled:opacity-40"
+            className="btn btn-deep size-13 min-h-0 p-0 aria-disabled:cursor-default aria-disabled:opacity-35"
           >
-            <Icon aria-hidden className="size-5" />
+            <Icon aria-hidden className="size-5" strokeWidth={2.25} />
           </button>
         ))}
       </div>

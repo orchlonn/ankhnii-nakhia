@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 
-export default function LanguageSwitcher({ className = "" }: { className?: string }) {
+export default function LanguageSwitcher() {
   const pathname = usePathname();
   const t = useTranslations("languageSwitcher");
   const other = useLocale() === "mn" ? "en" : "mn";
@@ -12,13 +12,15 @@ export default function LanguageSwitcher({ className = "" }: { className?: strin
     <Link
       href={pathname}
       locale={other}
-      lang={other}
       hrefLang={other}
       replace
       scroll={false}
-      className={`flex min-h-11 items-center rounded-full px-4 font-medium text-ink transition-colors duration-200 hover:bg-sky ${className}`}
+      className="bar-glass grid size-12 place-items-center rounded-full text-[0.9375rem] font-semibold uppercase"
     >
-      {t(other)}
+      {other}
+      <span lang={other} className="sr-only">
+        {t(other)}
+      </span>
     </Link>
   );
 }

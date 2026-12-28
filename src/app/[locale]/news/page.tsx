@@ -1,9 +1,10 @@
+import type { CSSProperties } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import CTABanner from "@/components/CTABanner";
 import PageBanner from "@/components/PageBanner";
 import PageMain from "@/components/PageMain";
-import Capsule, { tones } from "@/components/ui/Capsule";
 import Reveal from "@/components/ui/Reveal";
-import { conferencePhotos } from "@/photos";
+import { megaphone } from "@/objects";
 
 export default async function NewsPage({ params }: { params: Promise<{ locale: string }> }) {
   setRequestLocale((await params).locale);
@@ -11,25 +12,19 @@ export default async function NewsPage({ params }: { params: Promise<{ locale: s
 
   return (
     <PageMain>
-      <PageBanner
-        title={t("badge")}
-        subtitle={t("heroDescription")}
-        photo={conferencePhotos[0]}
-        focus="50% 55%"
-      />
-      <Reveal className="shell py-16 lg:py-28">
-        <Capsule
-          className="@2xl:min-h-72"
-          start={{
-            className: `${tones.brand} grid items-center px-8 pb-10 pt-16 text-center @2xl:w-1/2 @2xl:py-8 @2xl:pl-[10%] @2xl:text-left`,
-            content: <h2 className="text-title">{t("comingSoon")}</h2>,
-          }}
-          end={{
-            className: `${tones.skyDeep} grid items-center px-8 pb-16 pt-10 text-center @2xl:w-1/2 @2xl:py-8 @2xl:pl-12 @2xl:pr-[8%] @2xl:text-left`,
-            content: <p className="text-intro">{t("comingSoonDesc")}</p>,
-          }}
-        />
+      <PageBanner title={t("badge")} subtitle={t("heroDescription")} object={megaphone} />
+      <Reveal className="shell pt-28 lg:pt-44">
+        <div className="enter rounded-panel bg-linear-to-b from-mint-top to-mint-end px-7 py-14 lg:px-16 lg:py-24">
+          <h2 className="text-title text-ink">{t("comingSoon")}</h2>
+          <p
+            className="enter mt-4 max-w-xl text-lg leading-relaxed"
+            style={{ "--i": 1 } as CSSProperties}
+          >
+            {t("comingSoonDesc")}
+          </p>
+        </div>
       </Reveal>
+      <CTABanner />
     </PageMain>
   );
 }

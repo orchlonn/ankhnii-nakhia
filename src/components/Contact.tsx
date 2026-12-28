@@ -17,7 +17,7 @@ const weekdays = ["monday", "tuesday", "wednesday", "thursday", "friday"] as con
 function Field({ id, label, children }: { id: string; label: string; children: ReactNode }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-2 block px-6 font-medium text-ink">
+      <label htmlFor={id} className="mb-2 block font-medium text-ink">
         {label}
       </label>
       {children}
@@ -42,8 +42,8 @@ function Form() {
 
   if (submitted) {
     return (
-      <div className="grid min-h-[34rem] place-content-center justify-items-center text-center">
-        <div className="arrive grid size-20 place-items-center rounded-full bg-brand text-white">
+      <div className="grid min-h-[36rem] place-content-center justify-items-center text-center">
+        <div className="arrive grid size-20 place-items-center rounded-full bg-deep text-white">
           <Check aria-hidden className="size-9" />
         </div>
         <h2 ref={successHeading} tabIndex={-1} className="mt-7 text-heading text-ink outline-none">
@@ -122,7 +122,7 @@ function Form() {
           className="field resize-y"
         />
       </Field>
-      <button type="submit" className="btn btn-brand @lg:justify-self-start @lg:px-12">
+      <button type="submit" className="btn btn-deep @lg:justify-self-start @lg:px-12">
         {t("form.submitButton")}
       </button>
     </form>
@@ -133,49 +133,40 @@ export default function Contact() {
   const t = useTranslations("contact");
 
   return (
-    <section className="shell py-16 lg:py-24">
-      <div className="grid gap-14 lg:grid-cols-[5fr_7fr] lg:gap-20">
+    <section className="shell pb-20 pt-28 lg:pb-28 lg:pt-40">
+      <div className="grid gap-14 lg:grid-cols-[5fr_7fr] lg:gap-[clamp(3rem,6vw,6rem)]">
         <Reveal>
           <h2 className="sr-only">{t("phone.label")}</h2>
-          <p className="enter flex flex-col items-start gap-2 text-title text-ink lg:text-[clamp(2.5rem,3.4vw,3.25rem)]">
+          <p className="enter flex flex-col items-start gap-1 text-[clamp(2.125rem,3.7vw,3.5rem)] font-semibold leading-tight tracking-[-0.045em] text-deep">
             {(["phone", "phone2"] as const).map((key) => (
               <a
                 key={key}
                 href={`tel:${t(`${key}.value`).replaceAll(" ", "")}`}
-                className="transition-colors duration-200 hover:text-brand"
+                className="whitespace-nowrap transition-colors duration-200 hover:text-ink"
               >
                 {t(`${key}.value`)}
               </a>
             ))}
           </p>
-          <dl className="mt-10 lg:mt-14">
-            <div
-              className="enter border-t border-line py-6"
-              style={{ "--i": 1 } as CSSProperties}
-            >
+          <dl className="mt-8 grid gap-8 lg:mt-12">
+            <div className="enter" style={{ "--i": 1 } as CSSProperties}>
               <dt>{t("email.label")}</dt>
               <dd className="mt-1 text-xl font-medium text-ink">
                 <a
                   href={`mailto:${t("email.value")}`}
-                  className="break-all transition-colors duration-200 hover:text-brand"
+                  className="inline-flex min-h-11 items-center break-all transition-colors duration-200 hover:text-deep"
                 >
                   {t("email.value")}
                 </a>
               </dd>
             </div>
-            <div
-              className="enter border-t border-line py-6"
-              style={{ "--i": 2 } as CSSProperties}
-            >
+            <div className="enter" style={{ "--i": 2 } as CSSProperties}>
               <dt>{t("address.label")}</dt>
-              <dd className="mt-1 text-xl font-medium leading-snug text-ink">
+              <dd className="mt-1 max-w-sm text-xl font-medium leading-snug text-ink">
                 {t("address.value")}
               </dd>
             </div>
-            <div
-              className="enter border-y border-line py-6"
-              style={{ "--i": 3 } as CSSProperties}
-            >
+            <div className="enter" style={{ "--i": 3 } as CSSProperties}>
               <dt>{t("hours.label")}</dt>
               <dd className="mt-3">
                 <ul className="grid gap-2 text-lg text-ink">
@@ -199,7 +190,7 @@ export default function Contact() {
 
         <Reveal>
           <div
-            className="enter @container rounded-[2.75rem] bg-sky p-6 sm:p-10 lg:rounded-[4rem] lg:p-14"
+            className="enter @container rounded-panel bg-linear-to-b from-mint-top to-mint-end p-6 sm:p-10 lg:p-14"
             style={{ "--i": 1 } as CSSProperties}
           >
             <Form />
@@ -207,9 +198,9 @@ export default function Contact() {
         </Reveal>
       </div>
 
-      <Reveal className="mt-14 lg:mt-24">
+      <Reveal className="mt-16 lg:mt-24">
         {/* Corners stay modest: Google's own labels sit in them. */}
-        <div className="enter h-96 overflow-hidden rounded-3xl bg-sky lg:h-[30rem]">
+        <div className="enter h-96 overflow-hidden rounded-3xl bg-mint lg:h-[32rem]">
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2341.8697246867496!2d106.88180416892887!3d47.90236452439272!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5d96933500a1bf57%3A0xd2ded91321348072!2z0LPRjdGA0Y3Qu9GCINOp0YDQs9Op06kg0YXQvtGC0YXQvtC9!5e1!3m2!1sen!2sus!4v1773011256927!5m2!1sen!2sus"
             className="block size-full border-0"

@@ -3,14 +3,14 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import CTABanner from "@/components/CTABanner";
 import PageBanner from "@/components/PageBanner";
 import PageMain from "@/components/PageMain";
-import EdgePhoto from "@/components/ui/EdgePhoto";
-import Reveal from "@/components/ui/Reveal";
-import { clipboard, shelves, stockroom, values } from "@/photos";
+import NotchedPhoto from "@/components/ui/NotchedPhoto";
+import { capsuleLime, capsuleTeal, compass, softgel } from "@/objects";
+import { clipboard, shelves, stockroom } from "@/photos";
 
 const sections = [
-  { key: "mission", photo: clipboard, focus: "40% 50%" },
-  { key: "vision", photo: stockroom, focus: "75% 30%" },
-  { key: "valuesSection", photo: values, focus: "50% 50%" },
+  { key: "mission", photo: clipboard, focus: "30% 50%", object: capsuleTeal },
+  { key: "vision", photo: stockroom, focus: "70% 40%", object: capsuleLime },
+  { key: "valuesSection", photo: shelves, focus: "30% 50%", object: softgel },
 ] as const;
 
 export default async function MissionValuesPage({
@@ -24,17 +24,25 @@ export default async function MissionValuesPage({
 
   return (
     <PageMain>
-      <PageBanner title={nav("missionValues")} photo={shelves} focus="25% 50%" />
-      <div className="py-6 lg:py-12">
-        {sections.map(({ key, photo, focus }, i) => (
-          <EdgePhoto key={key} photo={photo} focus={focus} side={i % 2 ? "right" : "left"}>
-            <Reveal>
+      <PageBanner title={nav("missionValues")} object={compass} />
+      <div className="shell grid gap-28 pt-28 lg:gap-44 lg:pb-14 lg:pt-44">
+        {sections.map(({ key, photo, focus, object }, i) => (
+          <section key={key}>
+            <NotchedPhoto
+              photo={photo}
+              focus={focus}
+              object={object}
+              side={i % 2 ? "left" : "right"}
+            >
               <h2 className="enter text-title text-ink">{t(`${key}.title`)}</h2>
-              <p className="enter mt-6 text-intro" style={{ "--i": 1 } as CSSProperties}>
+              <p
+                className="enter mt-6 max-w-xl text-lg leading-relaxed"
+                style={{ "--i": 1 } as CSSProperties}
+              >
                 {t(`${key}.description`)}
               </p>
-            </Reveal>
-          </EdgePhoto>
+            </NotchedPhoto>
+          </section>
         ))}
       </div>
       <CTABanner />

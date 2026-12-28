@@ -5,6 +5,7 @@ import PageBanner from "@/components/PageBanner";
 import PageMain from "@/components/PageMain";
 import { PartnerLogo } from "@/components/Partners";
 import Reveal from "@/components/ui/Reveal";
+import { halves } from "@/objects";
 import { partners } from "@/photos";
 
 export default async function PartnersPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -13,22 +14,20 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
 
   return (
     <PageMain>
-      <PageBanner title={t("title")} subtitle={t("subtitle")} />
-      <section className="bg-sky pb-16 lg:pb-28">
-        <Reveal className="shell">
-          <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
-            {partners.map((partner, i) => (
-              <li
-                key={partner.name}
-                className="enter"
-                style={{ "--i": i % 5, "--from": "0 4rem" } as CSSProperties}
-              >
-                <PartnerLogo {...partner} />
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </section>
+      <PageBanner title={t("title")} subtitle={t("subtitle")} object={halves} />
+      <Reveal className="shell pt-28 lg:pt-44">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
+          {partners.map((partner, i) => (
+            <li
+              key={partner.name}
+              className="enter"
+              style={{ "--i": i % 5, "--from": "0 4rem" } as CSSProperties}
+            >
+              <PartnerLogo {...partner} />
+            </li>
+          ))}
+        </ul>
+      </Reveal>
       <CTABanner />
     </PageMain>
   );

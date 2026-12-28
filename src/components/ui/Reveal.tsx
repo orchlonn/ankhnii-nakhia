@@ -3,14 +3,14 @@
 import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { isRestoring } from "./restoring";
 
-const PHOTO_WAIT_MS = 500;
+const WAIT_MS = 500;
 
-/** Resolves once the photos inside can be drawn at once, or after a short wait. */
-function photosReady(el: Element) {
-  const photos = [...el.querySelectorAll("img")].filter((img) => !img.closest(".strip"));
+/** Resolves once the pictures inside can be drawn at once, or when the wait is over. */
+function picturesReady(el: HTMLElement) {
+  const pictures = [...el.querySelectorAll("img")].filter((img) => !img.closest(".strip"));
   return Promise.race([
-    Promise.allSettled(photos.map((img) => img.decode())),
-    new Promise((resolve) => setTimeout(resolve, PHOTO_WAIT_MS)),
+    Promise.allSettled(pictures.map((img) => img.decode())),
+    new Promise((resolve) => setTimeout(resolve, Number(el.dataset.reveal) || WAIT_MS)),
   ]);
 }
 
@@ -24,7 +24,7 @@ function getObserver() {
         // Anything already scrolled past counts as seen.
         if (!isIntersecting && boundingClientRect.top > 0) continue;
         observer?.unobserve(target);
-        photosReady(target).then(() => target.setAttribute("data-in", ""));
+        picturesReady(target as HTMLElement).then(() => target.setAttribute("data-in", ""));
       }
     },
     { rootMargin: "0px 0px -12% 0px" }
@@ -33,18 +33,21 @@ function getObserver() {
 }
 
 /**
- * Plays the entrance of every `.enter` inside it (or its own, if it has the
- * class) the first time it scrolls into view. The movement lives in
- * globals.css; this only sets `data-in`, so nothing re-renders.
+ * Plays the entrance of everything inside it the first time it scrolls into
+ * view: `.enter`, `.pop`, and the objects of a first screen. The movement lives
+ * in globals.css; this only sets `data-in`, so nothing re-renders.
  */
 export default function Reveal({
   children,
   className,
   style,
+  wait = WAIT_MS,
 }: {
   children: ReactNode;
   className?: string;
   style?: CSSProperties;
+  /** The longest to hold back for pictures that are still loading, in milliseconds. */
+  wait?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -62,7 +65,7 @@ export default function Reveal({
   }, []);
 
   return (
-    <div ref={ref} data-reveal="" className={className} style={style}>
+    <div ref={ref} data-reveal={wait} className={className} style={style}>
       {children}
     </div>
   );

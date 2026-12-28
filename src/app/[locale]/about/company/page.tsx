@@ -5,9 +5,10 @@ import CTABanner from "@/components/CTABanner";
 import Highlights from "@/components/Highlights";
 import PageBanner from "@/components/PageBanner";
 import PageMain from "@/components/PageMain";
-import StatPills from "@/components/StatPills";
+import Stats from "@/components/Stats";
 import PhotoStrip from "@/components/ui/PhotoStrip";
 import Reveal from "@/components/ui/Reveal";
+import { stacks } from "@/objects";
 import { companyPhotos } from "@/photos";
 
 export default async function CompanyPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -17,32 +18,37 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
 
   return (
     <PageMain>
-      <PageBanner title={t("history.title")} photo={companyPhotos[0]} focus="50% 55%" />
-      <section className="shell py-16 lg:py-28">
-        <Reveal className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:gap-20">
-          <p className="enter text-lead text-ink">{t("history.p1")}</p>
-          <div className="enter prose-text space-y-5" style={{ "--i": 1 } as CSSProperties}>
-            <p>{t("history.p2")}</p>
-            <p>{t("history.p3")}</p>
-            <p>{t("history.p4")}</p>
-          </div>
-        </Reveal>
-        <div className="mt-14 lg:mt-24">
-          <StatPills inRow />
-        </div>
-        <Highlights className="mt-14 lg:mt-24" />
-      </section>
-      <Reveal>
-        <div className="enter">
-          <PhotoStrip
-            photos={companyPhotos}
-            label={t("history.title")}
-            previousLabel={controls("previous")}
-            nextLabel={controls("next")}
-          />
+      <PageBanner title={t("history.title")} object={stacks} />
+      <Reveal className="shell grid gap-8 pt-28 lg:grid-cols-[7fr_5fr] lg:gap-[clamp(3rem,6vw,6rem)] lg:pt-44">
+        <p className="enter text-lead text-ink">{t("history.p1")}</p>
+        <div
+          className="enter space-y-5 text-lg leading-relaxed"
+          style={{ "--i": 1 } as CSSProperties}
+        >
+          <p>{t("history.p2")}</p>
+          <p>{t("history.p3")}</p>
+          <p>{t("history.p4")}</p>
         </div>
       </Reveal>
-      <Achievements />
+      <Stats className="pt-20 lg:pt-28" />
+      <div className="pt-20 lg:pt-28">
+        <Reveal>
+          <div className="enter">
+            <PhotoStrip
+              photos={companyPhotos}
+              label={t("history.title")}
+              previousLabel={controls("previous")}
+              nextLabel={controls("next")}
+            />
+          </div>
+        </Reveal>
+      </div>
+      <div className="pt-20 lg:pt-32">
+        <Highlights />
+      </div>
+      <div className="pt-28 lg:pt-44">
+        <Achievements />
+      </div>
       <CTABanner />
     </PageMain>
   );

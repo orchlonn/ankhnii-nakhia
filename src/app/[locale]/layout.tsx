@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geologica } from "next/font/google";
+import { Onest } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -9,14 +9,14 @@ import Footer from "@/components/Footer";
 import "../globals.css";
 
 // Mongolian Ө and Ү live in the cyrillic-ext subset, which many families lack.
-const geologica = Geologica({
+const onest = Onest({
   variable: "--ff-sans",
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
   weight: "variable",
 });
 
-// Phone browsers tint their own bars with it: the sky at the top of every page.
-export const viewport: Viewport = { themeColor: "#e3f0fb" };
+// Phone browsers tint their own bars with it: the white frame around every page.
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -61,12 +61,12 @@ export default async function LocaleLayout({ children, params }: Props) {
   const t = await getTranslations("controls");
 
   return (
-    <html lang={locale} className={geologica.variable}>
+    <html lang={locale} className={onest.variable}>
       <body className="antialiased">
         <NextIntlClientProvider>
           <a
             href="#main"
-            className="btn btn-brand fixed left-4 top-4 z-60 -translate-y-24 focus:translate-y-0"
+            className="btn btn-deep fixed left-4 top-4 z-60 -translate-y-24 focus:translate-y-0"
           >
             {t("skipToContent")}
           </a>

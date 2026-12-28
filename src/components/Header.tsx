@@ -1,23 +1,43 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import type { StaticImageData } from "next/image";
 import { ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
+import {
+  balloons,
+  bear,
+  box,
+  capsuleLime,
+  chat,
+  compass,
+  cross,
+  halves,
+  stacks,
+} from "@/objects";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { Logo } from "./ui/Logo";
+import Logo from "./ui/Logo";
+import Object3d from "./ui/Object3d";
 
 interface NavLink {
   label: string;
   href: string;
 }
 
-interface NavItem extends NavLink {
-  children?: NavLink[];
+interface SubLink extends NavLink {
+  object: StaticImageData;
 }
 
-const navLink =
-  "flex min-h-11 items-center rounded-full px-4 transition-colors duration-200 hover:bg-sky aria-[current=page]:bg-sky xl:px-5";
+interface NavItem extends NavLink {
+  children?: SubLink[];
+}
+
+const linkSize = "flex min-h-11 items-center px-4 xl:px-5";
+
+function SubmenuIcon({ object }: { object: StaticImageData }) {
+  return <Object3d src={object} sizes="48px" className="size-11 shrink-0 object-contain" />;
+}
 
 function Submenu({ item, pathname }: { item: NavItem; pathname: string }) {
   const [open, setOpen] = useState(false);
@@ -30,8 +50,6 @@ function Submenu({ item, pathname }: { item: NavItem; pathname: string }) {
   };
 
   useEffect(() => cancelClose, []);
-
-  const inside = item.children!.some((child) => child.href === pathname);
 
   return (
     <li
@@ -56,14 +74,14 @@ function Submenu({ item, pathname }: { item: NavItem; pathname: string }) {
       }}
     >
       <div
-        data-inside={inside}
-        className="flex rounded-full transition-colors duration-200 hover:bg-sky has-aria-[current=page]:bg-sky data-[inside=true]:bg-sky"
+        data-inside={item.children!.some((child) => child.href === pathname)}
+        className="bar-link flex rounded-full"
       >
         <Link
           href={item.href}
           onClick={() => setOpen(false)}
           aria-current={pathname === item.href ? "page" : undefined}
-          className="flex min-h-11 items-center rounded-s-full pl-4 xl:pl-5"
+          className={`${linkSize} rounded-s-full pr-0! xl:pr-0!`}
         >
           {item.label}
         </Link>
@@ -73,10 +91,11 @@ function Submenu({ item, pathname }: { item: NavItem; pathname: string }) {
           aria-expanded={open}
           aria-label={`${item.label}: ${t("submenu")}`}
           onClick={() => setOpen((o) => !o)}
-          className="grid h-11 w-9 cursor-pointer place-items-center rounded-e-full pr-1 xl:w-10 xl:pr-1.5"
+          className="grid h-11 w-9 cursor-pointer place-items-center rounded-e-full pr-1 xl:w-10"
         >
           <ChevronDown
             aria-hidden
+            strokeWidth={2.25}
             className={`size-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
           />
         </button>
@@ -85,18 +104,19 @@ function Submenu({ item, pathname }: { item: NavItem; pathname: string }) {
       <div
         data-open={open}
         inert={!open}
-        className="menu-panel absolute left-1/2 top-full w-80 -ml-40 pt-5"
+        className="menu-panel absolute left-1/2 top-full -ml-44 w-88 pt-4"
       >
-        <ul className="rounded-[2rem] bg-white p-2.5 shadow-float">
-          {item.children!.map((child) => (
-            <li key={child.href}>
+        <ul className="rounded-card bg-white p-2.5 text-ink shadow-float">
+          {item.children!.map(({ href, label, object }) => (
+            <li key={href}>
               <Link
-                href={child.href}
+                href={href}
                 onClick={() => setOpen(false)}
-                aria-current={pathname === child.href ? "page" : undefined}
-                className={`${navLink} min-h-12`}
+                aria-current={pathname === href ? "page" : undefined}
+                className="flex min-h-14 items-center gap-3 rounded-[1.5rem] px-3 leading-snug transition-colors duration-200 hover:bg-mist focus-visible:outline-deep aria-[current=page]:bg-mint"
               >
-                {child.label}
+                <SubmenuIcon object={object} />
+                {label}
               </Link>
             </li>
           ))}
@@ -109,10 +129,22 @@ function Submenu({ item, pathname }: { item: NavItem; pathname: string }) {
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const bar = useRef<HTMLElement>(null);
+  const pageTop = useRef<HTMLDivElement>(null);
   const t = useTranslations("header");
   const footer = useTranslations("footer");
   const controls = useTranslations("controls");
   const pathname = usePathname();
+
+  // The bar is see-through only while the top of the page is on screen.
+  useEffect(() => {
+    if (!pageTop.current) return;
+    const io = new IntersectionObserver(([entry]) =>
+      bar.current?.setAttribute("data-scrolled", String(!entry.isIntersecting))
+    );
+    io.observe(pageTop.current);
+    return () => io.disconnect();
+  }, []);
 
   // While the menu covers the screen, the page behind it is out of reach.
   useEffect(() => {
@@ -142,13 +174,18 @@ export default function Header() {
       label: t("nav.about"),
       href: "/about",
       children: [
-        { label: t("nav.aboutDropdown.ceoMessage"), href: "/about/ceo-message" },
-        { label: t("nav.aboutDropdown.company"), href: "/about/company" },
-        { label: t("nav.aboutDropdown.partners"), href: "/about/partners" },
-        { label: t("nav.aboutDropdown.missionValues"), href: "/about/mission-values" },
+        { label: t("nav.aboutDropdown.ceoMessage"), href: "/about/ceo-message", object: chat },
+        { label: t("nav.aboutDropdown.company"), href: "/about/company", object: stacks },
+        { label: t("nav.aboutDropdown.partners"), href: "/about/partners", object: halves },
+        {
+          label: t("nav.aboutDropdown.missionValues"),
+          href: "/about/mission-values",
+          object: compass,
+        },
         {
           label: t("nav.aboutDropdown.socialResponsibility"),
           href: "/about/social-responsibility",
+          object: balloons,
         },
       ],
     },
@@ -156,20 +193,24 @@ export default function Header() {
       label: t("nav.services"),
       href: "/services",
       children: [
-        { label: t("nav.servicesDropdown.distribution"), href: "/services/distribution" },
-        { label: t("nav.servicesDropdown.pharmacy"), href: "/services/pharmacy" },
+        {
+          label: t("nav.servicesDropdown.distribution"),
+          href: "/services/distribution",
+          object: box,
+        },
+        { label: t("nav.servicesDropdown.pharmacy"), href: "/services/pharmacy", object: cross },
         {
           label: t("nav.servicesDropdown.childrenHospital"),
           href: "/services/children-hospital",
+          object: bear,
         },
       ],
     },
+    { label: t("contactButton"), href: "/contact" },
   ];
 
-  const sheetLinks = nav.flatMap((item) => [
-    { ...item, top: true },
-    ...(item.children ?? []).map((child) => ({ ...child, top: false })),
-  ]);
+  let place = 0;
+  const queue = () => ({ "--i": place++ }) as CSSProperties;
 
   return (
     <div
@@ -179,17 +220,20 @@ export default function Header() {
         menuButton.current?.focus();
       }}
     >
+      <div ref={pageTop} aria-hidden className="absolute top-0 h-10 w-px" />
       <header
-        className="fixed inset-x-3 top-3 z-50 mx-auto flex h-16 max-w-[87rem] items-center justify-between rounded-full bg-white pl-5 pr-2 shadow-float sm:inset-x-5 lg:inset-x-6 lg:top-5 lg:h-17 lg:pl-7 lg:pr-2.5"
+        ref={bar}
+        data-menu={menuOpen}
+        className="bar on-dark fixed inset-x-(--frame) top-(--frame) z-50 flex h-16 items-center justify-between gap-6 rounded-full pl-5 pr-2 lg:top-5 lg:h-18 lg:px-[calc(var(--edge)-var(--frame))]"
         style={{ viewTransitionName: "site-header" }}
       >
         <Link href="/" onClick={closeMenu} className="shrink-0 rounded-full">
           <span className="sr-only">{t("companyName")}</span>
-          <Logo className="h-auto w-[clamp(7rem,36vw,9rem)] sm:w-44 lg:w-47" />
+          <Logo className="h-auto w-[clamp(7rem,36vw,9rem)] sm:w-40 xl:w-44" />
         </Link>
 
-        <nav className="absolute left-[48.5%] hidden -translate-x-1/2 lg:block xl:left-1/2">
-          <ul className="flex items-center whitespace-nowrap font-[450] text-ink xl:gap-1">
+        <nav className="bar-glass hidden rounded-full p-1.5 lg:block">
+          <ul className="flex items-center gap-0.5 whitespace-nowrap text-[0.975rem] font-medium">
             {nav.map((item) =>
               item.children ? (
                 <Submenu key={item.href} item={item} pathname={pathname} />
@@ -198,7 +242,7 @@ export default function Header() {
                   <Link
                     href={item.href}
                     aria-current={pathname === item.href ? "page" : undefined}
-                    className={navLink}
+                    className={`bar-link rounded-full ${linkSize}`}
                   >
                     {item.label}
                   </Link>
@@ -208,20 +252,17 @@ export default function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-1 lg:gap-2">
+        <div className="flex items-center gap-2">
           <LanguageSwitcher />
-          <Link href="/contact" className="btn btn-brand hidden min-h-12 px-6 py-0 text-base lg:flex">
-            {t("contactButton")}
-          </Link>
           <button
             ref={menuButton}
             type="button"
             aria-expanded={menuOpen}
             aria-label={menuOpen ? controls("closeMenu") : controls("openMenu")}
             onClick={() => setMenuOpen(!menuOpen)}
-            className="relative size-12 cursor-pointer rounded-full bg-brand text-white lg:hidden"
+            className="bar-glass relative size-12 cursor-pointer rounded-full lg:hidden"
           >
-            {["-translate-y-[5px]", "translate-y-[5px]"].map((rest, i) => (
+            {["-translate-y-[4px]", "translate-y-[4px]"].map((rest, i) => (
               <span
                 key={rest}
                 aria-hidden
@@ -237,38 +278,47 @@ export default function Header() {
       <div
         data-open={menuOpen}
         inert={!menuOpen}
-        className="menu-sheet on-dark fixed inset-x-0 top-0 z-40 h-dvh overflow-y-auto overscroll-contain rounded-b-[2.5rem] bg-forest text-white lg:hidden"
+        className="menu-sheet on-dark fixed inset-(--frame) z-40 overflow-y-auto overscroll-contain rounded-panel bg-night text-white lg:hidden"
       >
-        <nav className="shell flex min-h-full flex-col justify-between gap-8 pb-8 pt-24">
+        <nav className="flex min-h-full flex-col justify-between gap-8 px-5 pb-5 pt-20">
           <ul>
-            {sheetLinks.map((link, i) => (
-              <li key={link.href} style={{ "--i": i } as CSSProperties}>
+            {nav.slice(0, -1).map((item) => (
+              <li key={item.href} style={queue()} className="mt-2">
                 <Link
-                  href={link.href}
+                  href={item.href}
                   onClick={closeMenu}
-                  aria-current={pathname === link.href ? "page" : undefined}
-                  className={`flex items-center aria-[current=page]:text-sprout ${
-                    link.top
-                      ? "mt-3 min-h-12 text-[1.75rem] font-semibold tracking-[-0.025em]"
-                      : "min-h-11 text-lg text-dew"
-                  }`}
+                  aria-current={pathname === item.href ? "page" : undefined}
+                  className="flex min-h-12 items-center text-2xl font-semibold tracking-[-0.03em] aria-[current=page]:text-lime"
                 >
-                  {link.label}
+                  {item.label}
                 </Link>
+                {item.children && (
+                  <ul className="mb-3">
+                    {item.children.map(({ href, label, object }) => (
+                      <li key={href} style={queue()}>
+                        <Link
+                          href={href}
+                          onClick={closeMenu}
+                          aria-current={pathname === href ? "page" : undefined}
+                          className="flex min-h-12 items-center gap-3 text-[1.0625rem] leading-tight text-haze aria-[current=page]:text-lime"
+                        >
+                          <SubmenuIcon object={object} />
+                          {label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
-          <ul className="grid gap-3">
-            <li style={{ "--i": 8 } as CSSProperties}>
-              <Link
-                href="/contact"
-                onClick={closeMenu}
-                className="btn w-full bg-sprout font-semibold text-ink"
-              >
+          <ul className="grid gap-2">
+            <li style={queue()}>
+              <Link href="/contact" onClick={closeMenu} className="btn btn-white w-full">
                 {t("contactButton")}
               </Link>
             </li>
-            <li className="flex justify-between" style={{ "--i": 9 } as CSSProperties}>
+            <li className="flex justify-between px-1" style={queue()}>
               <a href="tel:+97698009898" className="flex min-h-11 items-center text-lg">
                 {footer("phone")}
               </a>
@@ -278,6 +328,11 @@ export default function Header() {
             </li>
           </ul>
         </nav>
+        <Object3d
+          src={capsuleLime}
+          sizes="8rem"
+          className="absolute right-6 top-20 w-24 rotate-12"
+        />
       </div>
     </div>
   );

@@ -3,7 +3,7 @@ import CTABanner from "@/components/CTABanner";
 import PageBanner from "@/components/PageBanner";
 import PageMain from "@/components/PageMain";
 import Products from "@/components/Products";
-import { distributionPhotos } from "@/photos";
+import { pin } from "@/objects";
 
 export default async function ProductsPage({ params }: { params: Promise<{ locale: string }> }) {
   setRequestLocale((await params).locale);
@@ -11,12 +11,7 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
 
   return (
     <PageMain>
-      <PageBanner
-        title={t("title")}
-        subtitle={t("subtitle")}
-        photo={distributionPhotos[2]}
-        focus="50% 45%"
-      />
+      <PageBanner title={t("title")} subtitle={t("subtitle")} object={pin} />
       <Products />
       <CTABanner />
     </PageMain>

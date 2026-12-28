@@ -5,6 +5,7 @@ import PageBanner from "@/components/PageBanner";
 import PageMain from "@/components/PageMain";
 import PhotoStrip from "@/components/ui/PhotoStrip";
 import Reveal from "@/components/ui/Reveal";
+import { balloons } from "@/objects";
 import { conferencePhotos, healthDayPhotos, paradePhotos } from "@/photos";
 
 const chapters = [
@@ -21,24 +22,18 @@ export default async function SocialResponsibilityPage({
   setRequestLocale((await params).locale);
   const t = await getTranslations("about.socialResponsibility");
   const controls = await getTranslations("controls");
-  const photos = await getTranslations("photos");
 
   return (
     <PageMain>
-      <PageBanner
-        title={t("title")}
-        photo={healthDayPhotos[0]}
-        photoAlt={photos("healthDay")}
-        focus="50% 60%"
-      />
-      <div className="space-y-20 py-16 lg:space-y-32 lg:py-28">
+      <PageBanner title={t("title")} object={balloons} />
+      <div className="space-y-24 pt-28 lg:space-y-36 lg:pt-44">
         {chapters.map(({ text, photos }) => (
           <section key={text[0]}>
-            <Reveal className="shell grid gap-6 lg:grid-cols-[7fr_5fr] lg:gap-20">
+            <Reveal className="shell grid gap-6 lg:grid-cols-[7fr_5fr] lg:gap-[clamp(3rem,6vw,6rem)]">
               {text.map((key, i) => (
                 <p
                   key={key}
-                  className={`enter ${i ? "prose-text" : "text-intro text-ink"}`}
+                  className={`enter ${i ? "text-lg leading-relaxed" : "text-[clamp(1.25rem,1.75vw,1.5rem)] font-medium leading-normal tracking-[-0.015em] text-ink"}`}
                   style={{ "--i": i } as CSSProperties}
                 >
                   {t(key)}

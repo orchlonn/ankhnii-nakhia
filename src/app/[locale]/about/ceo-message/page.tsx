@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import CTABanner from "@/components/CTABanner";
 import PageBanner from "@/components/PageBanner";
 import PageMain from "@/components/PageMain";
+import Photo from "@/components/ui/Photo";
 import Reveal from "@/components/ui/Reveal";
 import { ceo } from "@/photos";
 
@@ -16,11 +17,26 @@ export default async function CeoMessagePage({
 
   return (
     <PageMain>
-      <PageBanner title={t("title")} photo={ceo} photoAlt={t("name")} focus="50% 57%" tall />
-      <section className="shell grid gap-10 py-16 lg:grid-cols-[4fr_8fr] lg:gap-20 lg:py-28">
+      <PageBanner title={t("title")}>
+        <div className="relative aspect-4/5 overflow-clip rounded-card shadow-float">
+          <Photo
+            src={ceo}
+            alt={t("name")}
+            fill
+            loading="eager"
+            fetchPriority="high"
+            sizes="(min-width: 64rem) 25vw, 13rem"
+            className="object-cover object-[50%_60%]"
+          />
+        </div>
+      </PageBanner>
+      <section className="shell grid gap-10 pt-28 lg:grid-cols-[4fr_8fr] lg:gap-20 lg:pt-44">
         <Reveal className="order-2 lg:sticky lg:top-32 lg:order-none lg:self-start">
           <p className="enter text-heading text-ink">{t("name")}</p>
-          <p className="enter mt-2 max-w-xs text-lg" style={{ "--i": 1 } as CSSProperties}>
+          <p
+            className="enter mt-2 max-w-xs text-lg leading-snug"
+            style={{ "--i": 1 } as CSSProperties}
+          >
             {t("position")}
           </p>
         </Reveal>

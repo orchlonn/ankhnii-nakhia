@@ -1,56 +1,59 @@
-import { ArrowRight } from "lucide-react";
+import type { CSSProperties } from "react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { building } from "@/photos";
-import Capsule, { tones } from "./ui/Capsule";
-import Photo from "./ui/Photo";
+import { pile } from "@/objects";
+import Object3d from "./ui/Object3d";
 import Reveal from "./ui/Reveal";
 
-/** The company building with a call to get in touch, as the last word of a page. */
-export default async function CTABanner() {
+/**
+ * The last word of a page: a heap of medicine and one thing to do. The footer
+ * slides over its lower edge, so it has to be the last thing in the page.
+ */
+export default async function CTABanner({
+  title,
+  description,
+  action,
+}: {
+  title?: string;
+  description?: string;
+  /** The button, if it is not the one to the contact page. */
+  action?: { label: string; href: string };
+}) {
   const t = await getTranslations("ctaBanner");
 
   return (
-    <section className="relative isolate overflow-hidden">
-      <div className="drift absolute -inset-y-[8%] inset-x-0 -z-1">
-        <Photo
-          src={building}
-          alt=""
-          fill
-          sizes="(min-width: 64rem) 100vw, 200vw"
-          className="object-cover object-[45%_20%]"
-        />
-      </div>
-      <div className="mx-auto max-w-[93rem] px-3 pb-3 pt-72 sm:px-5 sm:pb-5 lg:px-6 lg:pb-6 lg:pt-[27rem]">
-        <Reveal>
-          <Capsule
-            className="@2xl:min-h-72"
-            start={{
-              className: `${tones.brand} [--from:0_-6rem] @2xl:[--from:-14rem_0] @2xl:flex-1`,
-              content: (
-                <div className="flex h-full items-center px-8 pb-10 pt-16 text-center @2xl:py-8 @2xl:pl-[13%] @2xl:pr-8 @2xl:text-left">
-                  <h2 className="w-full text-title @5xl:text-[clamp(3rem,5vw,4.5rem)]">{t("title")}</h2>
-                </div>
-              ),
-            }}
-            end={{
-              className: `${tones.sprout} [--from:0_6rem] @2xl:[--from:14rem_0] @2xl:w-[38%] @4xl:w-[32%]`,
-              content: (
-                <Link
-                  href="/contact"
-                  className="flex h-full flex-col items-center justify-center gap-5 px-10 pb-16 pt-9 text-center focus-visible:-outline-offset-8 focus-visible:outline-ink @2xl:items-start @2xl:py-8 @2xl:pl-10 @2xl:pr-14 @2xl:text-left"
-                >
-                  <span className="leading-normal">{t("description")}</span>
-                  <span className="flex items-center gap-3 whitespace-nowrap text-2xl font-semibold tracking-tight @2xl:text-xl @4xl:text-2xl">
-                    {t("button")}
-                    <ArrowRight aria-hidden className="capsule-arrow size-6 shrink-0" />
-                  </span>
-                </Link>
-              ),
-            }}
+    <div className="px-(--frame) pt-24 lg:pt-36">
+      <section className="on-dark relative -mb-(--radius-panel) overflow-clip rounded-t-panel bg-sea pb-(--radius-panel) text-foam">
+        <div className="fade-up absolute inset-x-0 bottom-0 h-108 lg:h-full">
+          <Object3d
+            src={pile}
+            sizes="(min-width: 64rem) 100vw, 260vw"
+            className="zoom size-full object-cover object-[77%_50%] lg:object-[45%_50%]"
           />
+        </div>
+        <Reveal className="panel-shell relative max-w-[54rem] pb-84 pt-14 lg:py-[clamp(4rem,9vw,8.5rem)]">
+          <h2 className="enter text-[clamp(2.6rem,5.2vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-white">
+            {title ?? t("title")}
+          </h2>
+          <p
+            className="enter mt-6 max-w-[30rem] text-lg leading-relaxed"
+            style={{ "--i": 1 } as CSSProperties}
+          >
+            {description ?? t("description")}
+          </p>
+          <div className="enter mt-8" style={{ "--i": 2 } as CSSProperties}>
+            {action ? (
+              <a href={action.href} className="btn btn-white">
+                {action.label}
+              </a>
+            ) : (
+              <Link href="/contact" className="btn btn-white">
+                {t("button")}
+              </Link>
+            )}
+          </div>
         </Reveal>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

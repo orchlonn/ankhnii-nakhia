@@ -3,12 +3,13 @@ import { ViewTransition } from "react";
 import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { bannerSizes } from "./PageBanner";
 import { services, type ServiceKey } from "./services-data";
-import Capsule, { tones } from "./ui/Capsule";
-import Photo from "./ui/Photo";
+import Object3d from "./ui/Object3d";
+import ObjectCard from "./ui/ObjectCard";
 import Reveal from "./ui/Reveal";
 
-/** The services as capsules: half words, half photo. Each opens its own page. */
+/** The services, a card each. A card's object travels along to its page. */
 export default async function Services({
   except,
   heading: Heading = "h3",
@@ -17,75 +18,42 @@ export default async function Services({
   heading?: "h2" | "h3";
 }) {
   const t = await getTranslations("services");
+  const shown = services.filter((service) => service.key !== except);
 
   return (
-    <div className="grid gap-4 lg:gap-6">
-      {services
-        .filter((service) => service.key !== except)
-        .map(({ key, href, photo, focus, tone, arrow }, i) => {
-          const words = {
-            className: `${tones[tone]} @2xl:flex-1`,
-            content: (
-              <div
-                className={`flex h-full flex-col items-center gap-6 px-8 text-center @2xl:flex-row @2xl:justify-between @2xl:gap-10 @2xl:py-0 @2xl:text-left ${
-                  i % 2
-                    ? "pb-12 pt-9 @2xl:pl-[8%] @2xl:pr-12"
-                    : "pb-9 pt-16 @2xl:pl-[16%] @2xl:pr-8"
-                }`}
-              >
-                <div className="max-w-[30rem]">
-                  <Heading className="text-heading">
-                    <Link href={href} className="focus-visible:outline-none">
-                      {t(`${key}.title`)}
-                    </Link>
-                  </Heading>
-                  <p className="mt-4 leading-relaxed">{t(`${key}.desc`)}</p>
-                </div>
-                <span
-                  aria-hidden
-                  className={`capsule-arrow grid size-16 shrink-0 place-items-center rounded-full @2xl:hidden @4xl:grid ${arrow}`}
-                >
-                  <ArrowRight className="size-6" strokeWidth={1.75} />
-                </span>
-              </div>
-            ),
-          };
-          const picture = {
-            className: "h-60 @2xl:h-auto @2xl:w-[41%]",
-            content: (
-              <ViewTransition name={`photo-${key}`} share="photo" default="none">
-                <div className="absolute inset-0">
-                  <Photo
-                    src={photo}
-                    alt=""
-                    fill
-                    sizes="(min-width: 64rem) 50vw, 90vw"
-                    className="object-cover"
-                    style={{ objectPosition: focus }}
-                  />
-                </div>
-              </ViewTransition>
-            ),
-          };
-
-          return (
-            <Reveal key={key}>
-              <Capsule
-                className="relative rounded-[11rem] has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-brand @2xl:h-[20.5rem] @2xl:rounded-full"
-                start={i % 2 ? picture : words}
-                end={i % 2 ? words : picture}
-              >
-                {/* The title is the real link. This lets a click land anywhere. */}
-                <Link
-                  href={href}
-                  aria-hidden
-                  tabIndex={-1}
-                  className="absolute inset-0 z-1 rounded-[inherit]"
-                />
-              </Capsule>
-            </Reveal>
-          );
-        })}
-    </div>
+    <Reveal
+      className={`grid gap-x-5 gap-y-30 pt-26 md:grid-cols-2 ${
+        shown.length > 2 ? "lg:grid-cols-3" : ""
+      }`}
+    >
+      {shown.map(({ key, href, object, tone }, i) => (
+        <ObjectCard
+          key={key}
+          tone={tone}
+          place={i}
+          object={
+            <ViewTransition name={`object-${key}`} share="object" default="none">
+              <Object3d src={object} sizes={bannerSizes} className="h-auto w-full" />
+            </ViewTransition>
+          }
+        >
+          <Heading className="mt-auto text-[1.75rem] font-semibold leading-tight tracking-[-0.035em] text-ink">
+            {/* The title is the link, stretched over the whole card. */}
+            <Link
+              href={href}
+              className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-offset-3 focus-visible:after:outline-deep"
+            >
+              {t(`${key}.title`)}
+            </Link>
+          </Heading>
+          <p className="mt-3 grow">{t(`${key}.desc`)}</p>
+          <span aria-hidden className="mt-6">
+            <span className="go size-13 bg-ink">
+              <ArrowRight className="size-5.5" strokeWidth={2.25} />
+            </span>
+          </span>
+        </ObjectCard>
+      ))}
+    </Reveal>
   );
 }

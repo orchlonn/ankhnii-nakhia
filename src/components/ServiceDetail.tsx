@@ -1,12 +1,13 @@
 import type { CSSProperties } from "react";
 import type { StaticImageData } from "next/image";
 import { getTranslations } from "next-intl/server";
+import { capsuleLime, tabletWhite } from "@/objects";
 import CTABanner from "./CTABanner";
 import PageBanner from "./PageBanner";
 import PageMain from "./PageMain";
 import Services from "./Services";
 import { services, type ServiceKey } from "./services-data";
-import Capsule, { tones } from "./ui/Capsule";
+import Object3d from "./ui/Object3d";
 import PhotoStrip from "./ui/PhotoStrip";
 import Reveal from "./ui/Reveal";
 
@@ -30,7 +31,7 @@ export default async function ServiceDetail({
   const t = await getTranslations("services");
   const controls = await getTranslations("controls");
   const title = t(`${service}.title`);
-  const { photo, focus } = services.find(({ key }) => key === service)!;
+  const { object } = services.find(({ key }) => key === service)!;
   const [first, ...rest] = text;
   // The pharmacy's heading only repeats the title above.
   const repeats = heading === title;
@@ -38,18 +39,21 @@ export default async function ServiceDetail({
 
   return (
     <PageMain>
-      <PageBanner title={title} photo={photo} focus={focus} morph={`photo-${service}`} />
+      <PageBanner title={title} object={object} travels={`object-${service}`} />
 
-      <section className="py-16 lg:py-28">
+      <section className="pt-28 lg:pt-40">
         <Reveal className="shell">
           {!repeats && (
-            <h2 className="enter mb-8 max-w-4xl text-title text-ink lg:mb-12">{heading}</h2>
+            <h2 className="enter mb-8 max-w-5xl text-title text-ink lg:mb-12">{heading}</h2>
           )}
-          <div className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:gap-20">
-            <p className="enter text-intro text-ink" style={{ "--i": 1 } as CSSProperties}>
+          <div className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:gap-[clamp(3rem,6vw,6rem)]">
+            <p className="enter text-lead text-ink" style={{ "--i": 1 } as CSSProperties}>
               {first}
             </p>
-            <div className="enter prose-text space-y-5" style={{ "--i": 2 } as CSSProperties}>
+            <div
+              className="enter space-y-5 text-lg leading-relaxed"
+              style={{ "--i": 2 } as CSSProperties}
+            >
               {rest.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -57,31 +61,7 @@ export default async function ServiceDetail({
           </div>
         </Reveal>
 
-        {goals.length > 0 && (
-          <div className="shell mt-14 grid gap-4 lg:mt-20 lg:gap-6">
-            {goals.map((goal, i) => (
-              <Reveal key={goal.title}>
-                <Capsule
-                  className="@2xl:min-h-52"
-                  start={{
-                    className: `${tones[i % 2 ? "forest" : "brand"]} grid items-center px-8 pb-8 pt-14 text-center @2xl:w-[36%] @2xl:py-8 @2xl:pl-[6%] @2xl:pr-8 @2xl:text-left`,
-                    content: (
-                      <GoalHeading className="text-heading">
-                        {goal.title.replace(/:$/, "")}
-                      </GoalHeading>
-                    ),
-                  }}
-                  end={{
-                    className: `${tones.sky} grid items-center px-8 pb-16 pt-8 text-center @2xl:flex-1 @2xl:py-8 @2xl:pl-10 @2xl:pr-[9%] @2xl:text-left`,
-                    content: <p className="text-lg leading-relaxed">{goal.text}</p>,
-                  }}
-                />
-              </Reveal>
-            ))}
-          </div>
-        )}
-
-        <Reveal className="mt-14 lg:mt-20">
+        <Reveal className="mt-16 lg:mt-24">
           <div className="enter">
             <PhotoStrip
               photos={photos}
@@ -92,11 +72,39 @@ export default async function ServiceDetail({
             />
           </div>
         </Reveal>
+
+        {goals.length > 0 && (
+          <div className="shell mt-20 grid gap-5 lg:mt-28">
+            {goals.map((goal, i) => (
+              <Reveal key={goal.title}>
+                <div
+                  className={`enter relative grid gap-4 rounded-card bg-linear-to-b px-7 py-9 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-10 lg:px-12 lg:py-14 ${
+                    i % 2 ? "from-lime-top to-lime-end" : "from-mint-top to-mint-end"
+                  }`}
+                >
+                  <div className="flex items-center gap-5 lg:gap-7">
+                    <div className="pop w-20 shrink-0 lg:-ml-2 lg:w-28">
+                      <Object3d
+                        src={i % 2 ? capsuleLime : tabletWhite}
+                        sizes="8rem"
+                        className="h-auto w-full"
+                      />
+                    </div>
+                    <GoalHeading className="text-heading text-ink">
+                      {goal.title.replace(/:$/, "")}
+                    </GoalHeading>
+                  </div>
+                  <p className="text-lg leading-relaxed">{goal.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        )}
       </section>
 
-      <section className="shell pb-20 lg:pb-28">
+      <section className="shell pt-28 lg:pt-40">
         <Reveal>
-          <h2 className="enter mb-8 text-title text-ink lg:mb-12">{t("title")}</h2>
+          <h2 className="enter text-title text-ink">{t("title")}</h2>
         </Reveal>
         <Services except={service} />
       </section>

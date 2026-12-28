@@ -1,32 +1,49 @@
 import type { CSSProperties } from "react";
 import { getTranslations } from "next-intl/server";
-import { tones } from "./ui/Capsule";
+import {
+  bear,
+  box,
+  capsuleLime,
+  capsuleTeal,
+  cross,
+  softgel,
+} from "@/objects";
+import Object3d from "./ui/Object3d";
+import { tones } from "./ui/ObjectCard";
 import Reveal from "./ui/Reveal";
 
 const branches = [
-  { key: "ankhnyNakhia", tone: "brand" },
-  { key: "azynNakhia1", tone: "sprout" },
-  { key: "azynNakhia2", tone: "skyDeep" },
-  { key: "shineNakhia", tone: "forest" },
-  { key: "azKids", tone: "sky" },
-  { key: "supply", tone: "brand" },
+  { key: "ankhnyNakhia", object: cross, tone: "mint" },
+  { key: "azynNakhia1", object: capsuleTeal, tone: "lime" },
+  { key: "azynNakhia2", object: softgel, tone: "amber" },
+  { key: "shineNakhia", object: capsuleLime, tone: "mint" },
+  { key: "azKids", object: bear, tone: "amber" },
+  { key: "supply", object: box, tone: "lime" },
 ] as const;
 
-/** The branches, a capsule each. */
+/** The branches, a card each. */
 export default async function Products() {
   const t = await getTranslations("products");
 
   return (
-    <Reveal className="shell py-16 lg:py-28">
-      <ul className="grid gap-4 lg:grid-cols-2 lg:gap-6">
-        {branches.map(({ key, tone }, i) => (
+    <Reveal className="shell pt-28 lg:pt-44">
+      <ul className="grid gap-x-5 gap-y-10 md:grid-cols-2 lg:gap-y-12">
+        {branches.map(({ key, object, tone }, i) => (
           <li
             key={key}
-            className={`enter grid min-h-44 content-center rounded-full px-14 py-8 lg:min-h-56 lg:px-20 ${tones[tone]}`}
-            style={{ "--i": i, "--from": i % 2 ? "6rem 0" : "-6rem 0" } as CSSProperties}
+            className={`enter flex min-h-44 items-center justify-between gap-4 rounded-card bg-linear-to-b py-7 pl-7 pr-4 lg:min-h-56 lg:pl-10 lg:pr-8 ${tones[tone]}`}
+            style={{ "--i": i } as CSSProperties}
           >
-            <h2 className="text-heading">{t(`${key}.name`)}</h2>
-            <p className="mt-2 max-w-sm text-lg leading-snug">{t(`${key}.desc`)}</p>
+            <div>
+              <h2 className="text-heading text-ink">{t(`${key}.name`)}</h2>
+              <p className="mt-2 max-w-64 leading-snug">{t(`${key}.desc`)}</p>
+            </div>
+            <div
+              className="pop -my-10 w-32 shrink-0 sm:w-40 lg:-my-14 lg:w-56"
+              style={{ "--i": i + 1 } as CSSProperties}
+            >
+              <Object3d src={object} sizes="14rem" className="h-auto w-full" />
+            </div>
           </li>
         ))}
       </ul>

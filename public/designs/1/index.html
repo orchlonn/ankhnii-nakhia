@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Загвар 1 | Анхны Нахиа</title>
+<link rel="stylesheet" href="../fonts/onest.css">
+<style>
+:root{
+  --ink:#06332c; --body:#3f615b; --teal:#00ac94; --deep:#00705f; --night:#043b33;
+  --mint:#cdf3ea; --mist:#f3fbf9; --lime:#a9dd52; --amber:#ffb63a;
+  --edge:clamp(1.25rem,5vw,4.75rem); --out:cubic-bezier(.16,1,.3,1); --spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:#fff}
+body{font-family:Onest,system-ui,sans-serif;color:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3{color:var(--ink);font-weight:600;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.5rem;padding:0 1.9rem;border-radius:99px;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;transition:scale .5s var(--spring),background-color .2s}
+.btn:active{scale:.96}
+.btn-white{background:#fff;color:var(--deep)} .btn-white:hover{background:#e9fff9}
+.btn-line{color:#fff;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.55)} .btn-line:hover{background:rgb(255 255 255/.14)}
+
+/* header */
+header{position:absolute;z-index:20;inset:1.5rem 0 auto;padding:0 calc(var(--edge) - .25rem);display:flex;align-items:center;gap:2rem;color:#fff}
+header .logo{display:block;width:10.5rem}
+header .logo svg{display:block;width:100%}
+nav{margin-inline:auto;display:flex;gap:.25rem;padding:.35rem;border-radius:99px;background:rgb(255 255 255/.14);box-shadow:inset 0 0 0 1px rgb(255 255 255/.22)}
+nav a{padding:.6rem 1.15rem;border-radius:99px;font-weight:500;font-size:.975rem;transition:background-color .2s}
+nav a:hover,nav a[aria-current]{background:rgb(255 255 255/.2)}
+.lang{width:2.9rem;height:2.9rem;border-radius:99px;display:grid;place-items:center;font-weight:600;font-size:.9rem;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.45)}
+
+/* hero */
+.hero{position:relative;padding:.75rem .75rem 0}
+.screen{position:relative;height:min(56rem,calc(100svh - 1.5rem));min-height:42rem;border-radius:2.75rem;overflow:clip;color:#e4fffa;
+  background:radial-gradient(46% 66% at 71% 50%,#6df0db 0%,#2ccdb6 36%,rgb(0 160 138/0) 78%),linear-gradient(112deg,#006a5a 0%,#00806f 38%,#00a890 100%)}
+.copy{position:relative;z-index:3;height:100%;padding:7rem 0 4.5rem calc(var(--edge) - .75rem);display:flex;flex-direction:column;justify-content:center;max-width:52rem}
+h1{color:#fff;font-size:clamp(3.3rem,7.7vw,8.25rem);line-height:.99;letter-spacing:-.05em}
+h1 span{display:block;overflow:clip;overflow-clip-margin:.12em;padding-bottom:.06em}
+h1 b{display:block;font-weight:600}
+.lead{max-width:31rem;margin-top:1.6rem;font-size:1.1875rem;line-height:1.55}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.25rem}
+.stage{position:absolute;z-index:2;top:3.2rem;left:71.5%;height:min(60rem,calc(100svh + 2.2rem));min-height:44rem;aspect-ratio:1240/1700;translate:-50% 0;pointer-events:none}
+.stage div,.stage img{position:absolute;inset:0;width:100%;height:100%}
+.screen>.par{position:absolute;inset:0;pointer-events:none} .fl{position:absolute;z-index:1;pointer-events:none}
+main{overflow-x:clip}
+.near{z-index:4}
+.shade{position:absolute;left:24%;right:36%;bottom:-1.5%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgb(0 60 50/.45),transparent)}
+
+/* numbers */
+.stats{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:2rem;padding:4.5rem var(--edge) 0}
+.stats dt{font-size:1rem;margin-top:.35rem}
+.stats div{display:flex;flex-direction:column-reverse}
+.stats dd{font-size:clamp(2.75rem,5vw,4.75rem);font-weight:600;letter-spacing:-.055em;line-height:1;color:var(--deep);font-variant-numeric:tabular-nums}
+
+/* who we are */
+.intro{position:relative;padding:clamp(5rem,10vw,9.5rem) var(--edge) 0;display:grid;grid-template-columns:repeat(12,1fr);align-items:end}
+.intro figure{grid-area:1/5/2/13;border-radius:2.75rem;overflow:clip;aspect-ratio:3/2}
+.intro figure img{width:100%;height:100%;object-fit:cover}
+.intro .panel{grid-area:1/1/2/8;z-index:1;margin-bottom:-3.5rem;background:#fff;border-radius:2.75rem;padding:clamp(2rem,4vw,3.75rem) clamp(2rem,4vw,3.75rem) clamp(2rem,4vw,3.5rem) 0;border-bottom-left-radius:0}
+.intro h2{font-size:clamp(2.3rem,4.3vw,4.25rem)}
+.intro p{margin-top:1.5rem;max-width:36rem}
+.intro .orn{position:absolute;z-index:2;right:calc(var(--edge) - 3.2rem);top:clamp(2rem,6vw,5.5rem);width:clamp(9rem,17vw,16.5rem)}
+.more{display:inline-flex;align-items:center;gap:.7rem;margin-top:1.75rem;font-weight:600;color:var(--deep)}
+.more i{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:var(--deep);color:#fff;transition:translate .5s var(--spring)}
+.more:hover i{translate:.35rem 0}
+
+/* services */
+.services{padding:clamp(7rem,13vw,12.5rem) var(--edge) 0}
+.services header{all:unset}
+.head{display:grid;grid-template-columns:7fr 5fr;gap:2rem;align-items:end}
+.head h2,.values h2,.partners h2{font-size:clamp(2.3rem,4.6vw,4.5rem)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:8.5rem}
+.card{position:relative;border-radius:2.5rem;padding:17rem 2.25rem 2.25rem;display:flex;flex-direction:column;min-height:34rem;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--c);transition:scale .7s var(--spring)}
+.card img{position:absolute;left:50%;top:-6.5rem;width:min(23.5rem,96%);translate:-50% 0;transition:translate .8s var(--spring),rotate .8s var(--spring)}
+.card:hover img{translate:-50% -1.1rem;rotate:-4deg}
+.card h3{font-size:1.875rem;margin-top:auto}
+.card p{margin-top:.8rem;font-size:1rem;line-height:1.55;color:#33544e}
+.card a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.card .go{margin-top:1.5rem;width:3.25rem;height:3.25rem;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;transition:translate .5s var(--spring)}
+.card:hover .go{translate:.4rem 0}
+.c1{--c:linear-gradient(180deg,#d5f7ef,#a9ecdc)} .c2{--c:linear-gradient(180deg,#eef9dc,#d3f09c)} .c3{--c:linear-gradient(180deg,#fff3da,#ffdc98)}
+
+/* values */
+.values{position:relative;margin:clamp(6rem,11vw,10rem) .75rem 0;border-radius:2.75rem;padding:clamp(4rem,7vw,7rem) calc(var(--edge) - .75rem) clamp(4rem,7vw,6.5rem);background:radial-gradient(60% 90% at 85% 0%,#0a7a69,transparent),var(--night);color:#bfe6de;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(2rem,4vw,4rem)}
+.values h3{color:#fff;font-size:1.75rem;line-height:1.12;margin-top:1.5rem}
+.values p{margin-top:.9rem;font-size:1rem}
+.values img{width:9.5rem;margin:-.5rem 0 0 -1.25rem}
+
+/* partners */
+.partners{padding:clamp(6rem,10vw,9rem) 0 0;text-align:center}
+.partners p{margin-top:.75rem}
+.belt{position:relative;margin-top:3rem;overflow:clip} .belt::before,.belt::after{content:"";position:absolute;z-index:1;inset:0 auto 0 0;width:9vw;background:linear-gradient(90deg,#fff,rgb(255 255 255/0))} .belt::after{inset:0 0 0 auto;rotate:180deg}
+.belt ul{display:flex;gap:1rem;width:max-content;padding:0;list-style:none;animation:belt 48s linear infinite}
+.belt li{width:13.5rem;height:7.5rem;border-radius:1.75rem;background:#fff;box-shadow:inset 0 0 0 1.5px #d8ece7;display:grid;place-items:center;padding:1.4rem 1.8rem}
+.belt img{max-height:4rem;width:auto;object-fit:contain}
+@keyframes belt{to{transform:translateX(-50%)}}
+
+/* call */
+.call{position:relative;margin:clamp(6rem,10vw,9rem) .75rem .75rem;border-radius:2.75rem;overflow:clip;color:#e4fffa;background:#00806f}
+.band{position:relative;overflow:clip}
+.call .pile{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 50%}
+.call .in{position:relative;padding:clamp(4rem,9vw,8.5rem) calc(var(--edge) - .75rem);max-width:50rem}
+.call h2{color:#fff;font-size:clamp(2.6rem,5.2vw,5.5rem)}
+.call p{margin:1.5rem 0 2.25rem;max-width:30rem;font-size:1.125rem}
+footer{position:relative;background:var(--night);color:#a9d6cd;padding:3.25rem calc(var(--edge) - .75rem) 2.25rem;display:grid;grid-template-columns:1.3fr 1fr 1fr 1.4fr;gap:2.5rem;font-size:1rem}
+footer h3{color:#fff;font-size:1.0625rem;letter-spacing:-.01em;margin-bottom:.9rem}
+footer ul{list-style:none;padding:0;display:grid;gap:.55rem} footer a:hover{color:#fff}
+footer .logo{width:11rem;color:#fff;display:block} footer small{grid-column:1/-1;font-size:.9375rem;padding-top:1.75rem;border-top:1px solid rgb(255 255 255/.14)}
+
+/* ---- motion ---- */
+@keyframes arrive{from{transform:translateY(14%) rotate(-13deg) scale(.82);opacity:0}}
+@keyframes uncap{0%,32%{transform:var(--closed);animation-timing-function:ease-out}36%{transform:var(--closed) translateY(.9%)}to{transform:none}}
+@keyframes grow{0%,33%{transform:scale(.4,.5)}to{transform:none}}
+@keyframes line{from{transform:translateY(105%)}}
+@keyframes up{from{transform:translateY(1.5rem);opacity:0}}
+@keyframes bob{from{translate:0 -.55rem;rotate:-.7deg}to{translate:0 .55rem;rotate:.7deg}}
+@keyframes bobcap{from{translate:0 -.5rem;rotate:-1.6deg}to{translate:.25rem .35rem;rotate:1.4deg}}
+@keyframes sway{from{rotate:-1.1deg}to{rotate:1.3deg}}
+@keyframes drift{from{translate:0 -.9rem;rotate:-5deg}to{translate:.3rem .9rem;rotate:6deg}}
+@keyframes fly{from{transform:translate(var(--fx),var(--fy)) scale(.2) rotate(-60deg);opacity:0}30%{opacity:1}}
+@keyframes away{to{transform:translateY(var(--p))}}
+@media (prefers-reduced-motion:no-preference){
+  .stage .rise{animation:arrive .95s var(--out) both}
+  .stage .hover{animation:bob 5.5s ease-in-out 2.9s infinite alternate}
+  .stage .cap{transform-origin:var(--rim);animation:uncap 2.7s var(--spring) both,bobcap 4.6s ease-in-out 2.9s infinite alternate}
+  .stage .sprout{transform-origin:var(--root);animation:grow 3s var(--spring) both,sway 4.1s ease-in-out 3s infinite alternate}
+  h1 b{animation:line 1s var(--out) both} h1 span:nth-child(2) b{animation-delay:.09s} h1 span:nth-child(3) b{animation-delay:.18s}
+  .lead{animation:up .9s var(--out) .42s both} .cta{animation:up .9s var(--out) .52s both}
+  .fl img{animation:drift var(--t,7s) ease-in-out infinite alternate;animation-delay:var(--w,0s)}
+  .fl{animation:fly 1.5s var(--out) var(--d,.85s) both}
+  [data-r]{transition:transform 1s var(--out),opacity .7s linear;transition-delay:var(--d,0s)}
+  [data-r]:not([data-in]){transform:translateY(3rem);opacity:0}
+  [data-pop]:not([data-in]) img{translate:-50% 5rem;scale:.7;opacity:0;transition:none}
+  [data-pop] img{transition:translate .9s var(--spring),scale .9s var(--spring),rotate .8s var(--spring),opacity .25s;transition-delay:var(--d,0s)}
+  [data-pop]:hover img{transition-delay:0s}
+  @supports (animation-timeline:view()){
+    .par{animation:away linear both;animation-timeline:scroll();animation-range:0 100svh}
+    .intro figure img{scale:1.16;animation:pan linear both;animation-timeline:view()}
+    @keyframes pan{from{transform:translateY(-6%)}to{transform:translateY(6%)}}
+    .intro .orn img{animation:turn linear both;animation-timeline:view()}
+    @keyframes turn{from{rotate:-38deg}to{rotate:26deg}}
+    .call .pile{animation:zoom linear both;animation-timeline:view()} @keyframes zoom{from{transform:scale(1.14)}to{transform:none}}
+  }
+}
+
+/* ---- phone and tablet ---- */
+@media (max-width:63rem){
+  nav{display:none} header{justify-content:space-between;padding-inline:2rem 1.75rem}
+  header .menu{display:grid}
+  .screen{height:auto;min-height:0;border-radius:2.25rem;padding-bottom:min(112vw,40rem);background:radial-gradient(105% 38% at 62% 74%,#6df0db 0%,#2ccdb6 38%,rgb(0 160 138/0) 80%),linear-gradient(165deg,#006a5a 0%,#00806f 45%,#00a890 100%)}
+  .copy{padding:6.75rem 1.25rem 0;height:auto;max-width:none}
+  h1{font-size:clamp(3rem,13.6vw,6.5rem)}
+  .lead{font-size:1.0625rem;margin-top:1.1rem} .cta{margin-top:1.4rem;gap:.5rem} .cta .btn{padding:0 1.35rem;font-size:1rem;min-height:3.25rem} .fl.white{left:66%!important;top:7.2rem!important}
+  .stage{top:auto;bottom:-3.5rem;left:52%;height:min(128vw,46rem);min-height:0}
+  .stats{grid-template-columns:repeat(2,auto);justify-content:start;gap:2rem 3.5rem;padding-top:5.5rem}
+  .intro{display:flex;flex-direction:column-reverse;align-items:stretch;gap:2.25rem;padding-top:4.5rem} .intro figure{border-radius:2.25rem;aspect-ratio:4/3} .intro .panel{margin:0;padding:0} .intro .orn{top:auto;bottom:-3.2rem;right:.4rem;width:8.5rem}
+  .head{grid-template-columns:1fr;gap:1rem} .cards{grid-template-columns:1fr;gap:6.5rem;margin-top:7.5rem} .card{min-height:0;padding:14.5rem 1.75rem 1.75rem} .card img{width:20rem}
+  .values{grid-template-columns:1fr;border-radius:2.25rem;padding-inline:1.5rem} .values img{width:8rem}
+  .call{border-radius:2.25rem} .call .pile{top:auto;height:27rem;object-position:77% 50%;mask:linear-gradient(transparent,#000 40%)} .call .in{padding:3.5rem 1.5rem 21rem} footer{grid-template-columns:1fr 1fr;padding-inline:1.5rem} footer>div:first-child,footer>div:nth-child(4){grid-column:1/-1}
+  .hide{display:none}
+}
+.menu{display:none;width:3rem;height:3rem;border-radius:50%;background:rgb(255 255 255/.16);box-shadow:inset 0 0 0 1px rgb(255 255 255/.3);place-items:center}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="logo" viewBox="0 0 1768 410"><g fill="none" stroke-width="36"><path stroke="#c9f77a" d="M150 124V90a60.5 60.5 0 0 1 121 0v55.5h57a61 61 0 0 1 0 122h-43"/><path stroke="#fff" d="M132 143H89a61 61 0 0 0 0 122h56.5v56a60.5 60.5 0 0 0 121 0V286"/></g><g fill-rule="evenodd"><path fill="#fff" transform="translate(134 128)" d="M6.3 4.4q-.7.6 1 4a53 53 0 0 1 3.5 24c-.2 3.5-.2 4.8-.7 9.2a51 51 0 0 0 4.1 24.1 54 54 0 0 0 13.6 16.6 45 45 0 0 0 14 8 90 90 0 0 0 19.3 6c2.6.7 3.2.5 3-1a131 131 0 0 0-9-31.5 138 138 0 0 0-21-33.6c-.6-.8-1.2-1.9-1-2 .4-.5 1.7.4 5.8 4a142 142 0 0 1 15 16.2 58 58 0 0 1 5.7 9l1.4 2.2a58 58 0 0 1 5.7 12.7l1 2.9c.5 1 1.4 4.3 1.7 5.7q1.5 7 2.4 2.3l.6-2.5.5-2.7.5-2.6.5-2.9.3-3.8a79 79 0 0 0-.8-18.4l-.5-1.8c0-.7-.4-1.9-.6-2.7l-1-2.7a54 54 0 0 0-5.2-10.8 60 60 0 0 0-5.2-6.4A65 65 0 0 0 31.3 9.1c-.5 0-1.8-.5-3-.9-2.3-.7-2.9-.8-8.8-2L13.2 5l-3-.4a10 10 0 0 0-4-.2M131 65.2l-4.7.3A44 44 0 0 0 115 67q-1 .1-2.3.5l-2.2.5a53 53 0 0 0-21.2 10.9 45 45 0 0 0-11.6 13l-1.4 2.3c-.7 1-2 3.4-2.9 5a100 100 0 0 0-8.4 32.3q-.3 4.6 1.6 1.4l3-4.5a68 68 0 0 1 5.7-7.7A101 101 0 0 1 97 101l2.2-1.6a117 117 0 0 1 23.3-12.3l8.2-3q1.4-.2 1.5.3c0 .3-.4.5-3.2 2l-8.4 4.8-8.6 5.9-6.8 5.5A145 145 0 0 0 69.5 147q-.8 1.4 1 2c13 2.4 26 2.6 38-.6a70 70 0 0 0 13.3-4.6 54 54 0 0 0 29-38.8l1-4.4.6-2 .6-1.6.6-2 1.3-3.3a59 59 0 0 1 13-20.3q2.4-2-1.7-2.4l-3.2-.6a187 187 0 0 0-32-3.3"/><path fill="#fff" transform="translate(456 0)" d="M57.2 158c-.4.6-1.9 4.1-7.3 18.3l-6.6 17-5.6 14.2-8.6 22c0 .3-1.4 3.8-3 7.8L22 248c-4.2 11-7.3 15.8-12.2 18.5-2 1.1-2.4 1.5-2.4 2.7 0 1.5.4 1.6 6 1.3 3.9-.2 7.5-.2 15 0 11.2.3 10.7.4 10.7-1.4 0-1.3-.2-1.4-3-1.9-12.7-2-14-9-6-30 2.8-7 3.3-8.1 3.8-8.6s31.7-.9 33.5-.4c1.1.4 1.5 1 2.8 4.7l5.7 15.7c1.2 3 3.4 9.8 3.7 11.5.6 4.5-1 6-7.5 7.1-3 .6-3.5.8-3.5 2 0 1.6.2 1.6 10.2 1.3a536 536 0 0 1 33.4.2c4.5.1 4.9 0 4.9-1.5 0-1.2-.3-1.5-2.3-2.5-4.2-2.1-5.7-4.4-9.6-14.6l-2.3-5.7-3-7.8a467 467 0 0 0-8.4-21.7 362 362 0 0 0-6.4-16.5l-8-20.7-8.7-21.7c-.7-.6-10.5-.5-11 0m837.5 0c-.3 0-.8 1-1.2 2l-4 10.1-11.2 28.8-3 7.5a613 613 0 0 1-8.6 22.5l-7 18c-4.5 11.7-7.9 17-12.4 19.4-2.2 1.1-2.6 1.6-2.6 2.9 0 1.6.1 1.6 6.1 1.3 4-.2 7.5-.2 14.9 0 10.8.3 10.7.4 10.7-1.2q0-1.7-1.5-1.8c-2.5 0-7.7-1.6-9.2-2.9-5.3-4.5-4.6-11.7 3-30.7 2.5-6.5 0-5.8 19.5-5.8 18.6 0 17.1-.1 18 1.9.6 1.4 2.8 7.3 4.5 12.3l2.6 7c5.4 13.8 5 16.1-2.8 17.7l-3.1.5q-1.5 0-1.5 1.8c0 1.5-.2 1.5 11 1.2a419 419 0 0 1 24.5 0c10.5.2 15.8.2 18.8 0 5.4-.3 12-.3 23.2 0 10.5.4 10.5.4 10.5-1.2 0-1.4-.2-1.5-3.4-2.3q-19-4.6-2.2-27.7l4.4-6c6-8.4 7-9.6 7.8-9.5.9 0 0-1 10.7 14.7l7.6 11.1c8.4 12.2 9.4 13.8 9.4 15 0 1.7-1 2.1-6.8 2.7-3.3.4-3.5.5-3.5 2 0 1.7 1 1.7 16.3 1a172 172 0 0 1 17.6 0c12.9.7 13.6.6 13.6-1 0-1.3-.6-1.8-2.3-2.6-3.6-1.4-4.6-2.5-12.7-14.4l-27.1-39.7-4-5.8c-1.4-2-1.6-1.7 2.9-7.7l3.5-4.7c.8-1 4-5.2 7-9.4 11.5-15.3 15.8-19.6 22.8-22.9 2.6-1.2 3.2-2 2.6-3.3-.4-.8-1.2-.8-12-.6h-13.5c-9-.3-9.2-.3-9.2 1.2 0 1 .6 1.4 3.2 2 10.6 2.5 11.3 10.5 2 23l-2.6 3.4c-2.8 4-9.5 12.8-9.8 12.9-.8.3-1.9-1.1-7-8.7l-7-10.1c-11.3-16.6-11.7-17.2-11-18.6.4-1.2 4-2.3 7.2-2.3q2.5.1 2.4-1.6c0-1.7 0-1.7-10.4-1.4l-11 .4c-1 0-4.2 0-7-.2-8.4-.3-18-.3-18.4 0-1.2 1-.2 2.6 2.2 3.3 3 1 4.2 2.3 11 12.3l21.8 32c7.7 11.3 8.6 12.8 8.6 13.6 0 .9-.2 1.3-5.2 8l-7.7 10.5c-9 12.2-12 15.7-16.3 20-5.4 5.1-12 9.4-14.6 9.4-3.1 0-7.2-4.3-9.4-10l-14.7-37.8-2.6-6.6-5-12.9-4.2-10.9-6.6-17.1-3.2-8.1c-1-2.9-2.2-5.5-2.4-5.8-.6-.6-10.2-.8-11-.2m347.2.2c-.3.3-1 2-1.6 3.7a336 336 0 0 1-7.7 19.6l-8 20.8-5.7 14.3a377 377 0 0 1-7 18 428 428 0 0 1-9 22.4 23 23 0 0 1-8.7 9.7c-2 1-2 1-2.2 2.2-.3 2 0 2 6.2 1.7 4.1-.2 7.5-.2 15 0 10.8.3 10.7.4 10.7-1.2 0-1.3-.5-1.6-3.3-2-12.5-2.3-14-8.9-6.3-28.4l2-5.5c1.4-4 2-4.8 3-5.1 1.4-.4 31.7-.4 32.8 0s1.3.8 3.2 5.9l2.5 6.8c6 16 7.3 20.6 6.4 22.8-.6 1.6-3.6 3-7.7 3.5-2.6.3-3.1.7-3.1 2 0 1.5-.2 1.5 11.4 1.2 8-.3 13.2-.3 23.1 0 14.2.3 14 .3 14-1.2q.2-1.3-2.6-2.7c-4.2-2-6.2-5.4-11.4-19.5l-7-18a489 489 0 0 0-8-20.7 333 333 0 0 0-6.4-16.4l-5.8-15a212 212 0 0 0-7.6-19c-.7-.6-10.6-.6-11.2.1M122.6 158c-.8.1-1.4 1.1-1.2 2 .2.6.9.8 4 1.4 4 .7 5.9 2 7 5l.7 1.7v45c.2 48.7.2 47-1.3 50-1.2 2.5-2.2 3.2-6.2 4l-3.3.5c-1 .3-1.2 2.4-.3 3l11.4-.1a309 309 0 0 1 23.6 0c14 .3 13.5.3 13.5-1.4 0-1.3-.1-1.4-3.3-2-5.5-.9-7.3-2.5-8-7.1-.6-3.3-.6-42.9 0-43.7s40.5-.9 41.3 0c.7.6.8 40 .1 43.7-.8 4.8-2.7 6.4-8.6 7.3-2.4.3-2.7.5-2.9 1.6-.4 2-.9 1.9 14.1 1.6 10.4-.3 15.7-.3 23.7 0 11.7.3 11.3.3 11.3-1.4 0-1.3 0-1.4-3.6-2-5-.9-6.5-2-7.6-6.4-.8-2.8-.5-91.9.2-94.2 1-3.2 2.8-4.4 7-5.1 3.7-.6 3.9-.7 4-1.4.6-2-.2-2.2-7.9-2-8 .3-22.9.3-32.2 0-8.2-.2-8.5-.2-8.9.7-.6 1.7 0 2 3.8 2.7 5 .8 6.8 2.5 7.6 7.1.6 3.2.6 42.1 0 43-.5.7-40.7.8-41.5.1-.5-.6-.5-40 0-43.3.8-4.6 2.5-6 8-7 3.5-.6 3.4-.6 3.4-1.8 0-1.6-.1-1.6-6.6-1.5a1385 1385 0 0 1-41.3 0m122.4 0c-2 .7-1.2 2.6 1.4 3.5 3.3 1 4.4 2.2 12.1 13.8l21.7 31.7c6.8 10 7.8 11.6 7.8 12.4s-.7 2-3.8 6L280 231a222 222 0 0 1-19.3 24.8 50 50 0 0 1-13.9 10.6c-1.8.8-2.3 1.4-2.3 2.7 0 1.5.4 1.6 4.5 1.4 4.8-.3 18.6-.3 27.4 0 7 .2 7 .2 7.6-.3 1.2-1.3.3-2.6-2-3-10.7-2.1-13.8-8.8-9-19.2a112 112 0 0 1 8.3-12.5l5.5-7.5c2.6-3.5 3.2-4.2 3.8-4.3 1-.1 0-1.5 10.8 14.4l7.6 11.2c11.8 17.3 11.7 16.8 4.7 17.7l-3.8.4q-1.6 0-1.6 1.7c0 1.8.6 1.8 16 1 5.8-.2 13-.2 18 0 10.2.6 12.6.7 13 .2 1-1 .3-3.4-1-3.4-2.8 0-5.8-3.3-13.6-14.7l-5.8-8.7L327 232l-17.2-25.2c-1.5-2.1-1.5-2.3 1.7-6.5L320 189a147 147 0 0 1 16-19.8q5.4-5.5 11-7.8 2-.8 1.6-2.5c-.2-1-.3-1-10.2-.8l-16.1-.1c-8.3-.3-9.1-.1-8.3 2 .2.7.2.7 3.3 1.4q15.8 3.7 1 23.8c-12.2 16.4-11.7 15.8-12.5 15.3q-.7-.5-6.5-9l-7-10.1c-11.7-17.2-11.5-16.9-10.7-18.5.6-1 2.5-1.6 6.9-2 2.6-.2 2.9-.4 2.9-1.6 0-1.6 0-1.5-7.6-1.4a855 855 0 0 1-38.8 0m115.5 0q-1.3.1-1.2 1.4c0 1.1.3 1.3 3.6 1.9 1.6.2 3.2.6 3.6.8 3 1.6 4.2 3.6 4.5 8 .3 3.7.3 84.8 0 88.2-.5 6-2.3 7.9-8.2 8.9-3 .4-3.6.8-3.6 2 0 1.6 0 1.6 7.6 1.4a781 781 0 0 1 34.1 0c7.5.2 7.6.2 7.6-1.3 0-1.3-.5-1.6-3.7-2.2-5.2-1-6.8-2.4-7.7-7-.4-2.4-.5-43 0-43.9.3-.8 40.6-.7 41.3 0 .7.9.7 40.3 0 44-.9 4.5-2.6 6.1-8 7-2.8.4-3 .6-3.3 1.7-.4 2-.9 1.9 14 1.6a404 404 0 0 1 23.7 0c11.6.3 11.5.3 11.4-1.2 0-1.4-.2-1.6-3.2-2.1-5.6-1-7.3-2.3-8.2-6.7-.7-3-.3-92.9.4-94.5 1.3-3 3-4.1 8.2-4.9 2.6-.4 2.8-.5 2.8-1.8s-.2-1.4-6.3-1.3a1073 1073 0 0 1-36 0c-6.8-.1-6.9-.1-6.9 1.4 0 1 .5 1.4 3.4 1.8 4.1.7 5.7 1.6 7 3.7 1.4 2.7 1.4 3.4 1.5 24.7.1 20 .1 21.4-.6 22-.5.5-40.7.6-41.2.1s-.5-41 0-43.6c.9-4.5 2.6-6 7.8-6.8 3-.6 3.6-.8 3.6-2 0-1.4-.7-1.5-9.4-1.3a869 869 0 0 1-38.6 0m127.8 0q-1.4.1-1.3 1.4c0 1.1.4 1.3 3.5 1.9 5 .8 7 2.4 7.9 6.5.5 2.3.5 90.2 0 92.8-1 4.2-2.7 5.6-8.4 6.6-2.8.5-3 .7-3 2.1s-.1 1.5 11 1.2a408 408 0 0 1 32.1.2 77 77 0 0 0 14.1-.7c22.2-2.2 35.5-15.1 35.5-34.2 0-14.2-6.4-23.3-20.5-28.6-5-2-7.8-2.5-18.8-3.7l-9-.3c-5.4 0-6.4 0-6.8-.3a384 384 0 0 1 0-34c1-5 3-6.8 9-7.6 3.5-.6 3.5-.6 3.8-1.6.4-1.7-.2-1.8-7-1.7a1424 1424 0 0 1-42.1 0m100.2 0q-1.4.1-1.2 1.4c0 1.1.3 1.3 3.5 1.9 4.7.8 6.4 2.3 7.6 6.3.8 2.8 1 90 .1 93-1.1 4.4-2.6 5.7-7.9 6.6-3 .5-3.4.7-3.4 2 0 1.6-.2 1.6 12 1.3 8.5-.3 14-.3 23.6 0 13.7.3 13.5.3 13.4-1.2 0-1.4-.2-1.6-3-2-5.8-1.1-7.4-2.6-8.3-7.2-.6-2.8-.6-89.6 0-92.1.9-4.3 2.9-6 8-6.7 3-.5 3.4-.7 3.4-1.8 0-1.6-.1-1.6-6.9-1.5a1392 1392 0 0 1-40.9 0m136.6.3c-.6.7-.5 2 0 2.3l3.2.7c4.3.7 6.4 2 7.5 5 .8 1.8 1 91.7.3 94.7-.9 3.7-2.9 5.3-7.5 6.1l-3 .5c-1 .2-1.3 2.4-.3 3l11.5-.1c8.7-.3 14-.3 23.6 0 14.2.3 13.4.4 13.4-1.3 0-1.5-.1-1.5-3.4-2-5.5-1-6.8-2.3-7.9-7.7-.7-3.8-.8-42.7 0-43.3.7-.7 40.7-.7 41.3 0s.7 40.2 0 43.6c-.8 5-2.4 6.5-7.8 7.3-2.9.5-3.5.9-3.5 2.2s.4 1.5 5.4 1.4c11-.4 24.5-.5 33.4-.2 10.5.3 10.5.3 10.4-1.2 0-1.4-.2-1.6-3-2-6.5-1.2-8.2-2.9-8.7-8.6-.3-3.4-.3-85.8 0-89.1.5-6.1 2.2-7.4 10.7-8.7q1.1-.1 1-1.6c0-1.4.2-1.4-10.8-1.1-12.3.2-12.2.2-26.2 0-12.6-.3-12.2-.3-12.2 1.2 0 1.1.6 1.4 3.7 2 5.1.8 6.8 2.4 7.7 7.2.4 2.7.6 42 0 43-.3.7-41.2.7-41.6 0-.6-1.1-.4-40 .2-42.9 1-5.2 2.4-6.5 7.8-7.4 3.4-.6 3.5-.6 3.5-1.8 0-1.6.4-1.6-11.9-1.3-13.4.2-12.4.2-25.7 0-9.1-.2-10.9-.2-11.1 0m344.2.1q-1.8 2.3 3.5 3c6 1 7.6 3 8 10 .2 5 .2 81 0 85.8-.4 7.2-2 9-8.3 10-3 .5-3.5.8-3.5 2.2s-.1 1.5 10.8 1.2c9.3-.3 23.2-.2 33.5.2 4.7.1 5.1 0 4.9-1.7-.2-1.2-.5-1.4-3.4-1.8-5.6-1-7.2-2.6-8-8-.5-3-.4-3.3 5.8-13.6l8.4-14.3 20.2-34.2 3.2-5.2c5.1-9 6.2-10.6 7-10.3.6.2.5 76.2-.1 79-1 4.3-2.9 5.7-8.5 6.7-2.3.3-2.8.7-2.8 2 0 1.5-.3 1.5 13.5 1.2 9.8-.3 15-.3 23.6 0 12.3.3 11.9.3 11.9-1.4 0-1.3 0-1.4-3.5-2-5.7-1-7.4-2.8-8-8.9-.3-3-.3-84.7 0-88 .5-5.8 2.3-8 7.4-8.8 4-.7 4-.7 4-1.7.2-1.9.8-1.8-11.3-1.5-13 .2-12 .2-25.7 0-12.3-.3-11.9-.3-11.9 1.3 0 1.2 0 1.2 3.4 1.8 3.2.5 3.4.6 5.1 1.8q2.2 1.5 2.9 5.3c.6 2.9.4 3.6-1.4 6.6l-3.4 5.6-4.2 7.3-16.9 28.5-4.3 7.3-11.9 20.2q-2 3.5-2.6 2.3c-.4-.6-.2-75.5.2-77.9.8-4.6 2.5-6 7.8-7 3.2-.6 3.7-.9 3.4-2.2-.2-1.1-.2-1.1-11.6-1-13.4.3-13 .3-26.1 0-9.7-.1-10.8-.1-11.1.2M50.6 184.1l-.6.9c0 .4-2.2 6.3-4.3 11.5l-6.5 16.9c-3.9 10-4 10-3.3 10.7.5.5 29.5.6 30 .1.7-.6-.3-3.9-4.2-14L55 191.9l-2-5.2c-1-3-1.4-3.5-2.4-2.5m837.3.2L886 189l-5.7 15-3.3 8.5c-4 10.2-4.3 11.2-3.7 11.8.5.5 29.5.4 30 0 .7-.7.4-1.7-3.2-11.2l-3.6-9.9a205 205 0 0 0-7.2-19q-.8-.8-1.4.2m347.5 0c-.5.8-2.5 6-5.5 14l-3 7.6a85 85 0 0 0-6.2 18c.3.6 29.6.8 30.2.3s.4-1.3-1.3-5.6a442 442 0 0 1-6.6-18.2l-2.5-6.8c-3.5-10.2-4-11-5-9.3M525 206.8l-.6.3v25.4c-.2 27.3-.1 28 1.1 31 2.6 6 15.6 5.2 21.5-1.1 5.3-5.8 7.6-18.6 5.9-32.8-1.5-12.3-5.7-19-13.7-21.7a39 39 0 0 0-14.2-1"/></g></symbol>
+</defs></svg>
+
+<header>
+  <a class="logo" href="#top" aria-label="Анхны Нахиа"><svg viewBox="0 0 1768 410" aria-hidden="true"><use href="#logo"/></svg></a>
+  <nav aria-label="Үндсэн цэс"><a href="#top" aria-current="page">Нүүр хуудас</a><a href="#about">Бидний тухай</a><a href="#services">Үйл ажиллагаа</a><a href="#contact">Холбоо барих</a></nav>
+  <a class="lang hide" href="#top" lang="en">EN</a>
+  <span class="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></span>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="screen">
+    <div class="copy">
+      <h1><span><b>Чанар.</b></span><span><b>Итгэл.</b></span><span><b>Эрүүл ирээдүй.</b></span></h1>
+      <p class="lead">Монголын эрүүл мэндийн салбарын найдвартай түнш. 2007 оноос эм, эмнэлгийн багаж тоног төхөөрөмж импортолж, ханган нийлүүлж байна.</p>
+      <div class="cta"><a class="btn btn-white" href="#contact">Холбоо барих</a><a class="btn btn-line" href="#services">Үйл ажиллагаа</a></div>
+    </div>
+    <div class="par" style="--p:9rem"><div class="fl white" style="left:45.5%;top:15vh;width:clamp(5rem,9vw,9rem);--fx:22vw;--fy:28vh;--d:.8s;--t:6.5s"><img src="tab-white.webp" alt=""></div></div>
+    <div class="par hide" style="--p:4rem"><div class="fl" style="left:88.5%;top:13vh;width:clamp(6rem,12vw,12rem);--fx:-18vw;--fy:26vh;--d:.86s;--t:7.5s;--w:-3s"><img src="cap-lime.webp" alt=""></div></div>
+    <div class="par hide" style="--p:12rem"><div class="fl" style="left:90%;top:63vh;width:clamp(5rem,8.5vw,8.5rem);--fx:-18vw;--fy:-12vh;--d:.92s;--t:6s;--w:-1s"><img src="soft.webp" alt=""></div></div>
+    <div class="par hide" style="--p:6rem"><div class="fl" style="left:53.5%;top:74vh;width:clamp(4rem,7vw,7rem);--fx:12vw;--fy:-24vh;--d:.95s;--t:8s;--w:-5s"><img src="tab-mint.webp" alt=""></div></div>
+    <div class="fl hide" style="left:83%;top:42vh;width:2.2rem;--fx:-14vw;--fy:8vh;--d:.8s;--t:5s"><img src="bead-white.webp" alt=""></div>
+    <div class="fl hide" style="left:54.5%;top:38vh;width:1.7rem;--fx:12vw;--fy:4vh;--d:.84s;--t:4.4s;--w:-2s"><img src="bead-lime.webp" alt=""></div>
+    <div class="fl hide" style="left:80%;top:81vh;width:1.5rem;--fx:-8vw;--fy:-26vh;--d:.9s;--t:5.6s;--w:-1s"><img src="bead-amber.webp" alt=""></div>
+    <div class="fl hide" style="left:59%;top:21vh;width:1.3rem;--fx:10vw;--fy:30vh;--d:.88s;--t:4.8s;--w:-3s"><img src="bead-white.webp" alt=""></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="par" style="--p:-5rem"><div class="rise"><div class="hover">
+      <img class="body" src="body.webp" alt=""><img class="sprout" src="sprout.webp" alt="" style="--root:46.33% 61.24%"><img class="cap" src="cap.webp" alt="" style="--rim:57.33% 32.55%;--closed:translate(-11.42%,30.63%) rotate(-20deg)">
+    </div></div></div>
+  </div>
+</section>
+
+<dl class="stats">
+  <div data-r><dt>Байгуулагдсан он</dt><dd>2007</dd></div>
+  <div data-r style="--d:.06s"><dt>Жилийн туршлага</dt><dd>19+</dd></div>
+  <div data-r style="--d:.12s"><dt>Салбар эмийн сан</dt><dd>6</dd></div>
+  <div data-r style="--d:.18s"><dt>Нийт ажилтан</dt><dd>40+</dd></div>
+  <div data-r style="--d:.24s"><dt>Эмийн төрөл</dt><dd>10+</dd></div>
+</dl>
+
+<section class="intro" id="about">
+  <figure data-r><img src="../photos/counter.webp" alt="Эм зүйч үйлчлүүлэгчид зөвлөгөө өгч байна" loading="lazy"></figure>
+  <div class="panel" data-r style="--d:.1s">
+    <h2>Монголын эрүүл мэндийн салбарын найдвартай түнш</h2>
+    <p>Манай &ldquo;Анхны нахиа&rdquo; ХХК нь 2007 онд эм, эмнэлгийн багаж тоног төхөөрөмж импортлох, ханган нийлүүлэх, худалдах чиглэлээр байгуулагдсан. Одоо Эм Ханган Нийлүүлэх Байгууллага, 6 салбар эмийн сан, Аз хүүхдийн эмнэлэг гэсэн нэгжтэй, нийт 40 гаруй ажилтантай ажиллаж байна.</p>
+    <a class="more" href="#about">Компанийн танилцуулга <i><svg width="20" height="20"><use href="#arrow"/></svg></i></a>
+  </div>
+  <div class="orn" aria-hidden="true"><img src="cap-teal.webp" alt=""></div>
+</section>
+
+<section class="services" id="services">
+  <div class="head" data-r><h2>Бидний үйл ажиллагаа</h2><p>Эмийн сангийн сүлжээ, эм ханган нийлүүлэх, хүүхдийн эмнэлгийн үйл ажиллагааг чанартай явуулж байна.</p></div>
+  <div class="cards">
+    <article class="card c1" data-r data-pop><img src="cross.webp" alt="" loading="lazy"><h3><a href="#services">Эмийн сан</a></h3><p>2007 оноос эхэлсэн эмийн сан маань өдгөө 6 салбартай. Эрүүл Мэндийн Даатгалын хөнгөлттэй үнээр үйлчилнэ.</p><span class="go"><svg width="22" height="22"><use href="#arrow"/></svg></span></article>
+    <article class="card c2" data-r data-pop style="--d:.1s"><img src="box.webp" alt="" loading="lazy"><h3><a href="#services">Эм ханган нийлүүлэх төв</a></h3><p>2017 оноос эм, эмнэлгийн багаж, тоног төхөөрөмжийг тусгай зөвшөөрлийн дагуу ханган нийлүүлж байна.</p><span class="go"><svg width="22" height="22"><use href="#arrow"/></svg></span></article>
+    <article class="card c3" data-r data-pop style="--d:.2s"><img src="bear.webp" alt="" loading="lazy"><h3><a href="#services">Хүүхдийн эмнэлэг</a></h3><p>Аз хүүхдийн эмнэлэг нь хүүхдийн эрүүл мэндийн тусламж үйлчилгээг чанартай хүргэдэг салбар нэгж юм.</p><span class="go"><svg width="22" height="22"><use href="#arrow"/></svg></span></article>
+  </div>
+</section>
+
+<section class="values">
+  <div data-r><img src="tab-white.webp" alt="" loading="lazy"><h3>Чанартай бүтээгдэхүүнээр үйлчлэх</h3><p>Олон улсын стандартад нийцсэн өндөр чанартай эм, эмнэлгийн хэрэгслийг нийлүүлж, шинэ бүтээгдэхүүнийг тасралтгүй нэвтрүүлж байна.</p></div>
+  <div data-r style="--d:.1s"><img src="cap-lime.webp" alt="" loading="lazy"><h3>Боломжийн үнээр үйлчлэх</h3><p>Үйлдвэрлэгчтэй шууд хамтран ажилласнаар зуучлагчгүйгээр хамгийн боломжийн үнээр хэрэглэгчдэд хүргэж байна.</p></div>
+  <div data-r style="--d:.2s"><img src="soft.webp" alt="" loading="lazy"><h3>Шуурхай найдвартай үйлчлэх</h3><p>Захиалга бүрийг цаг тухайд нь, чанарын баталгаатайгаар гүйцэтгэн ажиллаж байна.</p></div>
+</section>
+
+<section class="partners">
+  <div data-r><h2>Хамтрагч байгууллагууд</h2><p>Хамтын амжилт, хамтын хүч</p></div>
+  <div class="belt"><ul><li><img src="../photos/partners/truong-tho.webp" alt="Truong Tho"></li><li><img src="../photos/partners/nizhpharm.webp" alt="Нижфарм"></li><li><img src="../photos/partners/dk-pharma.webp" alt="DK Pharma"></li><li><img src="../photos/partners/dai-tin.webp" alt="Dai Tin"></li><li><img src="../photos/partners/hadiphar.webp" alt="Hadiphar"></li><li><img src="../photos/partners/eloge.webp" alt="Eloge"></li><li><img src="../photos/partners/healthline.webp" alt="Healthline"></li><li><img src="../photos/partners/alpha-pharma.webp" alt="Alpha Pharma"></li><li><img src="../photos/partners/beatexpharm.webp" alt="Beatexpharm"></li><li><img src="../photos/partners/vacopharm.webp" alt="Vacopharm"></li><li aria-hidden=true><img src="../photos/partners/truong-tho.webp" alt=""></li><li aria-hidden=true><img src="../photos/partners/nizhpharm.webp" alt=""></li><li aria-hidden=true><img src="../photos/partners/dk-pharma.webp" alt=""></li><li aria-hidden=true><img src="../photos/partners/dai-tin.webp" alt=""></li><li aria-hidden=true><img src="../photos/partners/hadiphar.webp" alt=""></li><li aria-hidden=true><img src="../photos/partners/eloge.webp" alt=""></li><li aria-hidden=true><img src="../photos/partners/healthline.webp" alt=""></li><li aria-hidden=true><img src="../photos/partners/alpha-pharma.webp" alt=""></li><li aria-hidden=true><img src="../photos/partners/beatexpharm.webp" alt=""></li><li aria-hidden=true><img src="../photos/partners/vacopharm.webp" alt=""></li></ul></div>
+</section>
+
+<section class="call" id="contact">
+  <div class="band"><img class="pile" src="pile.webp" alt="" loading="lazy">
+  <div class="in" data-r>
+    <h2>Бидэнтэй хамтран ажиллах</h2>
+    <p>Эм, эмнэлгийн хэрэгслийн захиалга өгөх эсвэл хамтын ажиллагааны талаар мэдээлэл авахыг хүсвэл бидэнтэй холбогдоорой.</p>
+    <a class="btn btn-white" href="#contact">Холбоо барих</a>
+  </div></div>
+  <footer>
+    <div><span class="logo"><svg viewBox="0 0 1768 410" aria-hidden="true"><use href="#logo"/></svg></span></div>
+    <div><h3>Холбоос</h3><ul><li><a href="#about">Бидний тухай</a></li><li><a href="#services">Үйл ажиллагаа</a></li><li><a href="#contact">Холбоо барих</a></li></ul></div>
+    <div><h3>Үйл ажиллагаа</h3><ul><li><a href="#services">Эмийн сан</a></li><li><a href="#services">Эм ханган нийлүүлэх</a></li><li><a href="#services">Хүүхдийн эмнэлэг</a></li></ul></div>
+    <div><h3>Холбоо барих</h3><ul><li>ХУД 3-р хороо Гэрэлт өргөө хотхон 47а-2 тоот</li><li>+976 98009898, +976 99822129</li></ul></div>
+    <small>© 2007–2026 Анхны Нахиа ХХК. Бүх эрх хуулиар хамгаалагдсан.</small>
+  </footer>
+</section>
+</main>
+<script>
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting||e.boundingClientRect.top<0){e.target.setAttribute('data-in','');io.unobserve(e.target)}},{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('[data-r]').forEach(e=>io.observe(e));
+</script>
+<style>.pick{position:fixed;z-index:50;left:50%;bottom:1rem;translate:-50% 0;display:flex;align-items:center;gap:.25rem;padding:.35rem .35rem .35rem 1.1rem;border-radius:99px;background:rgb(3 32 27/.9);color:#fff;font:500 1rem/1 system-ui,sans-serif;box-shadow:0 .5rem 2rem rgb(3 32 27/.3)}.pick span{margin-right:.5rem}.pick a{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;color:#fff}.pick a:hover{background:rgb(255 255 255/.16)}.pick a[aria-current]{background:#fff;color:#03201b}</style><nav class="pick" aria-label="Загварууд"><span>Загвар</span><a href="../1/index.html" aria-current=page>1</a><a href="../2/index.html">2</a><a href="../3/index.html">3</a></nav>
+</body>
+</html>

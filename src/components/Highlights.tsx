@@ -28,7 +28,7 @@ export default async function Highlights() {
               <Object3d src={object} sizes="8rem" className="h-auto w-full" />
             </div>
             <div>
-              <h3 className="text-heading text-ink">{t(`${key}.title`)}</h3>
+              <h2 className="text-heading text-ink">{t(`${key}.title`)}</h2>
               <p className="mt-2 max-w-md">{t(`${key}.desc`)}</p>
             </div>
           </li>

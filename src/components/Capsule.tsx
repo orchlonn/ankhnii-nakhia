@@ -18,19 +18,10 @@ export default function Capsule({ className = "" }: { className?: string }) {
       className={`pointer-events-none absolute z-2 aspect-[1240/1700] -translate-x-1/2 ${className}`}
     >
       <Stage>
-        <div
-          className="parallax size-full"
-          style={{ "--depth": "-5rem" } as CSSProperties}
-        >
+        <div className="parallax size-full" style={{ "--depth": "-5rem" } as CSSProperties}>
           <div className="capsule size-full">
             <div className="capsule-hover relative size-full">
-              <Object3d
-                src={capsuleBody}
-                sizes={sizes}
-                eager
-                first
-                className={layer}
-              />
+              <Object3d src={capsuleBody} sizes={sizes} eager first className={layer} />
               {/* It turns around the point where the stem meets the beads. */}
               <Object3d
                 src={capsuleSprout}

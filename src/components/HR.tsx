@@ -37,7 +37,7 @@ export default async function HR() {
   return (
     <>
       <section className="shell grid gap-10 pb-28 pt-28 lg:grid-cols-[5fr_7fr] lg:gap-[clamp(4rem,8vw,8rem)] lg:pb-40 lg:pt-44">
-        <Reveal className="lg:sticky lg:top-32 lg:self-start">
+        <Reveal first className="lg:sticky lg:top-32 lg:self-start">
           <h2 className="enter text-title text-ink">{t("policy.title")}</h2>
           <p
             className="enter mt-6 max-w-md text-lg leading-relaxed"
@@ -46,7 +46,7 @@ export default async function HR() {
             {t("policy.subtitle")}
           </p>
         </Reveal>
-        <Reveal>
+        <Reveal first>
           <dl>
             {policies.map((key, i) => (
               <div

@@ -14,5 +14,7 @@ export default function Photo({
   ...props
 }: Omit<ImageProps, "src" | "placeholder" | "blurDataURL"> & { src: StaticImageData }) {
   const preview = src.blurDataURL;
-  return <Image src={src} alt={alt} placeholder={isDataUrl(preview) ? preview : "empty"} {...props} />;
+  return (
+    <Image src={src} alt={alt} placeholder={isDataUrl(preview) ? preview : "empty"} {...props} />
+  );
 }

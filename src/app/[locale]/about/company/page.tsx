@@ -19,7 +19,10 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
   return (
     <PageMain>
       <PageBanner title={t("history.title")} object={stacks} />
-      <Reveal className="shell grid gap-8 pt-28 lg:grid-cols-[7fr_5fr] lg:gap-[clamp(3rem,6vw,6rem)] lg:pt-44">
+      <Reveal
+        first
+        className="shell grid gap-8 pt-28 lg:grid-cols-[7fr_5fr] lg:gap-[clamp(3rem,6vw,6rem)] lg:pt-44"
+      >
         <p className="enter text-lead text-ink">{t("history.p1")}</p>
         <div
           className="enter space-y-5 text-lg leading-relaxed"

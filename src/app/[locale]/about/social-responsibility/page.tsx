@@ -27,9 +27,12 @@ export default async function SocialResponsibilityPage({
     <PageMain>
       <PageBanner title={t("title")} object={balloons} />
       <div className="space-y-24 pt-28 lg:space-y-36 lg:pt-44">
-        {chapters.map(({ text, photos }) => (
+        {chapters.map(({ text, photos }, chapter) => (
           <section key={text[0]}>
-            <Reveal className="shell grid gap-6 lg:grid-cols-[7fr_5fr] lg:gap-[clamp(3rem,6vw,6rem)]">
+            <Reveal
+              first={chapter === 0}
+              className="shell grid gap-6 lg:grid-cols-[7fr_5fr] lg:gap-[clamp(3rem,6vw,6rem)]"
+            >
               {text.map((key, i) => (
                 <p
                   key={key}

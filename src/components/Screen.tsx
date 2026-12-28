@@ -14,9 +14,7 @@ export default function Screen({
 }) {
   return (
     <ViewTransition name="screen" share="screen" default="none">
-      <div
-        className={`screen on-dark relative overflow-clip rounded-panel text-foam ${className}`}
-      >
+      <div className={`screen on-dark relative overflow-clip rounded-panel text-foam ${className}`}>
         {children}
       </div>
     </ViewTransition>

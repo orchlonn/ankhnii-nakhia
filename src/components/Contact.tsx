@@ -135,7 +135,7 @@ export default function Contact() {
   return (
     <section className="shell pb-20 pt-28 lg:pb-28 lg:pt-40">
       <div className="grid gap-14 lg:grid-cols-[5fr_7fr] lg:gap-[clamp(3rem,6vw,6rem)]">
-        <Reveal>
+        <Reveal first>
           <h2 className="sr-only">{t("phone.label")}</h2>
           <p className="enter flex flex-col items-start gap-1 text-[clamp(2.125rem,3.7vw,3.5rem)] font-semibold leading-tight tracking-[-0.045em] text-deep">
             {(["phone", "phone2"] as const).map((key) => (

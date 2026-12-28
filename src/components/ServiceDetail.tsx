@@ -42,7 +42,7 @@ export default async function ServiceDetail({
       <PageBanner title={title} object={object} travels={`object-${service}`} />
 
       <section className="pt-28 lg:pt-40">
-        <Reveal className="shell">
+        <Reveal first className="shell">
           {!repeats && (
             <h2 className="enter mb-8 max-w-5xl text-title text-ink lg:mb-12">{heading}</h2>
           )}

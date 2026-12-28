@@ -13,7 +13,7 @@ export default async function NewsPage({ params }: { params: Promise<{ locale: s
   return (
     <PageMain>
       <PageBanner title={t("badge")} subtitle={t("heroDescription")} object={megaphone} />
-      <Reveal className="shell pt-28 lg:pt-44">
+      <Reveal first className="shell pt-28 lg:pt-44">
         <div className="enter rounded-panel bg-linear-to-b from-mint-top to-mint-end px-7 py-14 lg:px-16 lg:py-24">
           <h2 className="text-title text-ink">{t("comingSoon")}</h2>
           <p

@@ -1,13 +1,7 @@
 /// <reference types="react/canary" />
 import { ViewTransition, type CSSProperties, type ReactNode } from "react";
 import type { StaticImageData } from "next/image";
-import {
-  beadAmber,
-  beadLime,
-  beadWhite,
-  capsuleTeal,
-  tabletWhite,
-} from "@/objects";
+import { beadAmber, beadLime, beadWhite, capsuleTeal, tabletWhite } from "@/objects";
 import Screen from "./Screen";
 import Stage from "./Stage";
 import Awake from "./ui/Awake";
@@ -37,8 +31,7 @@ const floaters: Floater[] = [
   },
   {
     src: beadLime,
-    className:
-      "right-[6%] bottom-56 w-6 lg:bottom-auto lg:right-[8%] lg:top-[34%] lg:w-8",
+    className: "right-[6%] bottom-56 w-6 lg:bottom-auto lg:right-[8%] lg:top-[34%] lg:w-8",
     sizes: "3rem",
     from: "-8rem, 5rem",
     depth: "3rem",
@@ -56,8 +49,7 @@ const floaters: Floater[] = [
   },
   {
     src: beadAmber,
-    className:
-      "left-[24%] bottom-14 w-5 lg:left-auto lg:bottom-auto lg:right-[37%] lg:top-[58%]",
+    className: "left-[24%] bottom-14 w-5 lg:left-auto lg:bottom-auto lg:right-[37%] lg:top-[58%]",
     sizes: "3rem",
     from: "6rem, -2rem",
     depth: "4rem",
@@ -87,20 +79,14 @@ export default function PageBanner({
 }) {
   const picture = object && (
     <div className="hover">
-      <Object3d
-        src={object}
-        sizes={bannerSizes}
-        eager
-        first
-        className="h-auto w-full"
-      />
+      <Object3d src={object} sizes={bannerSizes} eager first className="h-auto w-full" />
     </div>
   );
 
   return (
     <Awake>
       <Reveal wait={2000} className="relative px-(--frame) pt-(--frame)">
-        <Screen className="banner flex flex-col justify-end max-lg:pb-68 lg:min-h-[clamp(28rem,66svh,38rem)]">
+        <Screen className="banner flex flex-col justify-end max-lg:pb-68 sm:max-lg:pb-78 lg:min-h-[clamp(28rem,66svh,38rem)]">
           <div className="panel-shell relative z-1 pt-28 lg:w-[64%] lg:pb-20 lg:pt-36">
             <h1 className="text-banner text-white wrap-break-word">
               <span className="line-mask block">
@@ -108,7 +94,7 @@ export default function PageBanner({
               </span>
             </h1>
             {subtitle && (
-              <p className="arrive mt-5 max-w-lg text-[1.0625rem] leading-relaxed [--delay:200ms] lg:text-[1.1875rem]">
+              <p className="arrive mt-5 max-w-lg text-[1.0625rem] lg:max-xl:max-w-md leading-relaxed [--delay:200ms] lg:text-[1.1875rem]">
                 {subtitle}
               </p>
             )}
@@ -123,10 +109,7 @@ export default function PageBanner({
           }`}
         >
           <Stage>
-            <div
-              className="parallax"
-              style={{ "--depth": "-2.5rem" } as CSSProperties}
-            >
+            <div className="parallax" style={{ "--depth": "-2.5rem" } as CSSProperties}>
               {travels ? (
                 <ViewTransition name={travels} share="object" default="none">
                   {picture}

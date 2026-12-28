@@ -42,19 +42,22 @@ export default function Reveal({
   className,
   style,
   wait = WAIT_MS,
+  first = false,
 }: {
   children: ReactNode;
   className?: string;
   style?: CSSProperties;
   /** The longest to hold back for pictures that are still loading, in milliseconds. */
   wait?: number;
+  /** For words on the first screen: they arrive with the page, before any script has loaded. */
+  first?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
   // Before paint, so a restored page never shows its hidden state.
   useLayoutEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || first) return;
     if (isRestoring()) {
       el.setAttribute("data-in", "");
       return;
@@ -62,10 +65,16 @@ export default function Reveal({
     const io = getObserver();
     io.observe(el);
     return () => io.unobserve(el);
-  }, []);
+  }, [first]);
 
   return (
-    <div ref={ref} data-reveal={wait} className={className} style={style}>
+    <div
+      ref={ref}
+      data-reveal={first ? "first" : wait}
+      data-in={first ? "" : undefined}
+      className={className}
+      style={style}
+    >
       {children}
     </div>
   );

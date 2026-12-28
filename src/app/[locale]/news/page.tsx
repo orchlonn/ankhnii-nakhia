@@ -19,13 +19,13 @@ export default async function NewsPage({ params }: { params: Promise<{ locale: s
       />
       <Reveal className="shell py-16 lg:py-28">
         <Capsule
-          className="@3xl:min-h-72"
+          className="@2xl:min-h-72"
           start={{
-            className: `${tones.brand} grid items-center px-8 pb-10 pt-16 text-center @3xl:w-1/2 @3xl:py-8 @3xl:pl-[10%] @3xl:text-left`,
+            className: `${tones.brand} grid items-center px-8 pb-10 pt-16 text-center @2xl:w-1/2 @2xl:py-8 @2xl:pl-[10%] @2xl:text-left`,
             content: <h2 className="text-title">{t("comingSoon")}</h2>,
           }}
           end={{
-            className: `${tones.skyDeep} grid items-center px-8 pb-16 pt-10 text-center @3xl:w-1/2 @3xl:py-8 @3xl:pl-12 @3xl:pr-[8%] @3xl:text-left`,
+            className: `${tones.skyDeep} grid items-center px-8 pb-16 pt-10 text-center @2xl:w-1/2 @2xl:py-8 @2xl:pl-12 @2xl:pr-[8%] @2xl:text-left`,
             content: <p className="text-intro">{t("comingSoonDesc")}</p>,
           }}
         />

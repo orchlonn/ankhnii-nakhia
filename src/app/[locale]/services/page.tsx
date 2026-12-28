@@ -13,7 +13,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
     <PageMain>
       <PageBanner title={t("title")} subtitle={t("subtitle")} photo={shelves} focus="25% 50%" />
       <div className="shell py-16 lg:py-24">
-        <Services />
+        <Services heading="h2" />
       </div>
       <CTABanner />
     </PageMain>

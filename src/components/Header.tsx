@@ -17,7 +17,7 @@ interface NavItem extends NavLink {
 }
 
 const navLink =
-  "flex min-h-11 items-center rounded-full px-5 transition-colors duration-200 hover:bg-sky aria-[current=page]:bg-sky";
+  "flex min-h-11 items-center rounded-full px-4 transition-colors duration-200 hover:bg-sky aria-[current=page]:bg-sky xl:px-5";
 
 function Submenu({ item, pathname }: { item: NavItem; pathname: string }) {
   const [open, setOpen] = useState(false);
@@ -63,7 +63,7 @@ function Submenu({ item, pathname }: { item: NavItem; pathname: string }) {
           href={item.href}
           onClick={() => setOpen(false)}
           aria-current={pathname === item.href ? "page" : undefined}
-          className="flex min-h-11 items-center rounded-s-full pl-5"
+          className="flex min-h-11 items-center rounded-s-full pl-4 xl:pl-5"
         >
           {item.label}
         </Link>
@@ -73,7 +73,7 @@ function Submenu({ item, pathname }: { item: NavItem; pathname: string }) {
           aria-expanded={open}
           aria-label={`${item.label}: ${t("submenu")}`}
           onClick={() => setOpen((o) => !o)}
-          className="grid h-11 w-10 cursor-pointer place-items-center rounded-e-full pr-1.5"
+          className="grid h-11 w-9 cursor-pointer place-items-center rounded-e-full pr-1 xl:w-10 xl:pr-1.5"
         >
           <ChevronDown
             aria-hidden
@@ -82,7 +82,11 @@ function Submenu({ item, pathname }: { item: NavItem; pathname: string }) {
         </button>
       </div>
 
-      <div data-open={open} className="menu-panel absolute left-1/2 top-full w-80 -ml-40 pt-5">
+      <div
+        data-open={open}
+        inert={!open}
+        className="menu-panel absolute left-1/2 top-full w-80 -ml-40 pt-5"
+      >
         <ul className="rounded-[2rem] bg-white p-2.5 shadow-float">
           {item.children!.map((child) => (
             <li key={child.href}>
@@ -181,11 +185,11 @@ export default function Header() {
       >
         <Link href="/" onClick={closeMenu} className="shrink-0 rounded-full">
           <span className="sr-only">{t("companyName")}</span>
-          <Logo className="h-auto w-36 sm:w-44 lg:w-47" />
+          <Logo className="h-auto w-[clamp(7rem,36vw,9rem)] sm:w-44 lg:w-47" />
         </Link>
 
-        <nav className="absolute left-1/2 hidden -translate-x-1/2 lg:block">
-          <ul className="flex items-center gap-1 font-[450] text-ink">
+        <nav className="absolute left-[48.5%] hidden -translate-x-1/2 lg:block xl:left-1/2">
+          <ul className="flex items-center whitespace-nowrap font-[450] text-ink xl:gap-1">
             {nav.map((item) =>
               item.children ? (
                 <Submenu key={item.href} item={item} pathname={pathname} />
@@ -232,6 +236,7 @@ export default function Header() {
 
       <div
         data-open={menuOpen}
+        inert={!menuOpen}
         className="menu-sheet on-dark fixed inset-x-0 top-0 z-40 h-dvh overflow-y-auto overscroll-contain rounded-b-[2.5rem] bg-forest text-white lg:hidden"
       >
         <nav className="shell flex min-h-full flex-col justify-between gap-8 pb-8 pt-24">

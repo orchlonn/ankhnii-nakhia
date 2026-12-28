@@ -71,7 +71,7 @@ export default function Cross({
               loading="eager"
               fetchPriority="high"
               placeholder="blur"
-              sizes={`(min-width: 56rem) ${Math.round(arm.share * 54)}vw, ${Math.round(arm.share * 95)}vw`}
+              sizes={`(min-width: 48rem) ${Math.round(arm.share * 54)}vw, ${Math.round(arm.share * 95)}vw`}
               className="object-cover"
               style={{ objectPosition: focus }}
             />

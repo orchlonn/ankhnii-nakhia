@@ -6,7 +6,7 @@ import Reveal from "./ui/Reveal";
 
 export function PartnerLogo({ name, logo }: (typeof partners)[number]) {
   return (
-    <div className="grid h-28 place-items-center rounded-full bg-white px-12 lg:h-30">
+    <div className="grid h-28 place-items-center rounded-full bg-white px-8 sm:px-12 lg:h-30">
       <Image src={logo} alt={name} sizes="200px" loading="eager" className="h-16 w-full object-contain" />
     </div>
   );

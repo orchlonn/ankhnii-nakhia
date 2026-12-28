@@ -32,6 +32,9 @@ export default async function ServiceDetail({
   const title = t(`${service}.title`);
   const { photo, focus } = services.find(({ key }) => key === service)!;
   const [first, ...rest] = text;
+  // The pharmacy's heading only repeats the title above.
+  const repeats = heading === title;
+  const GoalHeading = repeats ? "h2" : "h3";
 
   return (
     <PageMain>
@@ -39,8 +42,7 @@ export default async function ServiceDetail({
 
       <section className="py-16 lg:py-28">
         <Reveal className="shell">
-          {/* The pharmacy's heading only repeats the title above. */}
-          {heading !== title && (
+          {!repeats && (
             <h2 className="enter mb-8 max-w-4xl text-title text-ink lg:mb-12">{heading}</h2>
           )}
           <div className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:gap-20">
@@ -60,13 +62,17 @@ export default async function ServiceDetail({
             {goals.map((goal, i) => (
               <Reveal key={goal.title}>
                 <Capsule
-                  className="@3xl:min-h-52"
+                  className="@2xl:min-h-52"
                   start={{
-                    className: `${tones[i % 2 ? "forest" : "brand"]} grid items-center px-8 pb-8 pt-14 text-center @3xl:w-[36%] @3xl:py-8 @3xl:pl-[6%] @3xl:pr-8 @3xl:text-left`,
-                    content: <h3 className="text-heading">{goal.title.replace(/:$/, "")}</h3>,
+                    className: `${tones[i % 2 ? "forest" : "brand"]} grid items-center px-8 pb-8 pt-14 text-center @2xl:w-[36%] @2xl:py-8 @2xl:pl-[6%] @2xl:pr-8 @2xl:text-left`,
+                    content: (
+                      <GoalHeading className="text-heading">
+                        {goal.title.replace(/:$/, "")}
+                      </GoalHeading>
+                    ),
                   }}
                   end={{
-                    className: `${tones.sky} grid items-center px-8 pb-16 pt-8 text-center @3xl:flex-1 @3xl:py-8 @3xl:pl-10 @3xl:pr-[9%] @3xl:text-left`,
+                    className: `${tones.sky} grid items-center px-8 pb-16 pt-8 text-center @2xl:flex-1 @2xl:py-8 @2xl:pl-10 @2xl:pr-[9%] @2xl:text-left`,
                     content: <p className="text-lg leading-relaxed">{goal.text}</p>,
                   }}
                 />

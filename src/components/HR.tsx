@@ -103,9 +103,9 @@ export default async function HR() {
         </Reveal>
         <Reveal className="mt-16 lg:mt-24">
           <Capsule
-            className="@3xl:min-h-64"
+            className="@2xl:min-h-64"
             start={{
-              className: `${tones.brand} grid content-center px-8 pb-10 pt-16 text-center @3xl:flex-1 @3xl:py-8 @3xl:pl-[10%] @3xl:text-left`,
+              className: `${tones.brand} grid content-center px-8 pb-10 pt-16 text-center @2xl:flex-1 @2xl:py-8 @2xl:pl-[10%] @2xl:text-left`,
               content: (
                 <>
                   <h2 className="text-heading">{t("cta.title")}</h2>
@@ -114,13 +114,13 @@ export default async function HR() {
               ),
             }}
             end={{
-              className: `${tones.sprout} @3xl:w-[36%]`,
+              className: `${tones.sprout} @2xl:w-[36%]`,
               content: (
                 <a
                   href="#"
-                  className="flex h-full items-center justify-center gap-3 px-8 pb-16 pt-10 text-xl font-semibold focus-visible:-outline-offset-8 focus-visible:outline-ink @3xl:py-8 @3xl:pr-14"
+                  className="flex h-full items-center justify-center gap-3 px-8 pb-16 pt-10 text-xl font-semibold focus-visible:-outline-offset-8 focus-visible:outline-ink @2xl:py-8 @2xl:pr-14"
                 >
-                  <span className="max-w-52 text-center text-balance @3xl:max-w-none @3xl:text-left">
+                  <span className="max-w-52 text-center text-balance @2xl:max-w-none @2xl:text-left">
                     {t("cta.button")}
                   </span>
                   <ArrowRight aria-hidden className="capsule-arrow size-6 shrink-0" />

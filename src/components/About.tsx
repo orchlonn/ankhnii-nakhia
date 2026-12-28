@@ -47,22 +47,26 @@ export default async function About() {
       <section className="shell py-12 lg:py-20">
         <Reveal>
           <Capsule
-            className="@3xl:min-h-[25rem]"
+            className="@2xl:min-h-[25rem]"
             start={{
-              className: `${tones.brand} grid content-center px-8 pb-12 pt-16 text-center @3xl:w-1/2 @3xl:py-10 @3xl:pl-[8%] @3xl:pr-10 @3xl:text-left`,
+              className: `${tones.brand} grid content-center px-8 pb-12 pt-16 text-center @2xl:w-1/2 @2xl:py-10 @2xl:pl-[10%] @2xl:pr-8 @4xl:pl-[8%] @4xl:pr-10 @2xl:text-left`,
               content: (
                 <>
                   <h2 className="text-heading">{t("mission.title")}</h2>
-                  <p className="mt-4 text-lg leading-relaxed">{t("mission.description")}</p>
+                  <p className="mt-4 text-lg leading-relaxed @2xl:text-base @4xl:text-lg">
+                    {t("mission.description")}
+                  </p>
                 </>
               ),
             }}
             end={{
-              className: `${tones.sprout} grid content-center px-8 pb-20 pt-12 text-center @3xl:w-1/2 @3xl:py-10 @3xl:pl-12 @3xl:pr-[7%] @3xl:text-left`,
+              className: `${tones.sprout} grid content-center px-8 pb-20 pt-12 text-center @2xl:w-1/2 @2xl:py-10 @2xl:pl-12 @2xl:pr-[7%] @2xl:text-left`,
               content: (
                 <>
                   <h2 className="text-heading">{t("vision.title")}</h2>
-                  <p className="mt-4 text-lg leading-relaxed">{t("vision.description")}</p>
+                  <p className="mt-4 text-lg leading-relaxed @2xl:text-base @4xl:text-lg">
+                    {t("vision.description")}
+                  </p>
                 </>
               ),
             }}

@@ -22,8 +22,8 @@ export default async function Hero() {
 
   return (
     <section className="relative flex bg-sky lg:min-h-[min(100svh,64rem)]">
-      <div className="shell flex flex-col items-start gap-10 pb-12 pt-26 min-[56rem]:flex-row min-[56rem]:items-center min-[56rem]:justify-between lg:gap-6 lg:pb-5 lg:pt-28">
-        <div className="shrink-0 min-[56rem]:w-[38%]">
+      <div className="shell flex flex-col items-start gap-10 pb-12 pt-26 md:flex-row md:items-center md:justify-between lg:gap-6 lg:pb-5 lg:pt-28">
+        <div className="shrink-0 md:w-[38%]">
           <h1 className="grid text-hero text-ink">
             {toLines(t("titleHighlight")).map((line, i) => (
               <span key={line} className="line-mask block">
@@ -44,7 +44,7 @@ export default async function Hero() {
           </div>
         </div>
         <Cross
-          className="w-full max-w-[34rem] self-center min-[56rem]:w-[min(56%,calc(100svh-9.25rem),54rem)] min-[56rem]:max-w-none"
+          className="w-full max-w-[34rem] self-center md:w-[min(56%,calc(100svh-9.25rem),54rem)] md:max-w-none"
           photos={{
             top: { photo: building, alt: photos("building"), focus: "22% 0" },
             right: { photo: stockroom, alt: photos("stockroom"), focus: "75% 0" },

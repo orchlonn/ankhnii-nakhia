@@ -19,32 +19,36 @@ export default function Capsule({
   end,
   className = "",
   delay = 0,
+  children,
 }: {
   start: { content: ReactNode; className?: string };
   end: { content: ReactNode; className?: string };
   className?: string;
   /** Place in the queue when several capsules arrive together. */
   delay?: number;
+  /** Laid over both halves, such as a link that covers the whole capsule. */
+  children?: ReactNode;
 }) {
   const queue = { "--i": delay } as CSSProperties;
 
   return (
     <div className="@container">
       <div
-        className={`capsule flex flex-col [--part-y:-0.3rem] @3xl:flex-row @3xl:[--part-x:-0.4rem] @3xl:[--part-y:0] ${className}`}
+        className={`capsule flex flex-col [--part-y:-0.3rem] @2xl:flex-row @2xl:[--part-x:-0.4rem] @2xl:[--part-y:0] ${className}`}
       >
         <div
-          className={`capsule-half capsule-start enter relative min-h-44 overflow-hidden rounded-t-[11rem] [--from:0_-3rem] @3xl:min-h-0 @3xl:rounded-none @3xl:rounded-s-full @3xl:[--from:-7rem_0] ${start.className ?? ""}`}
+          className={`capsule-half capsule-start enter relative min-h-44 overflow-hidden rounded-t-[11rem] [--from:0_-3rem] @2xl:min-h-0 @2xl:rounded-none @2xl:rounded-s-full @2xl:[--from:-7rem_0] ${start.className ?? ""}`}
           style={queue}
         >
           {start.content}
         </div>
         <div
-          className={`capsule-half capsule-end enter relative min-h-44 overflow-hidden rounded-b-[11rem] [--from:0_3rem] @3xl:min-h-0 @3xl:rounded-none @3xl:rounded-e-full @3xl:[--from:7rem_0] ${end.className ?? ""}`}
+          className={`capsule-half capsule-end enter relative min-h-44 overflow-hidden rounded-b-[11rem] [--from:0_3rem] @2xl:min-h-0 @2xl:rounded-none @2xl:rounded-e-full @2xl:[--from:7rem_0] ${end.className ?? ""}`}
           style={queue}
         >
           {end.content}
         </div>
+        {children}
       </div>
     </div>
   );

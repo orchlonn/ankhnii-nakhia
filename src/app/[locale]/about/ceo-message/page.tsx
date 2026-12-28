@@ -16,7 +16,7 @@ export default async function CeoMessagePage({
 
   return (
     <PageMain>
-      <PageBanner title={t("title")} photo={ceo} photoAlt={t("name")} focus="50% 80%" tall />
+      <PageBanner title={t("title")} photo={ceo} photoAlt={t("name")} focus="50% 57%" tall />
       <section className="shell grid gap-10 py-16 lg:grid-cols-[4fr_8fr] lg:gap-20 lg:py-28">
         <Reveal className="order-2 lg:sticky lg:top-32 lg:order-none lg:self-start">
           <p className="enter text-heading text-ink">{t("name")}</p>

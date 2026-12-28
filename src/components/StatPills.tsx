@@ -25,12 +25,12 @@ export default async function StatPills({ inRow = false }: { inRow?: boolean }) 
           <div
             key={key}
             className={`enter @container flex flex-col items-center justify-center rounded-full text-center ${tone} ${
-              i === 0 ? "col-span-2 aspect-[2.05] [--from:60%_0]" : "roll aspect-square"
+              i === 0 ? "col-span-2 aspect-[2.05] [--from:60%_0] @xl:aspect-auto" : "roll aspect-square"
             }`}
             style={{ "--i": i } as CSSProperties}
           >
             <dt
-              className={`order-2 leading-tight ${
+              className={`order-2 text-balance leading-tight ${
                 i === 0 ? "text-[max(1rem,3.7cqi)]" : "max-w-[75%] text-[max(0.9375rem,7.4cqi)]"
               }`}
             >

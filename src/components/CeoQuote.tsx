@@ -11,7 +11,7 @@ export default async function CeoQuote() {
   const nav = await getTranslations("header.nav.aboutDropdown");
 
   return (
-    <EdgePhoto photo={ceo} alt={t("name")} focus="50% 78%">
+    <EdgePhoto photo={ceo} alt={t("name")} focus="50% 57%">
       <Reveal>
         <blockquote className="enter text-lead text-ink">{t("p1")}</blockquote>
         <div className="enter mt-8" style={{ "--i": 1 } as CSSProperties}>

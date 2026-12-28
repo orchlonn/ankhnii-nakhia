@@ -1,8 +1,15 @@
 /// <reference types="react/canary" />
 import { ViewTransition, type CSSProperties, type ReactNode } from "react";
 import type { StaticImageData } from "next/image";
-import { beadAmber, beadLime, beadWhite, capsuleTeal, tabletWhite } from "@/objects";
+import {
+  beadAmber,
+  beadLime,
+  beadWhite,
+  capsuleTeal,
+  tabletWhite,
+} from "@/objects";
 import Screen from "./Screen";
+import Stage from "./Stage";
 import Awake from "./ui/Awake";
 import Floaters, { type Floater } from "./ui/Floaters";
 import Object3d from "./ui/Object3d";
@@ -11,7 +18,8 @@ import Reveal from "./ui/Reveal";
 const floaters: Floater[] = [
   {
     src: tabletWhite,
-    className: "left-[7%] bottom-36 w-14 lg:left-auto lg:right-[41%] lg:bottom-auto lg:top-[24%] lg:w-24",
+    className:
+      "left-[7%] bottom-36 w-14 lg:left-auto lg:right-[41%] lg:bottom-auto lg:top-[24%] lg:w-24",
     sizes: "6rem",
     from: "9rem, 5rem",
     depth: "5rem",
@@ -29,7 +37,8 @@ const floaters: Floater[] = [
   },
   {
     src: beadLime,
-    className: "right-[6%] bottom-56 w-6 lg:bottom-auto lg:right-[8%] lg:top-[34%] lg:w-8",
+    className:
+      "right-[6%] bottom-56 w-6 lg:bottom-auto lg:right-[8%] lg:top-[34%] lg:w-8",
     sizes: "3rem",
     from: "-8rem, 5rem",
     depth: "3rem",
@@ -47,7 +56,8 @@ const floaters: Floater[] = [
   },
   {
     src: beadAmber,
-    className: "left-[24%] bottom-14 w-5 lg:left-auto lg:bottom-auto lg:right-[37%] lg:top-[58%]",
+    className:
+      "left-[24%] bottom-14 w-5 lg:left-auto lg:bottom-auto lg:right-[37%] lg:top-[58%]",
     sizes: "3rem",
     from: "6rem, -2rem",
     depth: "4rem",
@@ -77,7 +87,13 @@ export default function PageBanner({
 }) {
   const picture = object && (
     <div className="hover">
-      <Object3d src={object} sizes={bannerSizes} eager first className="h-auto w-full" />
+      <Object3d
+        src={object}
+        sizes={bannerSizes}
+        eager
+        first
+        className="h-auto w-full"
+      />
     </div>
   );
 
@@ -106,15 +122,20 @@ export default function PageBanner({
               : "-bottom-10 right-[8%] w-52 lg:-bottom-14 lg:right-[calc(var(--edge)+3vw)] lg:w-[clamp(18rem,25vw,25rem)]"
           }`}
         >
-          <div className="parallax" style={{ "--depth": "-2.5rem" } as CSSProperties}>
-            {travels ? (
-              <ViewTransition name={travels} share="object" default="none">
-                {picture}
-              </ViewTransition>
-            ) : (
-              <div className="land">{picture ?? children}</div>
-            )}
-          </div>
+          <Stage>
+            <div
+              className="parallax"
+              style={{ "--depth": "-2.5rem" } as CSSProperties}
+            >
+              {travels ? (
+                <ViewTransition name={travels} share="object" default="none">
+                  {picture}
+                </ViewTransition>
+              ) : (
+                <div className="land">{picture ?? children}</div>
+              )}
+            </div>
+          </Stage>
         </div>
       </Reveal>
     </Awake>

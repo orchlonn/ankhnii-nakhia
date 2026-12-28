@@ -21,7 +21,7 @@ export default function PageMain({ children }: { children: ReactNode }) {
 
   return (
     <ViewTransition enter="page" exit="page" default="none">
-      <main ref={ref} id="main" tabIndex={-1} className="overflow-x-clip bg-white outline-none">
+      <main ref={ref} id="main" tabIndex={-1} className="overflow-x-clip outline-none">
         {children}
       </main>
     </ViewTransition>

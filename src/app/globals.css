@@ -801,9 +801,9 @@
 }
 
 /*
- * Moving between pages. The old page fades out and the new one fades in, the
- * header stays put, the teal panel changes size, and a service's object
- * travels from its card to its page.
+ * Moving between pages. The old page dissolves into the new one, the header
+ * stays put, the teal panel changes size, and its object turns into the next
+ * page's. A service's object travels there from its card.
  */
 ::view-transition {
   background: white;
@@ -811,18 +811,17 @@
 }
 
 ::view-transition-old(root),
-::view-transition-old(.page),
-::view-transition-old(.object):only-child,
-::view-transition-old(.screen):only-child {
-  animation: 180ms ease-out both fade-out;
+::view-transition-old(.page) {
+  animation: 220ms ease-in-out both fade-out;
 }
 
 ::view-transition-new(.page) {
-  animation: 350ms ease-out 90ms both fade-in;
+  animation: 320ms ease-out 40ms both fade-in;
 }
 
-::view-transition-group(.screen) {
-  animation-duration: 650ms;
+::view-transition-group(.screen),
+::view-transition-group(.object) {
+  animation-duration: 600ms;
   animation-timing-function: var(--ease-settle);
 }
 
@@ -831,17 +830,25 @@
   border-radius: var(--radius-panel);
 }
 
+/* The words on the old panel are gone before the new ones have risen. */
 ::view-transition-old(.screen),
 ::view-transition-new(.screen) {
   height: 100%;
   object-fit: cover;
   object-position: 0 0;
+  animation-duration: 200ms;
 }
 
 ::view-transition-group(.object) {
   z-index: 1;
-  animation-duration: 750ms;
-  animation-timing-function: var(--ease-settle);
+}
+
+::view-transition-old(.object) {
+  animation-duration: 180ms;
+}
+
+::view-transition-new(.object) {
+  animation-duration: 300ms;
 }
 
 ::view-transition-group(site-header) {

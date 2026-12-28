@@ -103,19 +103,19 @@ export default async function HR() {
               <li key={key} className="enter" style={{ "--i": i } as CSSProperties}>
                 <div
                   aria-hidden
-                  className="pop relative -ml-2 grid size-26 place-items-center"
+                  className="pop relative -ml-6 grid size-36 place-items-center"
                   style={{ "--i": i + 1 } as CSSProperties}
                 >
                   <Object3d
                     src={tabletBlank}
-                    sizes="7rem"
+                    sizes="9rem"
                     className="absolute inset-0 size-full object-contain"
                   />
-                  <span className="relative -mt-2 text-[2rem] font-semibold tracking-[-0.04em] text-deep tabular-nums">
+                  <span className="relative -mt-4 text-[2.5rem] font-semibold tracking-[-0.04em] text-deep tabular-nums">
                     {i + 1}
                   </span>
                 </div>
-                <h3 className="mt-3 text-heading text-ink">{t(`recruitment.${key}.title`)}</h3>
+                <h3 className="mt-1 text-heading text-ink">{t(`recruitment.${key}.title`)}</h3>
                 <p className="mt-2 max-w-sm leading-relaxed">{t(`recruitment.${key}.desc`)}</p>
               </li>
             ))}

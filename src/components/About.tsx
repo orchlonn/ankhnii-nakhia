@@ -100,9 +100,9 @@ export default async function About() {
 
       <section className="shell pt-28 lg:pb-14 lg:pt-52">
         <NotchedPhoto
-          photo={healthDayPhotos[1]}
+          photo={healthDayPhotos[4]}
           alt={photos("healthDay")}
-          focus="50% 50%"
+          focus="100% 50%"
           object={softgel}
         >
           <h2 className="enter text-title text-ink">{t("socialResponsibility.title")}</h2>

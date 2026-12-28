@@ -125,7 +125,7 @@
 
 /* The same margins for text on a panel, which starts one frame further in. */
 @utility panel-shell {
-  padding-inline: calc(var(--edge) - var(--frame));
+  padding-inline: max(1.25rem, var(--edge) - var(--frame));
 }
 
 @layer components {

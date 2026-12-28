@@ -20,7 +20,7 @@ import Reveal from "./ui/Reveal";
 const floaters: Floater[] = [
   {
     src: tabletWhite,
-    className: "left-[66%] top-[7.2rem] w-[clamp(5rem,9vw,9rem)] lg:left-[45.5%] lg:top-[15vh]",
+    className: "left-[66%] top-[7.2rem] w-[clamp(5rem,9vw,9rem)] lg:left-[45.5%] lg:top-[15.5%]",
     sizes: "9rem",
     from: "22vw, 28vh",
     depth: "9rem",
@@ -29,7 +29,7 @@ const floaters: Floater[] = [
   },
   {
     src: capsuleLime,
-    className: "hidden left-[88.5%] top-[13vh] w-[12vw] max-w-48 lg:block",
+    className: "hidden left-[88.5%] top-[13.5%] w-[12vw] max-w-48 lg:block",
     sizes: "12rem",
     from: "-18vw, 26vh",
     depth: "4rem",
@@ -38,7 +38,7 @@ const floaters: Floater[] = [
   },
   {
     src: softgel,
-    className: "hidden left-[90%] top-[63vh] w-[8.5vw] max-w-34 lg:block",
+    className: "hidden left-[90%] top-[65%] w-[8.5vw] max-w-34 lg:block",
     sizes: "9rem",
     from: "-18vw, -12vh",
     depth: "12rem",
@@ -47,7 +47,7 @@ const floaters: Floater[] = [
   },
   {
     src: tabletMint,
-    className: "hidden left-[53.5%] top-[74vh] w-[7vw] max-w-28 lg:block",
+    className: "hidden left-[53.5%] top-[76%] w-[7vw] max-w-28 lg:block",
     sizes: "8rem",
     from: "12vw, -24vh",
     depth: "6rem",
@@ -56,7 +56,7 @@ const floaters: Floater[] = [
   },
   {
     src: beadWhite,
-    className: "hidden left-[83%] top-[42vh] w-9 lg:block",
+    className: "hidden left-[83%] top-[43%] w-9 lg:block",
     sizes: "3rem",
     from: "-14vw, 8vh",
     depth: "2rem",
@@ -65,7 +65,7 @@ const floaters: Floater[] = [
   },
   {
     src: beadLime,
-    className: "hidden left-[54.5%] top-[38vh] w-7 lg:block",
+    className: "hidden left-[54.5%] top-[39%] w-7 lg:block",
     sizes: "3rem",
     from: "12vw, 4vh",
     depth: "3rem",
@@ -74,7 +74,7 @@ const floaters: Floater[] = [
   },
   {
     src: beadAmber,
-    className: "hidden left-[80%] top-[81vh] w-6 lg:block",
+    className: "hidden left-[80%] top-[84%] w-6 lg:block",
     sizes: "3rem",
     from: "-8vw, -26vh",
     depth: "5rem",
@@ -98,11 +98,11 @@ export default async function Hero() {
     <Awake>
       {/* The parts of the capsule only make sense together, so they wait for each other. */}
       <Reveal wait={3000} className="relative px-(--frame) pt-(--frame)">
-        <Screen className="max-lg:pb-[min(112vw,40rem)] lg:h-[min(56rem,calc(100svh-1.5rem))] lg:min-h-[42rem]">
-          <div className="panel-shell relative z-1 flex flex-col pt-27 lg:h-full lg:max-w-[56rem] lg:justify-center lg:pb-18">
+        <Screen className="max-lg:pb-[min(120vw,43rem)] lg:h-[min(56rem,calc(100svh-1.5rem))] lg:min-h-[42rem]">
+          <div className="panel-shell relative z-1 flex flex-col pt-27 lg:h-full lg:justify-center lg:pb-18">
             {/* The type is as large as its longest line allows. */}
             <h1
-              className="grid text-hero text-white lg:text-[clamp(3rem,min(7.7vw,108vw/var(--longest)),8.25rem)]"
+              className="grid text-hero text-[clamp(2.25rem,(100vw-4rem)*2/var(--longest),6.5rem)] text-white lg:text-[clamp(3rem,108vw/var(--longest),8.25rem)]"
               style={{ "--longest": longest } as CSSProperties}
             >
               {lines.map((line, i) => (
@@ -119,11 +119,11 @@ export default async function Hero() {
             <p className="arrive mt-5 max-w-[31rem] text-[1.0625rem] leading-relaxed [--delay:420ms] lg:mt-7 lg:text-[1.1875rem]">
               {footer("companyDesc")}
             </p>
-            <div className="arrive mt-6 flex flex-wrap gap-3 [--delay:520ms] lg:mt-9">
-              <Link href="/contact" className="btn btn-white">
+            <div className="arrive mt-6 flex flex-wrap gap-2 [--delay:520ms] lg:mt-9 lg:gap-3">
+              <Link href="/contact" className="btn btn-white max-sm:px-5 max-sm:text-base">
                 {t("contactButton")}
               </Link>
-              <Link href="/services" className="btn btn-line">
+              <Link href="/services" className="btn btn-line max-sm:px-5 max-sm:text-base">
                 {nav("services")}
               </Link>
             </div>

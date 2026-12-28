@@ -14,7 +14,7 @@ export default async function Stats({ className = "" }: { className?: string }) 
         {keys.map((key, i) => (
           <div
             key={key}
-            className="enter flex flex-col-reverse justify-end"
+            className="enter flex flex-col-reverse justify-end max-sm:first:col-span-2"
             style={{ "--i": i } as CSSProperties}
           >
             <dt className="mt-1.5">{t(`${key}.label`)}</dt>

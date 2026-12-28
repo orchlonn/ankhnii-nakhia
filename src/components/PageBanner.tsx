@@ -11,7 +11,7 @@ import Reveal from "./ui/Reveal";
 const floaters: Floater[] = [
   {
     src: tabletWhite,
-    className: "right-[52%] bottom-28 w-16 lg:right-[41%] lg:bottom-auto lg:top-[24%] lg:w-24",
+    className: "left-[7%] bottom-36 w-14 lg:left-auto lg:right-[41%] lg:bottom-auto lg:top-[24%] lg:w-24",
     sizes: "6rem",
     from: "9rem, 5rem",
     depth: "5rem",
@@ -29,7 +29,7 @@ const floaters: Floater[] = [
   },
   {
     src: beadLime,
-    className: "right-[6%] bottom-64 w-6 lg:bottom-auto lg:right-[8%] lg:top-[34%] lg:w-8",
+    className: "right-[6%] bottom-56 w-6 lg:bottom-auto lg:right-[8%] lg:top-[34%] lg:w-8",
     sizes: "3rem",
     from: "-8rem, 5rem",
     depth: "3rem",
@@ -47,7 +47,7 @@ const floaters: Floater[] = [
   },
   {
     src: beadAmber,
-    className: "right-[61%] bottom-10 w-5 lg:bottom-auto lg:right-[37%] lg:top-[58%] lg:w-5",
+    className: "left-[24%] bottom-14 w-5 lg:left-auto lg:bottom-auto lg:right-[37%] lg:top-[58%]",
     sizes: "3rem",
     from: "6rem, -2rem",
     depth: "4rem",
@@ -84,7 +84,7 @@ export default function PageBanner({
   return (
     <Awake>
       <Reveal wait={2000} className="relative px-(--frame) pt-(--frame)">
-        <Screen className="banner flex flex-col justify-end max-lg:pb-60 lg:min-h-[clamp(28rem,66svh,38rem)]">
+        <Screen className="banner flex flex-col justify-end max-lg:pb-68 lg:min-h-[clamp(28rem,66svh,38rem)]">
           <div className="panel-shell relative z-1 pt-28 lg:w-[64%] lg:pb-20 lg:pt-36">
             <h1 className="text-banner text-white wrap-break-word">
               <span className="line-mask block">
@@ -102,7 +102,7 @@ export default function PageBanner({
         <div
           className={`pointer-events-none absolute z-2 ${
             object
-              ? "-bottom-18 right-[6%] w-76 sm:w-88 lg:-bottom-28 lg:right-[calc(var(--edge)+2.5vw)] lg:w-[clamp(25rem,36vw,37rem)]"
+              ? "-bottom-18 right-[6%] w-76 sm:w-88 lg:-bottom-34 lg:right-[calc(var(--edge)+2.5vw)] lg:w-[clamp(25rem,36vw,37rem)]"
               : "-bottom-10 right-[8%] w-52 lg:-bottom-14 lg:right-[calc(var(--edge)+3vw)] lg:w-[clamp(18rem,25vw,25rem)]"
           }`}
         >

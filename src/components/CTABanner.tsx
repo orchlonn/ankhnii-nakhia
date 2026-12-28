@@ -1,9 +1,9 @@
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { building } from "@/photos";
 import Capsule, { tones } from "./ui/Capsule";
+import Photo from "./ui/Photo";
 import Reveal from "./ui/Reveal";
 
 /** The company building with a call to get in touch, as the last word of a page. */
@@ -13,11 +13,10 @@ export default async function CTABanner() {
   return (
     <section className="relative isolate overflow-hidden">
       <div className="drift absolute -inset-y-[8%] inset-x-0 -z-1">
-        <Image
+        <Photo
           src={building}
           alt=""
           fill
-          placeholder="blur"
           sizes="(min-width: 64rem) 100vw, 200vw"
           className="object-cover object-[45%_20%]"
         />

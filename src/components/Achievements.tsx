@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { awards } from "@/photos";
+import Photo from "./ui/Photo";
 import Reveal from "./ui/Reveal";
 
 const years = ["2009", "2013", "2015", "2017", "2021", "2023"] as const;
@@ -13,11 +13,10 @@ export default async function Achievements() {
     <section className="shell grid items-center gap-12 py-16 lg:grid-cols-[5fr_7fr] lg:gap-24 lg:py-28">
       <Reveal className="mx-auto w-full max-w-md">
         <div className="enter relative aspect-[4/6.4] overflow-hidden rounded-full max-sm:mx-8">
-          <Image
+          <Photo
             src={awards}
             alt={t("title")}
             fill
-            placeholder="blur"
             sizes="(min-width: 64rem) 30vw, 90vw"
             className="object-cover"
           />

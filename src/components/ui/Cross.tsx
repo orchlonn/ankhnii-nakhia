@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
 import { Leaves } from "./Logo";
+import Photo from "./Photo";
 
 export interface CrossPhoto {
   photo: StaticImageData;
@@ -64,13 +65,12 @@ export default function Cross({
             className={`cross-arm relative overflow-hidden ${arm.className}`}
             style={{ "--i": i, "--tuck": arm.tuck, "--drift": arm.drift } as CSSProperties}
           >
-            <Image
+            <Photo
               src={photo}
               alt={alt}
               fill
               loading="eager"
               fetchPriority="high"
-              placeholder="blur"
               sizes={`(min-width: 48rem) ${Math.round(arm.share * 54)}vw, ${Math.round(arm.share * 95)}vw`}
               className="object-cover"
               style={{ objectPosition: focus }}

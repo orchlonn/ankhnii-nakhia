@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import Photo from "./Photo";
 
 /**
  * Photos side by side in one long capsule: only its two ends are round. It is
@@ -61,11 +62,10 @@ export default function PhotoStrip({
         style={{ "--strip-height": height } as CSSProperties}
       >
         {photos.map((photo, i) => (
-          <Image
+          <Photo
             key={photo.src}
             src={photo}
             alt={`${label} ${i + 1}`}
-            placeholder={photo.blurDataURL ? "blur" : "empty"}
             sizes="(min-width: 64rem) 44vw, 90vw"
             className="h-(--strip-height) w-auto max-w-[86vw] shrink-0 snap-start object-cover first:rounded-s-full last:rounded-e-full"
           />

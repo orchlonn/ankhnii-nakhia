@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { counter } from "@/photos";
+import Photo from "./ui/Photo";
 import Reveal from "./ui/Reveal";
 
 const keys = ["quality", "affordability", "reliability"] as const;
@@ -15,11 +15,10 @@ export default async function Values() {
       <div className="shell grid gap-14 py-20 lg:grid-cols-[5fr_7fr] lg:gap-24 lg:py-28">
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <div className="enter relative h-[26rem] overflow-hidden rounded-full max-sm:mx-6 lg:h-[min(45rem,calc(100svh-9rem))]">
-            <Image
+            <Photo
               src={counter}
               alt={photos("counter")}
               fill
-              placeholder="blur"
               sizes="(min-width: 64rem) 75vw, 170vw"
               className="object-cover object-[48%_0]"
             />

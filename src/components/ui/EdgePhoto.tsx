@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
+import Photo from "./Photo";
 import Reveal from "./Reveal";
 
 /** Words beside a photo that comes in from the edge of the screen, rounded on its inner end. */
@@ -31,11 +32,10 @@ export default function EdgePhoto({
             left ? "rounded-e-full [--from:-9rem_0]" : "rounded-s-full [--from:9rem_0]"
           }`}
         >
-          <Image
+          <Photo
             src={photo}
             alt={alt}
             fill
-            placeholder="blur"
             sizes="(min-width: 64rem) 50vw, 95vw"
             className="object-cover"
             style={{ objectPosition: focus }}

@@ -1,11 +1,11 @@
 /// <reference types="react/canary" />
 import { ViewTransition } from "react";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { services, type ServiceKey } from "./services-data";
 import Capsule, { tones } from "./ui/Capsule";
+import Photo from "./ui/Photo";
 import Reveal from "./ui/Reveal";
 
 /** The services as capsules: half words, half photo. Each opens its own page. */
@@ -55,11 +55,10 @@ export default async function Services({
             content: (
               <ViewTransition name={`photo-${key}`} share="photo" default="none">
                 <div className="absolute inset-0">
-                  <Image
+                  <Photo
                     src={photo}
                     alt=""
                     fill
-                    placeholder="blur"
                     sizes="(min-width: 64rem) 50vw, 90vw"
                     className="object-cover"
                     style={{ objectPosition: focus }}

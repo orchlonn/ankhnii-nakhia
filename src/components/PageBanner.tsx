@@ -1,6 +1,7 @@
 /// <reference types="react/canary" />
 import { ViewTransition } from "react";
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
+import Photo from "./ui/Photo";
 
 /** The top of every inner page: its title on sky, a photo in from the edge. */
 export default function PageBanner({
@@ -24,13 +25,12 @@ export default function PageBanner({
 }) {
   const picture = photo && (
     <div className="absolute inset-0 overflow-hidden rounded-s-full">
-      <Image
+      <Photo
         src={photo}
         alt={photoAlt}
         fill
         loading="eager"
         fetchPriority="high"
-        placeholder={photo.blurDataURL ? "blur" : "empty"}
         sizes="(min-width: 64rem) 50vw, 90vw"
         className="settle object-cover"
         style={{ objectPosition: focus }}

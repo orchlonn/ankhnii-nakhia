@@ -418,5 +418,14 @@
   "languageSwitcher": {
     "mn": "Монгол",
     "en": "English"
+  },
+  "controls": {
+    "skipToContent": "Үндсэн хэсэг рүү очих",
+    "openMenu": "Цэс нээх",
+    "closeMenu": "Цэс хаах",
+    "previous": "Өмнөх зураг",
+    "next": "Дараагийн зураг",
+    "pause": "Зогсоох",
+    "play": "Үргэлжлүүлэх"
   }
 }

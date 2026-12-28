@@ -1,20 +1,15 @@
-import Header from "@/components/Header";
-import PageBanner from "@/components/PageBanner";
 import Products from "@/components/Products";
-import Footer from "@/components/Footer";
+import PageBanner from "@/components/PageBanner";
+import PageMain from "@/components/PageMain";
 import { getTranslations } from "next-intl/server";
 
 export default async function ProductsPage() {
   const t = await getTranslations("products");
 
   return (
-    <>
-      <Header />
-      <main>
-        <PageBanner title={t("title")} />
-        <Products />
-      </main>
-      <Footer />
-    </>
+    <PageMain>
+      <PageBanner title={t("title")} subtitle={t("subtitle")} />
+      <Products />
+    </PageMain>
   );
 }

@@ -1,134 +1,103 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { useState, useEffect, useCallback, useRef } from "react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { useTranslations } from "next-intl";
+
+const INTERVAL_MS = 5000;
+const SWIPE_PX = 40;
 
 export default function ImageCarousel({ images, alt }: { images: string[]; alt: string }) {
   const [current, setCurrent] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
-  const [direction, setDirection] = useState<"next" | "prev">("next");
-  const [isAnimating, setIsAnimating] = useState(false);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const [playing, setPlaying] = useState(true);
+  const [held, setHeld] = useState(false);
+  const [onScreen, setOnScreen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const touchStart = useRef<number | null>(null);
+  const t = useTranslations("controls");
 
-  const goTo = useCallback(
-    (index: number, dir: "next" | "prev" = "next") => {
-      if (isAnimating || index === current) return;
-      setDirection(dir);
-      setIsAnimating(true);
-      setCurrent(index);
-      setTimeout(() => setIsAnimating(false), 600);
-    },
-    [isAnimating, current]
-  );
-
-  const next = useCallback(() => {
-    goTo((current + 1) % images.length, "next");
-  }, [current, images.length, goTo]);
-
-  const prev = useCallback(() => {
-    goTo((current - 1 + images.length) % images.length, "prev");
-  }, [current, images.length, goTo]);
+  const count = images.length;
+  const step = (by: number) => setCurrent((c) => (c + by + count) % count);
 
   useEffect(() => {
-    if (isHovered) return;
-    timerRef.current = setInterval(next, 4000);
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, [next, isHovered]);
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // `current` is a dependency so that every slide gets its full time.
+  useEffect(() => {
+    if (!playing || held || !onScreen) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setTimeout(() => setCurrent((c) => (c + 1) % count), INTERVAL_MS);
+    return () => clearTimeout(timer);
+  }, [playing, held, onScreen, current, count]);
+
+  const button =
+    "grid size-11 cursor-pointer place-items-center rounded-full text-pine transition-colors duration-150 hover:bg-mist";
 
   return (
     <div
-      className="aspect-[4/3] rounded-2xl overflow-hidden relative group cursor-pointer shadow-lg"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      ref={root}
+      role="group"
+      aria-label={alt}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setHeld(false)}
+      onFocus={(e) => e.target.matches(":focus-visible") && setHeld(true)}
+      onBlur={() => setHeld(false)}
     >
-      {/* Images with slide animation */}
-      {images.map((src, i) => (
-        <div
-          key={src}
-          className="absolute inset-0 transition-all duration-600 ease-[cubic-bezier(0.4,0,0.2,1)]"
-          style={{
-            transform:
-              i === current
-                ? "translateX(0) scale(1)"
-                : i < current || (current === 0 && i === images.length - 1 && direction === "next")
-                  ? "translateX(-100%) scale(0.95)"
-                  : "translateX(100%) scale(0.95)",
-            opacity: i === current ? 1 : 0,
-            zIndex: i === current ? 10 : 0,
-            transitionDuration: "600ms",
-          }}
+      <div
+        className="leaf relative aspect-[4/3] touch-pan-y overflow-hidden bg-mist"
+        onTouchStart={(e) => {
+          touchStart.current = e.touches[0].clientX;
+        }}
+        onTouchEnd={(e) => {
+          if (touchStart.current === null) return;
+          const moved = e.changedTouches[0].clientX - touchStart.current;
+          touchStart.current = null;
+          if (Math.abs(moved) > SWIPE_PX) step(moved < 0 ? 1 : -1);
+        }}
+      >
+        {images.map((src, i) => {
+          const shown = i === current;
+          return (
+            <Image
+              key={src}
+              src={src}
+              alt={`${alt} ${i + 1}`}
+              aria-hidden={!shown}
+              fill
+              sizes="(min-width: 1280px) 584px, (min-width: 1024px) 48vw, 100vw"
+              className={`object-cover transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none ${
+                shown ? "opacity-100" : "scale-105 opacity-0"
+              }`}
+            />
+          );
+        })}
+      </div>
+
+      <div className="mt-3 flex items-center justify-center gap-1">
+        <button type="button" onClick={() => step(-1)} aria-label={t("previous")} className={button}>
+          <ChevronLeft className="size-5" />
+        </button>
+        <span className="min-w-14 text-center tabular-nums text-ink">
+          {current + 1} / {count}
+        </span>
+        <button type="button" onClick={() => step(1)} aria-label={t("next")} className={button}>
+          <ChevronRight className="size-5" />
+        </button>
+        <button
+          type="button"
+          onClick={() => setPlaying(!playing)}
+          aria-label={playing ? t("pause") : t("play")}
+          className={`${button} motion-reduce:hidden`}
         >
-          <Image
-            src={src}
-            alt={`${alt} ${i + 1}`}
-            fill
-            className="object-cover"
-          />
-        </div>
-      ))}
-
-      {/* Gradient overlay at bottom */}
-      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/30 to-transparent z-20 pointer-events-none" />
-
-      {/* Navigation arrows */}
-      <button
-        onClick={(e) => { e.stopPropagation(); prev(); }}
-        className="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-white shadow-md"
-      >
-        <svg className="w-4 h-4 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
-        </svg>
-      </button>
-      <button
-        onClick={(e) => { e.stopPropagation(); next(); }}
-        className="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-white shadow-md"
-      >
-        <svg className="w-4 h-4 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
-        </svg>
-      </button>
-
-      {/* Progress dots */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-30">
-        {images.map((_, i) => (
-          <button
-            key={i}
-            onClick={(e) => {
-              e.stopPropagation();
-              goTo(i, i > current ? "next" : "prev");
-            }}
-            className="relative h-2 rounded-full transition-all duration-300 overflow-hidden"
-            style={{ width: i === current ? 24 : 8 }}
-          >
-            <span className="absolute inset-0 rounded-full bg-white/40" />
-            {i === current && (
-              <span
-                className="absolute inset-0 rounded-full bg-white origin-left"
-                style={{
-                  animation: isHovered ? "none" : "progressFill 4s linear forwards",
-                }}
-              />
-            )}
-            {i !== current && (
-              <span className="absolute inset-0 rounded-full bg-white/40" />
-            )}
-          </button>
-        ))}
+          {playing ? <Pause className="size-5" /> : <Play className="size-5" />}
+        </button>
       </div>
-
-      {/* Counter */}
-      <div className="absolute top-4 right-4 z-30 bg-black/40 backdrop-blur-sm rounded-full px-3 py-1 text-xs text-white font-medium">
-        {current + 1} / {images.length}
-      </div>
-
-      <style jsx>{`
-        @keyframes progressFill {
-          from { transform: scaleX(0); }
-          to { transform: scaleX(1); }
-        }
-      `}</style>
     </div>
   );
 }

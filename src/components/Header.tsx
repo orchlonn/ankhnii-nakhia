@@ -1,246 +1,299 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import LanguageSwitcher from "./LanguageSwitcher";
 
-interface DropdownItem {
-  label: string;
-  href: string;
-}
-
 interface NavItem {
   label: string;
   href: string;
-  dropdown?: DropdownItem[];
+  children?: { label: string; href: string }[];
 }
 
-function DesktopDropdown({ item, pathname, scrolled }: { item: NavItem; pathname: string; scrolled: boolean }) {
+const isActive = (item: NavItem, pathname: string) =>
+  pathname === item.href || !!item.children?.some((c) => c.href === pathname);
+
+function DesktopDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
   const [open, setOpen] = useState(false);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const hoveredByMouse = useRef(false);
 
-  const handleMouseEnter = () => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    setOpen(true);
+  const cancelClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
   };
 
-  const handleMouseLeave = () => {
-    timeoutRef.current = setTimeout(() => setOpen(false), 150);
-  };
-
-  const isActive = pathname === item.href || item.dropdown?.some((d) => pathname === d.href);
+  useEffect(() => cancelClose, []);
 
   return (
-    <div className="relative" onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+    <div
+      className="relative"
+      onPointerEnter={(e) => {
+        if (e.pointerType !== "mouse") return;
+        hoveredByMouse.current = true;
+        cancelClose();
+        setOpen(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType !== "mouse") return;
+        hoveredByMouse.current = false;
+        // A short grace period, so a diagonal move to the panel keeps it open.
+        closeTimer.current = setTimeout(() => setOpen(false), 150);
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key !== "Escape" || !open) return;
+        setOpen(false);
+        buttonRef.current?.focus();
+      }}
+    >
       <button
-        className={`flex items-center gap-1 px-4 py-2 text-[17px] font-medium rounded-lg transition-all whitespace-nowrap ${
-          isActive
-            ? "text-[#00AC94] bg-[#00AC94]/5"
-            : scrolled ? "text-[#5a5a72] hover:text-[#1a1a2e] hover:bg-gray-50" : "text-white/90 hover:text-white hover:bg-white/10"
-        }`}
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        // Hover has already opened it for a mouse; a click must not close it.
+        // Keyboard clicks have detail 0.
+        onClick={(e) =>
+          setOpen((o) => (hoveredByMouse.current && e.detail > 0 ? true : !o))
+        }
+        className="flex min-h-11 cursor-pointer items-center gap-1 px-4 font-medium text-ink"
       >
-        {item.label}
-        <ChevronDown className={`w-3.5 h-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
+        <span className="link-line py-1" data-active={isActive(item, pathname)}>
+          {item.label}
+        </span>
+        <ChevronDown
+          aria-hidden
+          className={`size-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        />
       </button>
 
-      {open && (
-        <div className="absolute top-full left-0 pt-1 z-50">
-          <div className="w-64 bg-white rounded-xl shadow-lg shadow-black/10 border border-gray-100 py-2 animate-fade-in">
-            {item.dropdown!.map((sub) => (
+      <div data-open={open} className="drop-panel absolute left-0 top-full z-50 pt-2">
+        <ul className="w-72 rounded-xl border border-line bg-white p-2 shadow-xl shadow-forest/10">
+          {item.children!.map((sub) => (
+            <li key={sub.href}>
               <Link
-                key={sub.href}
-                href={sub.href as any}
+                href={sub.href}
                 onClick={() => setOpen(false)}
-                className={`block px-4 py-2.5 text-sm transition-colors ${
-                  pathname === sub.href
-                    ? "text-[#00AC94] bg-[#00AC94]/5"
-                    : "text-[#5a5a72] hover:text-[#1a1a2e] hover:bg-gray-50"
-                }`}
+                aria-current={pathname === sub.href ? "page" : undefined}
+                className="block rounded-lg px-4 py-3 text-ink transition-colors duration-150 hover:bg-mist aria-[current=page]:bg-mist aria-[current=page]:font-medium aria-[current=page]:text-pine"
               >
                 {sub.label}
               </Link>
-            ))}
-          </div>
-        </div>
-      )}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
 
+function MobileGroup({
+  item,
+  pathname,
+  onNavigate,
+}: {
+  item: NavItem;
+  pathname: string;
+  onNavigate: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <li>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+        className="flex min-h-14 w-full items-center justify-between text-left text-lg font-medium text-ink"
+      >
+        <span className={isActive(item, pathname) ? "text-pine" : ""}>{item.label}</span>
+        <ChevronDown
+          aria-hidden
+          className={`size-5 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      <div className="collapse-rows" data-open={open}>
+        <ul>
+          {item.children!.map((sub) => (
+            <li key={sub.href}>
+              <Link
+                href={sub.href}
+                onClick={onNavigate}
+                aria-current={pathname === sub.href ? "page" : undefined}
+                className="flex min-h-12 items-center pl-4 aria-[current=page]:font-medium aria-[current=page]:text-pine"
+              >
+                {sub.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
+  );
+}
+
 export default function Header() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const sentinel = useRef<HTMLDivElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const t = useTranslations("header");
+  const controls = useTranslations("controls");
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 10);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const el = sentinel.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setScrolled(!entry.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
-
-  const aboutDropdown: DropdownItem[] = [
-    { label: t("nav.aboutDropdown.ceoMessage"), href: "/about/ceo-message" },
-    { label: t("nav.aboutDropdown.company"), href: "/about/company" },
-    { label: t("nav.aboutDropdown.partners"), href: "/about/partners" },
-    { label: t("nav.aboutDropdown.missionValues"), href: "/about/mission-values" },
-    { label: t("nav.aboutDropdown.socialResponsibility"), href: "/about/social-responsibility" },
-  ];
-
-  const servicesDropdown: DropdownItem[] = [
-    { label: t("nav.servicesDropdown.distribution"), href: "/services/distribution" },
-    { label: t("nav.servicesDropdown.pharmacy"), href: "/services/pharmacy" },
-    { label: t("nav.servicesDropdown.childrenHospital"), href: "/services/children-hospital" },
-  ];
 
   const navItems: NavItem[] = [
     { label: t("nav.home"), href: "/" },
-    { label: t("nav.about"), href: "/about", dropdown: aboutDropdown },
-    { label: t("nav.services"), href: "/services", dropdown: servicesDropdown },
+    {
+      label: t("nav.about"),
+      href: "/about",
+      children: [
+        { label: t("nav.aboutDropdown.ceoMessage"), href: "/about/ceo-message" },
+        { label: t("nav.aboutDropdown.company"), href: "/about/company" },
+        { label: t("nav.aboutDropdown.partners"), href: "/about/partners" },
+        { label: t("nav.aboutDropdown.missionValues"), href: "/about/mission-values" },
+        {
+          label: t("nav.aboutDropdown.socialResponsibility"),
+          href: "/about/social-responsibility",
+        },
+      ],
+    },
+    {
+      label: t("nav.services"),
+      href: "/services",
+      children: [
+        { label: t("nav.servicesDropdown.distribution"), href: "/services/distribution" },
+        { label: t("nav.servicesDropdown.pharmacy"), href: "/services/pharmacy" },
+        {
+          label: t("nav.servicesDropdown.childrenHospital"),
+          href: "/services/children-hospital",
+        },
+      ],
+    },
     { label: t("contactButton"), href: "/contact" },
   ];
 
+  const closeMenu = () => setMenuOpen(false);
+
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-white/98 backdrop-blur-sm border-b border-gray-100/80 shadow-sm" : "bg-transparent border-b border-transparent"}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-[72px]">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <Image src="/Company Logo.png" alt={t("companyName")} width={200} height={200} className="group-hover:scale-105 transition-transform" />
+    <>
+      <div ref={sentinel} aria-hidden className="absolute top-0 h-2 w-px" />
+      <header
+        className="sticky top-0 z-50 bg-white"
+        onKeyDown={(e) => {
+          if (e.key !== "Escape" || !menuOpen) return;
+          closeMenu();
+          menuButton.current?.focus();
+        }}
+      >
+        {/* The shadow is its own layer, so only its opacity animates. */}
+        <div
+          aria-hidden
+          className={`pointer-events-none absolute inset-0 shadow-lg shadow-forest/10 transition-opacity duration-200 ${
+            scrolled ? "opacity-100" : "opacity-0"
+          }`}
+        />
+        <div className="relative mx-auto flex h-[72px] max-w-7xl items-center justify-between bg-white px-4 sm:px-6 lg:px-8">
+          <Link href="/" onClick={closeMenu} className="shrink-0">
+            <Image
+              src="/Company Logo.png"
+              alt={t("companyName")}
+              width={1768}
+              height={410}
+              sizes="200px"
+              className="h-auto w-44 sm:w-50"
+            />
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-0.5">
+          <nav className="hidden items-center lg:flex">
             {navItems.map((item) =>
-              item.dropdown ? (
-                <DesktopDropdown key={item.href} item={item} pathname={pathname} scrolled={scrolled} />
+              item.children ? (
+                <DesktopDropdown key={item.href} item={item} pathname={pathname} />
               ) : (
                 <Link
                   key={item.href}
-                  href={item.href as "/contact"}
-                  className={`px-4 py-2 text-[17px] font-medium rounded-lg transition-all whitespace-nowrap ${
-                    pathname === item.href
-                      ? "text-[#00AC94] bg-[#00AC94]/5"
-                      : scrolled ? "text-[#5a5a72] hover:text-[#1a1a2e] hover:bg-gray-50" : "text-white/90 hover:text-white hover:bg-white/10"
-                  }`}
+                  href={item.href}
+                  aria-current={pathname === item.href ? "page" : undefined}
+                  className="flex min-h-11 items-center px-4 font-medium text-ink"
                 >
-                  {item.label}
+                  <span className="link-line py-1" data-active={pathname === item.href}>
+                    {item.label}
+                  </span>
                 </Link>
               )
             )}
           </nav>
 
-          {/* Desktop Language Switcher */}
-          <div className="hidden lg:flex items-center">
-            <LanguageSwitcher scrolled={scrolled} />
+          <div className="hidden lg:block">
+            <LanguageSwitcher />
           </div>
 
-          {/* Mobile Toggle */}
           <button
-            className="lg:hidden p-2 rounded-lg hover:bg-gray-50 transition"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
+            ref={menuButton}
+            type="button"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? controls("closeMenu") : controls("openMenu")}
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="relative -mr-2.5 size-11 text-ink lg:hidden"
           >
-            {mobileOpen ? (
-              <X className={`w-6 h-6 ${scrolled ? "text-[#1a1a2e]" : "text-white"}`} />
-            ) : (
-              <Menu className={`w-6 h-6 ${scrolled ? "text-[#1a1a2e]" : "text-white"}`} />
-            )}
+            {["-translate-y-[7px]", "", "translate-y-[7px]"].map((rest, i) => (
+              <span
+                key={i}
+                aria-hidden
+                className={`absolute left-2.5 top-[21px] h-0.5 w-6 rounded-full bg-current transition-[transform,opacity] duration-200 ${
+                  menuOpen ? ["rotate-45", "opacity-0", "-rotate-45"][i] : rest
+                }`}
+              />
+            ))}
           </button>
         </div>
 
-        {/* Mobile Nav */}
-        {mobileOpen && (
-          <nav className={`lg:hidden pb-6 pt-2 border-t animate-fade-in max-h-[calc(100vh-72px)] overflow-y-auto ${scrolled ? "border-gray-100" : "border-white/20"}`}>
-            <div className="flex flex-col gap-1">
-              {/* About Us with dropdown */}
-              <div>
-                <button
-                  onClick={() => setMobileAboutOpen(!mobileAboutOpen)}
-                  className={`w-full flex items-center justify-between px-4 py-3 text-sm font-medium rounded-lg transition-all ${
-                    pathname === "/about"
-                      ? "text-[#00AC94] bg-[#00AC94]/5"
-                      : scrolled ? "text-[#5a5a72] hover:text-[#1a1a2e] hover:bg-gray-50" : "text-white hover:text-white/80"
-                  }`}
-                >
-                  {t("nav.about")}
-                  <ChevronDown className={`w-4 h-4 transition-transform ${mobileAboutOpen ? "rotate-180" : ""}`} />
-                </button>
-                {mobileAboutOpen && (
-                  <div className="pl-4">
-                    {aboutDropdown.map((sub) => (
-                      <Link
-                        key={sub.href}
-                        href={sub.href as any}
-                        onClick={() => setMobileOpen(false)}
-                        className={`block px-4 py-2.5 text-sm rounded-lg transition-all ${
-                          scrolled ? "text-[#5a5a72] hover:text-[#00AC94] hover:bg-gray-50" : "text-white/80 hover:text-white"
-                        }`}
-                      >
-                        {sub.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Services with dropdown */}
-              <div>
-                <button
-                  onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                  className={`w-full flex items-center justify-between px-4 py-3 text-sm font-medium rounded-lg transition-all ${
-                    pathname === "/services"
-                      ? "text-[#00AC94] bg-[#00AC94]/5"
-                      : scrolled ? "text-[#5a5a72] hover:text-[#1a1a2e] hover:bg-gray-50" : "text-white hover:text-white/80"
-                  }`}
-                >
-                  {t("nav.services")}
-                  <ChevronDown className={`w-4 h-4 transition-transform ${mobileServicesOpen ? "rotate-180" : ""}`} />
-                </button>
-                {mobileServicesOpen && (
-                  <div className="pl-4">
-                    {servicesDropdown.map((sub) => (
-                      <Link
-                        key={sub.href}
-                        href={sub.href as any}
-                        onClick={() => setMobileOpen(false)}
-                        className={`block px-4 py-2.5 text-sm rounded-lg transition-all ${
-                          scrolled ? "text-[#5a5a72] hover:text-[#00AC94] hover:bg-gray-50" : "text-white/80 hover:text-white"
-                        }`}
-                      >
-                        {sub.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Contact */}
-              <Link
-                href="/contact"
-                onClick={() => setMobileOpen(false)}
-                className={`px-4 py-3 text-sm font-medium rounded-lg transition-all ${
-                  pathname === "/contact"
-                    ? "text-[#00AC94] bg-[#00AC94]/5"
-                    : scrolled ? "text-[#5a5a72] hover:text-[#1a1a2e] hover:bg-gray-50" : "text-white hover:text-white/80"
-                }`}
-              >
-                {t("contactButton")}
-              </Link>
-
-              <div className="mx-4 mt-3">
-                <LanguageSwitcher scrolled={scrolled} />
-              </div>
-            </div>
+        <div
+          data-open={menuOpen}
+          className="drop-panel absolute inset-x-0 top-full max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain border-t border-line bg-white px-4 pb-6 pt-2 shadow-xl shadow-forest/10 sm:px-6 lg:hidden"
+        >
+          <nav>
+            <ul className="divide-y divide-line">
+              {navItems.map((item) =>
+                item.children ? (
+                  <MobileGroup
+                    key={item.href}
+                    item={item}
+                    pathname={pathname}
+                    onNavigate={closeMenu}
+                  />
+                ) : (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={closeMenu}
+                      aria-current={pathname === item.href ? "page" : undefined}
+                      className="flex min-h-14 items-center text-lg font-medium text-ink aria-[current=page]:text-pine"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                )
+              )}
+            </ul>
           </nav>
-        )}
-      </div>
-    </header>
+          <div className="-ml-3 mt-4">
+            <LanguageSwitcher />
+          </div>
+        </div>
+      </header>
+    </>
   );
 }

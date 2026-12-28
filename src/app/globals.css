@@ -1,259 +1,361 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #1a1a2e;
-  --primary: #00AC94;
-  --primary-dark: #009882;
-  --primary-light: #e6f7f4;
-  --secondary: #1a1a2e;
-  --secondary-dark: #12121f;
-  --text-body: #5a5a72;
-  --card-bg: #ffffff;
-  --section-bg: #f8f9fc;
-  --navy: #1a1a2e;
-  --navy-light: #2d2d4a;
+  /* Greens come from the logo; "leaf" is the existing brand teal. */
+  --leaf: #00ac94;
+  --leaf-soft: #8fdccf;
+  --pine: #006b5c;
+  --pine-dark: #00564a;
+  --forest: #06382f;
+  --mist: #edf6f3;
+  --line: #d5e5df;
+  --ink: #12302a;
+  --body: #45605a;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-primary-dark: var(--primary-dark);
-  --color-primary-light: var(--primary-light);
-  --color-secondary: var(--secondary);
-  --color-secondary-dark: var(--secondary-dark);
-  --color-text-body: var(--text-body);
-  --color-navy: var(--navy);
-  --color-navy-light: var(--navy-light);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-playfair: var(--font-playfair);
-  --font-roboto: var(--font-roboto);
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-roboto), Arial, Helvetica, sans-serif;
-  font-weight: 500;
+  --color-leaf: var(--leaf);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-pine: var(--pine);
+  --color-pine-dark: var(--pine-dark);
+  --color-forest: var(--forest);
+  --color-mist: var(--mist);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --font-sans: var(--ff-sans), Arial, Helvetica, sans-serif;
+  --font-serif: var(--ff-serif), Georgia, serif;
+  --ease-out: var(--ease-out-strong);
+  --ease-in-out: var(--ease-in-out-strong);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
-/* Custom animations */
-@keyframes fade-in-up {
+body {
+  background: #fff;
+  color: var(--body);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: 3px;
+}
+
+.on-dark :focus-visible {
+  outline-color: #fff;
+}
+
+@layer components {
+  /* The leaf in the logo: two opposite corners open wide, two stay tight. */
+  .leaf {
+    --leaf-wide: clamp(3rem, 9vw, 7rem);
+    border-radius: var(--leaf-wide) 0.5rem var(--leaf-wide) 0.5rem;
+  }
+
+  .leaf-sm {
+    --leaf-wide: 2.25rem;
+    border-radius: var(--leaf-wide) 0.375rem var(--leaf-wide) 0.375rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 1.5rem 0.375rem 1.5rem 0.375rem;
+    font-weight: 500;
+    transition:
+      background-color 180ms var(--ease-out-strong),
+      color 180ms var(--ease-out-strong),
+      transform 140ms var(--ease-out-strong);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary {
+    background: var(--pine);
+    color: #fff;
+  }
+
+  .btn-quiet {
+    color: var(--pine);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pine) 40%, transparent);
+  }
+
+  .btn-light {
+    background: #fff;
+    color: var(--pine);
+  }
+
+  @media (hover: hover) {
+    .btn-primary:hover {
+      background: var(--pine-dark);
+    }
+
+    .btn-quiet:hover,
+    .btn-light:hover {
+      background: var(--mist);
+    }
+  }
+
+  .field {
+    width: 100%;
+    min-height: 2.875rem;
+    padding: 0.625rem 1rem;
+    border: 1px solid #7f9b93;
+    border-radius: 0.5rem;
+    background: #fff;
+    color: var(--ink);
+    /* 16px keeps iOS from zooming the page when a field is focused. */
+    font-size: 1rem;
+    transition:
+      border-color 150ms var(--ease-out-strong),
+      box-shadow 150ms var(--ease-out-strong);
+  }
+
+  .field::placeholder {
+    color: #67807a;
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--pine);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--leaf) 28%, transparent);
+  }
+}
+
+/* Links that draw an underline on hover, and keep it on the current page. */
+.link-line {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+  transition: background-size 220ms var(--ease-out-strong);
+}
+
+.link-line[aria-current="page"],
+.link-line[data-active="true"] {
+  background-size: 100% 2px;
+}
+
+@media (hover: hover) {
+  .link-line:hover,
+  .group:hover .link-line {
+    background-size: 100% 2px;
+  }
+}
+
+/* Expand and collapse without a measured height. */
+.collapse-rows {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 240ms var(--ease-out-strong),
+    visibility 240ms;
+}
+
+.collapse-rows[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.collapse-rows > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Panels that fade and drop into place from the header. */
+.drop-panel {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 150ms var(--ease-out-strong),
+    transform 150ms var(--ease-out-strong),
+    visibility 150ms;
+}
+
+.drop-panel[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-duration: 200ms;
+}
+
+/* Endless strip. Each copy carries its own trailing gap, so -50% lands exactly
+   on the start of the second copy and the loop has no jump. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 60s) linear infinite;
+}
+
+.marquee[data-paused="true"] .marquee-track,
+.marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+}
+
+/* Counting numbers, drawn by CSS so React does not render on every step. */
+@property --n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.count::after {
+  --n: var(--to);
+  counter-reset: n var(--n);
+  content: counter(n) attr(data-suffix);
+  font-variant-numeric: lining-nums;
+}
+
+@keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slide-in-left {
+@keyframes rise {
   from {
     opacity: 0;
-    transform: translateX(-40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
+    transform: translateY(18px);
   }
 }
 
-@keyframes slide-in-right {
+/* The brand name means "first bud": photos open from a small closed leaf. */
+@keyframes unfurl {
   from {
-    opacity: 0;
-    transform: translateX(40px);
+    clip-path: inset(24% 30% 24% 30% round 50% 0 50% 0);
   }
   to {
-    opacity: 1;
-    transform: translateX(0);
+    clip-path: inset(0 round var(--leaf-wide) 0.5rem var(--leaf-wide) 0.5rem);
   }
 }
 
-@keyframes count-up {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes settle {
+  from {
+    transform: scale(1.14);
+  }
 }
 
-.animate-fade-in-up {
-  animation: fade-in-up 0.8s ease-out forwards;
+@media screen and (prefers-reduced-motion: no-preference) {
+  .page-enter {
+    animation: page-enter 280ms var(--ease-out-strong);
+  }
+
+  .enter-rise {
+    animation: rise 700ms var(--ease-out-strong) backwards;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  .enter-unfurl {
+    animation: unfurl 1100ms var(--ease-in-out-strong) backwards;
+  }
+
+  .enter-unfurl img {
+    animation: settle 1500ms var(--ease-out-strong) backwards;
+  }
 }
 
-.animate-fade-in {
-  animation: fade-in 0.6s ease-out forwards;
-}
+/* Scroll reveals. Content is only hidden when a script is there to show it, so
+   it stays visible without JavaScript, in print and with reduced motion. */
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal="rise"],
+  [data-reveal="group"] > * {
+    transition:
+      opacity 600ms var(--ease-out-strong),
+      transform 600ms var(--ease-out-strong);
+  }
 
-.animate-slide-in-left {
-  animation: slide-in-left 0.8s ease-out forwards;
-}
-
-.animate-slide-in-right {
-  animation: slide-in-right 0.8s ease-out forwards;
-}
-
-.animation-delay-200 {
-  animation-delay: 0.2s;
-  opacity: 0;
-}
-
-.animation-delay-400 {
-  animation-delay: 0.4s;
-  opacity: 0;
-}
-
-.animation-delay-600 {
-  animation-delay: 0.6s;
-  opacity: 0;
-}
-
-/* Card hover effect */
-.card-hover {
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
-}
-
-.card-hover:hover {
-  box-shadow: 0px 8px 32px rgba(0, 0, 0, 0.08);
-  transform: translateY(-2px);
-}
-
-/* Partner logos scroll */
-@keyframes scroll-left {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-scroll-left {
-  animation: scroll-left 60s linear infinite;
-}
-
-/* Floating bubbles */
-@keyframes bubbleFloat {
-  0% {
-    transform: translateY(100%) scale(1);
+  [data-reveal="rise"]:not([data-in]),
+  [data-reveal="group"]:not([data-in]) > * {
     opacity: 0;
+    transform: translateY(18px);
   }
-  10% {
-    opacity: var(--tw-bg-opacity, 0.1);
+
+  [data-reveal="group"] > :nth-child(2) { transition-delay: 70ms; }
+  [data-reveal="group"] > :nth-child(3) { transition-delay: 140ms; }
+  [data-reveal="group"] > :nth-child(4) { transition-delay: 210ms; }
+  [data-reveal="group"] > :nth-child(5) { transition-delay: 280ms; }
+  [data-reveal="group"] > :nth-child(n + 6) { transition-delay: 350ms; }
+
+  [data-reveal="leaf"]:not([data-in]) > * {
+    clip-path: inset(24% 30% 24% 30% round 50% 0 50% 0);
   }
-  90% {
-    opacity: var(--tw-bg-opacity, 0.1);
+
+  [data-reveal="leaf"][data-in] > * {
+    animation: unfurl 900ms var(--ease-in-out-strong);
   }
-  100% {
-    transform: translateY(-200%) scale(0.6);
-    opacity: 0;
+
+  [data-reveal] .count::after {
+    transition: --n 1400ms var(--ease-out-strong) 150ms;
+  }
+
+  [data-reveal]:not([data-in]) .count::after {
+    --n: 0;
   }
 }
 
-/* Decorative blur circles */
-.blur-circle {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  pointer-events: none;
-}
-
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, var(--primary) 0%, #00d4aa 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Page transition */
-.page-hidden {
-  opacity: 0;
-}
-
-.page-revealed {
-  opacity: 1;
-  transition: opacity 0.5s ease-out;
-}
-
-/* Hero reveal animations */
-.hero-reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-}
-
-.hero-reveal.revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.hero-word {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
-}
-
-.hero-word.revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Scroll reveal */
-.scroll-reveal {
-  transition-property: opacity, transform;
-  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.scroll-reveal.fade-up {
-  opacity: 0;
-  transform: translateY(40px);
-}
-
-.scroll-reveal.fade-in {
-  opacity: 0;
-}
-
-.scroll-reveal.fade-left {
-  opacity: 0;
-  transform: translateX(-40px);
-}
-
-.scroll-reveal.fade-right {
-  opacity: 0;
-  transform: translateX(40px);
-}
-
-.scroll-reveal.scale-up {
-  opacity: 0;
-  transform: scale(0.95) translateY(20px);
-}
-
-.scroll-reveal.scroll-revealed {
-  opacity: 1;
-  transform: translateY(0) translateX(0) scale(1);
-}
-
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .page-hidden,
-  .page-revealed,
-  .hero-reveal,
-  .hero-reveal.revealed,
-  .hero-word,
-  .hero-word.revealed,
-  .scroll-reveal,
-  .scroll-reveal.scroll-revealed {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-    animation: none !important;
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee {
+    overflow-x: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .marquee-copy,
+  .marquee-toggle {
+    display: none;
+  }
+
+  .btn:active {
+    transform: none;
+  }
+
+  .drop-panel {
+    transform: none;
+  }
+
+  .collapse-rows,
+  .zoom img {
+    transition: none;
+  }
+}
+
+/* Photos inside a link lean in slightly when the link is hovered. */
+.zoom img {
+  transition: transform 600ms var(--ease-out-strong);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .zoom:hover img {
+    transform: scale(1.04);
   }
 }

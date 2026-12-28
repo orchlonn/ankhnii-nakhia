@@ -1,275 +1,122 @@
 import {
-  Users,
-  Target,
-  Scale,
-  TrendingUp,
+  Award,
+  Briefcase,
+  Building2,
+  DollarSign,
   GraduationCap,
   Heart,
-  Megaphone,
-  FileText,
-  Search,
-  UserCheck,
-  MessageSquare,
-  Handshake,
-  ArrowRight,
-  Briefcase,
-  Award,
+  Scale,
   Smile,
-  DollarSign,
-  Building2,
+  Target,
+  TrendingUp,
+  Users,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import Reveal from "./Reveal";
+
+const policies = [
+  { icon: Target, key: "rightFit" },
+  { icon: Scale, key: "fairEvaluation" },
+  { icon: TrendingUp, key: "resultBasedReward" },
+  { icon: GraduationCap, key: "continuousGrowth" },
+  { icon: Heart, key: "teamCulture" },
+] as const;
+
+const whyUs = [
+  { icon: Award, key: "resultBasedReward" },
+  { icon: Briefcase, key: "careerMobility" },
+  { icon: Users, key: "equalOpportunity" },
+  { icon: DollarSign, key: "competitiveSalary" },
+  { icon: Building2, key: "workEnvironment" },
+  { icon: Smile, key: "friendlyTeam" },
+] as const;
+
+const steps = [
+  "jobPosting",
+  "applicationReceive",
+  "screening",
+  "initialInterview",
+  "followUpInterview",
+  "hiring",
+] as const;
+
+const container = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
+const heading = "font-serif text-3xl font-bold leading-tight sm:text-4xl";
 
 export default async function HR() {
   const t = await getTranslations("hr");
 
-  const policies = [
-    {
-      icon: Target,
-      title: t("policy.rightFit.title"),
-      desc: t("policy.rightFit.desc"),
-    },
-    {
-      icon: Scale,
-      title: t("policy.fairEvaluation.title"),
-      desc: t("policy.fairEvaluation.desc"),
-    },
-    {
-      icon: TrendingUp,
-      title: t("policy.resultBasedReward.title"),
-      desc: t("policy.resultBasedReward.desc"),
-    },
-    {
-      icon: GraduationCap,
-      title: t("policy.continuousGrowth.title"),
-      desc: t("policy.continuousGrowth.desc"),
-    },
-    {
-      icon: Heart,
-      title: t("policy.teamCulture.title"),
-      desc: t("policy.teamCulture.desc"),
-    },
-  ];
-
-  const whyUs = [
-    { icon: Award, text: t("whyUs.resultBasedReward") },
-    { icon: Briefcase, text: t("whyUs.careerMobility") },
-    { icon: Users, text: t("whyUs.equalOpportunity") },
-    { icon: DollarSign, text: t("whyUs.competitiveSalary") },
-    { icon: Building2, text: t("whyUs.workEnvironment") },
-    { icon: Smile, text: t("whyUs.friendlyTeam") },
-  ];
-
-  const steps = [
-    {
-      icon: Megaphone,
-      step: "01",
-      title: t("recruitment.jobPosting.title"),
-      desc: t("recruitment.jobPosting.desc"),
-    },
-    {
-      icon: FileText,
-      step: "02",
-      title: t("recruitment.applicationReceive.title"),
-      desc: t("recruitment.applicationReceive.desc"),
-    },
-    {
-      icon: Search,
-      step: "03",
-      title: t("recruitment.screening.title"),
-      desc: t("recruitment.screening.desc"),
-    },
-    {
-      icon: UserCheck,
-      step: "04",
-      title: t("recruitment.initialInterview.title"),
-      desc: t("recruitment.initialInterview.desc"),
-    },
-    {
-      icon: MessageSquare,
-      step: "05",
-      title: t("recruitment.followUpInterview.title"),
-      desc: t("recruitment.followUpInterview.desc"),
-    },
-    {
-      icon: Handshake,
-      step: "06",
-      title: t("recruitment.hiring.title"),
-      desc: t("recruitment.hiring.desc"),
-    },
-  ];
-
   return (
-    <section id="hr" className="bg-[#fbf9fa]">
-      {/* Hero */}
-      <div className="relative overflow-hidden pt-[72px]">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="blur-circle w-[500px] h-[500px] bg-[#AAE3DB]/25 -top-40 -right-20 absolute" />
-          <div className="blur-circle w-[350px] h-[350px] bg-[#00AC94]/10 bottom-0 -left-32 absolute" />
-        </div>
-        <div className="relative max-w-[1088px] mx-auto px-4 sm:px-6 py-14 sm:py-20 md:py-28">
-          <span className="inline-block text-xs sm:text-sm font-semibold text-[#00AC94] uppercase tracking-wider mb-3">
-            {t("badge")}
-          </span>
-          <h1 className="text-2xl sm:text-3xl md:text-[40px] font-semibold text-[#243342] leading-tight mb-4">
-            {t("heroTitle")}{" "}
-            <span className="text-[#00AC94]">{t("heroHighlight")}</span>
-          </h1>
-          <p className="text-sm sm:text-base text-[#455A6F] max-w-xl leading-relaxed mb-7">
-            {t("heroDescription")}
-          </p>
-          <a
-            href="#"
-            className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#00AC94] hover:bg-[#009882] rounded-xl transition-all"
-          >
-            {t("openPositionsButton")}
-            <ArrowRight className="w-4 h-4" />
-          </a>
-        </div>
-      </div>
-
-      {/* HR Policy Pillars */}
-      <div className="max-w-[1088px] mx-auto px-4 sm:px-6 py-8 sm:py-14">
-        <div className="flex items-center gap-3 mb-3">
-          <div className="w-8 h-[3px] rounded-full bg-[#00AC94]" />
-          <span className="text-xs sm:text-sm font-semibold text-[#00AC94] uppercase tracking-wider">
-            {t("policy.badge")}
-          </span>
-        </div>
-        <h2 className="text-xl sm:text-2xl md:text-[28px] font-semibold text-[#243342] mb-3">
-          {t("policy.title")}
-        </h2>
-        <p className="text-xs sm:text-sm text-[#455A6F] max-w-3xl mb-10 sm:mb-12">
-          {t("policy.subtitle")}
-        </p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {policies.map((item, i) => (
-            <div
-              key={item.title}
-              className={`relative bg-white rounded-2xl p-7 border border-gray-100 card-hover group overflow-hidden ${
-                i >= 3 ? "lg:col-span-1" : ""
-              }`}
-            >
-              <div className="absolute top-0 right-0 w-24 h-24 bg-[#00AC94]/[0.03] rounded-bl-full" />
-              <div className="relative">
-                <div className="w-12 h-12 rounded-xl bg-[#00AC94]/10 group-hover:bg-[#00AC94] flex items-center justify-center mb-5 transition-colors duration-300">
-                  <item.icon className="w-5.5 h-5.5 text-[#00AC94] group-hover:text-white transition-colors duration-300" />
-                </div>
-                <h4 className="text-base sm:text-lg font-semibold text-[#243342] mb-2.5">
-                  {item.title}
-                </h4>
-                <p className="text-sm text-[#455A6F] leading-relaxed">
-                  {item.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Why Us - Highlighted section */}
-      <div className="bg-white">
-        <div className="max-w-[1088px] mx-auto px-4 sm:px-6 py-16 sm:py-24">
-          <div className="text-center mb-10 sm:mb-14">
-            <div className="flex items-center justify-center gap-3 mb-3">
-              <div className="w-8 h-[3px] rounded-full bg-[#00AC94]" />
-              <span className="text-xs sm:text-sm font-semibold text-[#00AC94] uppercase tracking-wider">
-                {t("whyUs.badge")}
-              </span>
-              <div className="w-8 h-[3px] rounded-full bg-[#00AC94]" />
-            </div>
-            <h2 className="text-xl sm:text-2xl md:text-[28px] font-semibold text-[#243342] mb-3">
-              {t("whyUs.title")}
-            </h2>
-            <p className="text-sm sm:text-base text-[#455A6F] max-w-lg mx-auto">
-              {t("whyUs.subtitle")}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-            {whyUs.map((item) => (
-              <div
-                key={item.text}
-                className="flex items-center gap-4 bg-[#F9FAFB] rounded-2xl p-5 sm:p-6 border border-gray-100 hover:border-[#00AC94]/20 hover:shadow-md hover:shadow-[#00AC94]/5 transition-all group"
-              >
-                <div className="w-12 h-12 rounded-xl bg-[#00AC94]/10 group-hover:bg-[#00AC94] flex items-center justify-center shrink-0 transition-colors duration-300">
-                  <item.icon className="w-5.5 h-5.5 text-[#00AC94] group-hover:text-white transition-colors duration-300" />
-                </div>
-                <span className="text-sm sm:text-[15px] font-medium text-[#243342] leading-snug">
-                  {item.text}
-                </span>
+    <div id="hr">
+      <section className="bg-white py-16 sm:py-24">
+        <div className={container}>
+          <Reveal className="max-w-3xl">
+            <h2 className={`${heading} text-ink`}>{t("policy.title")}</h2>
+            <p className="mt-4 text-lg leading-relaxed">{t("policy.subtitle")}</p>
+          </Reveal>
+          <Reveal variant="group" className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-16">
+            {policies.map(({ icon: Icon, key }) => (
+              <div key={key}>
+                <Icon className="size-8 text-pine" strokeWidth={1.5} aria-hidden />
+                <h3 className="mt-4 font-serif text-xl font-semibold text-ink">
+                  {t(`policy.${key}.title`)}
+                </h3>
+                <p className="mt-2 leading-relaxed">{t(`policy.${key}.desc`)}</p>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
-      </div>
+      </section>
 
-      {/* Recruitment Process */}
-      <div className="max-w-[1088px] mx-auto px-4 sm:px-6 py-16 sm:py-24">
-        <div className="text-center mb-10 sm:mb-14">
-          <div className="flex items-center justify-center gap-3 mb-3">
-            <div className="w-8 h-[3px] rounded-full bg-[#00AC94]" />
-            <span className="text-xs sm:text-sm font-semibold text-[#00AC94] uppercase tracking-wider">
-              {t("recruitment.badge")}
-            </span>
-            <div className="w-8 h-[3px] rounded-full bg-[#00AC94]" />
-          </div>
-          <h2 className="text-xl sm:text-2xl md:text-[28px] font-semibold text-[#243342] mb-3">
-            {t("recruitment.title")}
-          </h2>
-          <p className="text-sm sm:text-base text-[#455A6F] max-w-lg mx-auto">
-            {t("recruitment.subtitle")}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {steps.map((item) => (
-            <div
-              key={item.step}
-              className="relative bg-white rounded-2xl p-7 border border-gray-100 card-hover group overflow-hidden"
-            >
-              {/* Large step number watermark */}
-              <span className="absolute -top-2 -right-1 text-[72px] font-bold text-[#00AC94]/[0.06] leading-none select-none group-hover:text-[#00AC94]/[0.12] transition-colors duration-500">
-                {item.step}
-              </span>
-              <div className="relative">
-                <div className="w-10 h-10 rounded-lg bg-[#00AC94]/10 group-hover:bg-[#00AC94] flex items-center justify-center mb-4 transition-colors duration-300">
-                  <item.icon className="w-5 h-5 text-[#00AC94] group-hover:text-white transition-colors duration-300" />
-                </div>
-                <h4 className="text-base sm:text-lg font-semibold text-[#243342] mb-2">
-                  {item.title}
-                </h4>
-                <p className="text-sm text-[#455A6F] leading-relaxed">
-                  {item.desc}
-                </p>
+      <section className="bg-forest py-16 text-white sm:py-24">
+        <div className={`${container} grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16`}>
+          <Reveal>
+            <h2 className={heading}>{t("whyUs.title")}</h2>
+            <p className="mt-4 text-lg text-white/80">{t("whyUs.subtitle")}</p>
+          </Reveal>
+          <Reveal variant="group" className="grid gap-x-10 sm:grid-cols-2">
+            {whyUs.map(({ icon: Icon, key }) => (
+              <div key={key} className="flex items-center gap-4 border-b border-white/15 py-5">
+                <Icon className="size-6 shrink-0 text-leaf-soft" strokeWidth={1.5} aria-hidden />
+                <span className="leading-snug">{t(`whyUs.${key}`)}</span>
               </div>
-            </div>
-          ))}
+            ))}
+          </Reveal>
         </div>
+      </section>
 
-        {/* CTA */}
-        <div className="mt-14 sm:mt-20 text-center">
-          <div className="inline-flex flex-col items-center gap-4 bg-white rounded-2xl border border-gray-100 px-10 sm:px-16 py-10 shadow-sm">
-            <div className="w-14 h-14 rounded-2xl bg-[#00AC94]/10 flex items-center justify-center">
-              <Briefcase className="w-7 h-7 text-[#00AC94]" />
+      <section className="bg-white py-16 sm:py-24">
+        <div className={container}>
+          <Reveal className="max-w-3xl">
+            <h2 className={`${heading} text-ink`}>{t("recruitment.title")}</h2>
+            <p className="mt-4 text-lg leading-relaxed">{t("recruitment.subtitle")}</p>
+          </Reveal>
+          <Reveal variant="group" className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-16">
+            {steps.map((key, i) => (
+              <div key={key} className="flex gap-5">
+                <span className="font-serif text-4xl font-semibold text-pine lining-nums">{i + 1}</span>
+                <div>
+                  <h3 className="font-serif text-xl font-semibold text-ink">
+                    {t(`recruitment.${key}.title`)}
+                  </h3>
+                  <p className="mt-2 leading-relaxed">{t(`recruitment.${key}.desc`)}</p>
+                </div>
+              </div>
+            ))}
+          </Reveal>
+          <Reveal className="mt-16">
+            <div className="leaf on-dark flex flex-col items-start justify-between gap-6 bg-pine px-8 py-12 text-white sm:flex-row sm:items-center sm:px-14">
+              <div>
+                <h2 className="font-serif text-2xl font-bold sm:text-3xl">{t("cta.title")}</h2>
+                <p className="mt-2 text-white/90">{t("cta.description")}</p>
+              </div>
+              <a href="#" className="btn btn-light shrink-0">
+                {t("cta.button")}
+              </a>
             </div>
-            <h3 className="text-lg sm:text-xl font-semibold text-[#243342]">
-              {t("cta.title")}
-            </h3>
-            <p className="text-sm text-[#455A6F] max-w-sm">
-              {t("cta.description")}
-            </p>
-            <a
-              href="#"
-              className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-medium text-white bg-[#00AC94] hover:bg-[#009882] rounded-xl transition-all mt-1"
-            >
-              {t("cta.button")}
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
+          </Reveal>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

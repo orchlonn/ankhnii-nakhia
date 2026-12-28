@@ -418,5 +418,14 @@
   "languageSwitcher": {
     "mn": "Монгол",
     "en": "English"
+  },
+  "controls": {
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "pause": "Pause",
+    "play": "Play"
   }
 }

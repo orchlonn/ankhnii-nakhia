@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { FadeInUp, StaggerContainer, StaggerItem } from "./motion";
+import Marquee from "./Marquee";
+import Reveal from "./Reveal";
 
 const partners = [
   { name: "Truong Tho", logo: "/About Us/Partners/logo-1.png" },
@@ -17,76 +18,53 @@ const partners = [
 
 function PartnerCard({ partner }: { partner: { name: string; logo: string } }) {
   return (
-    <div className="bg-gray-50 rounded-2xl border border-gray-100 p-6 flex flex-col items-center justify-center text-center hover:shadow-md hover:-translate-y-1 transition-all duration-300">
-      <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-white border border-gray-100 flex items-center justify-center mb-4 overflow-hidden relative">
+    <div className="flex h-full flex-col items-center gap-3 text-center">
+      <div className="leaf-sm relative h-32 w-full border border-line bg-white">
         <Image
           src={partner.logo}
-          alt={partner.name}
+          alt=""
           fill
-          className="object-contain p-2"
+          sizes="240px"
+          className="object-contain p-6"
         />
       </div>
-      <span className="text-sm font-semibold text-[#455A6F]">
-        {partner.name}
-      </span>
+      <span className="font-medium text-ink">{partner.name}</span>
     </div>
   );
 }
 
-export default async function Partners({
-  variant = "grid",
-}: {
-  variant?: "grid" | "scroll";
-}) {
+export function PartnerGrid() {
+  return (
+    <Reveal
+      variant="group"
+      className="grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 lg:grid-cols-5"
+    >
+      {partners.map((partner) => (
+        <PartnerCard key={partner.name} partner={partner} />
+      ))}
+    </Reveal>
+  );
+}
+
+/** Heading plus a moving strip of partner logos, for the home page. */
+export default async function Partners() {
   const t = await getTranslations("partners");
 
   return (
-    <section className="py-16 sm:py-20 bg-white overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <FadeInUp>
-          <div className="text-center mb-4">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#1a1a2e] mb-3 font-roboto">
-              {t("title")}
-            </h2>
+    <section className="overflow-hidden bg-white py-16 sm:py-24">
+      <Reveal className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
+        <h2 className="font-serif text-3xl font-bold text-ink sm:text-4xl">
+          {t("title")}
+        </h2>
+        <p className="mt-3 text-lg">{t("subtitle")}</p>
+      </Reveal>
+      <Marquee>
+        {partners.map((partner) => (
+          <div key={partner.name} className="w-56 shrink-0 pr-5">
+            <PartnerCard partner={partner} />
           </div>
-          <p className="text-center text-[#5a5a72] text-base sm:text-lg italic mb-12">
-            {t("subtitle")}
-          </p>
-        </FadeInUp>
-      </div>
-
-      {variant === "scroll" ? (
-        <FadeInUp delay={0.2}>
-          <div className="relative">
-            <div
-              className="flex gap-5 animate-scroll-left"
-              style={{ width: "max-content" }}
-            >
-              {[...partners, ...partners].map((partner, i) => (
-                <div
-                  key={`${partner.name}-${i}`}
-                  className="flex-shrink-0 w-[200px]"
-                >
-                  <PartnerCard partner={partner} />
-                </div>
-              ))}
-            </div>
-          </div>
-        </FadeInUp>
-      ) : (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <StaggerContainer
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-8 sm:gap-x-6 sm:gap-y-10"
-            staggerDelay={0.05}
-          >
-            {partners.map((partner) => (
-              <StaggerItem key={partner.name}>
-                <PartnerCard partner={partner} />
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      )}
+        ))}
+      </Marquee>
     </section>
   );
 }

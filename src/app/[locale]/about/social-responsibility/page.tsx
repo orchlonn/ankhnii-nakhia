@@ -1,8 +1,7 @@
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import PageBanner from "@/components/PageBanner";
+import PageMain from "@/components/PageMain";
 import ImageCarousel from "@/components/ImageCarousel";
-import { FadeInLeft, FadeInRight } from "@/components/motion";
+import PhotoText from "@/components/PhotoText";
 import { getTranslations } from "next-intl/server";
 
 const section1Images = [1, 2, 4, 5, 6, 7, 8].map(
@@ -19,61 +18,30 @@ const section3Images = [
 ];
 
 export default async function SocialResponsibilityPage() {
-  const t = await getTranslations("about");
+  const t = await getTranslations("about.socialResponsibility");
 
   return (
-    <>
-      <Header />
-      <main>
-        <PageBanner title={t("socialResponsibility.title")} />
-        <section className="bg-[#fbf9fa]">
-          {/* Section 1 */}
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 sm:py-20">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-              <FadeInLeft>
-                <div className="space-y-4 text-base sm:text-lg text-[#455A6F] leading-relaxed text-justify">
-                  <p>{t("socialResponsibility.p1")}</p>
-                  <p>{t("socialResponsibility.p1b")}</p>
-                </div>
-              </FadeInLeft>
-              <FadeInRight>
-                <ImageCarousel images={section1Images} alt={t("socialResponsibility.title")} />
-              </FadeInRight>
-            </div>
-          </div>
-
-          {/* Section 2 */}
-          <div className="bg-white">
-            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 sm:py-20">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-                <FadeInLeft>
-                  <ImageCarousel images={section2Images} alt={t("socialResponsibility.title")} />
-                </FadeInLeft>
-                <FadeInRight>
-                  <div className="text-base sm:text-lg text-[#455A6F] leading-relaxed text-justify">
-                    <p>{t("socialResponsibility.p2")}</p>
-                  </div>
-                </FadeInRight>
-              </div>
-            </div>
-          </div>
-
-          {/* Section 3 */}
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 sm:py-20">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-              <FadeInLeft>
-                <div className="text-base sm:text-lg text-[#455A6F] leading-relaxed text-justify">
-                  <p>{t("socialResponsibility.p3")}</p>
-                </div>
-              </FadeInLeft>
-              <FadeInRight>
-                <ImageCarousel images={section3Images} alt={t("socialResponsibility.title")} />
-              </FadeInRight>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+    <PageMain>
+      <PageBanner
+        title={t("title")}
+        image="/About Us/Social responsibility/Paragraph 2 -1.JPG"
+      />
+      <PhotoText media={<ImageCarousel images={section1Images} alt={t("title")} />}>
+        <div className="max-w-prose space-y-5 text-lg leading-[1.8]">
+          <p>{t("p1")}</p>
+          <p>{t("p1b")}</p>
+        </div>
+      </PhotoText>
+      <PhotoText
+        flip
+        tone="mist"
+        media={<ImageCarousel images={section2Images} alt={t("title")} />}
+      >
+        <p className="max-w-prose text-lg leading-[1.8]">{t("p2")}</p>
+      </PhotoText>
+      <PhotoText media={<ImageCarousel images={section3Images} alt={t("title")} />}>
+        <p className="max-w-prose text-lg leading-[1.8]">{t("p3")}</p>
+      </PhotoText>
+    </PageMain>
   );
 }

@@ -36,7 +36,7 @@ export default async function Achievements() {
               className="enter grid grid-cols-[6rem_1fr] items-baseline gap-4 border-t border-line py-4.5 sm:grid-cols-[9rem_1fr] lg:py-5.5"
               style={{ "--i": i + 1 } as CSSProperties}
             >
-              <span className="text-[1.75rem] font-semibold leading-none tracking-[-0.045em] text-deep tabular-nums lg:text-[2.25rem]">
+              <span className="text-[1.75rem] font-semibold leading-none tracking-[-0.045em] text-deep lg:text-[2.25rem]">
                 {year}
               </span>
               <span className="text-lg leading-snug text-ink">{t(`y${year}`)}</span>

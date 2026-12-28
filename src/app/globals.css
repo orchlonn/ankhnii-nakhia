@@ -194,7 +194,7 @@
 
     @media (min-width: 64rem) {
       --glow-size: 31% 92%;
-      --glow-at: 77% 52%;
+      --glow-at: calc(100% - var(--edge) - clamp(12.5rem, 18vw, 18.5rem) + 0.5vw) 52%;
     }
   }
 

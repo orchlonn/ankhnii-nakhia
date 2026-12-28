@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geologica } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -14,6 +14,9 @@ const geologica = Geologica({
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
   weight: "variable",
 });
+
+// Phone browsers tint their own bars with it: the sky at the top of every page.
+export const viewport: Viewport = { themeColor: "#e3f0fb" };
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

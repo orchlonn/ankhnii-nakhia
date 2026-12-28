@@ -1,6 +1,6 @@
 // The site's photos, resized and re-encoded as WebP from the originals in
-// public/. Imported rather than linked, so next/image knows their size, shows
-// a blurred preview, and lets browsers keep them for good.
+// public/. Imported rather than linked, so that ui/Photo knows their size, has
+// a tiny preview to show, and browsers can keep them for good.
 import awards from "./awards.webp";
 import building from "./building.webp";
 import center1 from "./center-1.webp";

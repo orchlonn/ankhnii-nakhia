@@ -135,6 +135,7 @@ footer .logo{width:11rem;color:#fff;display:block} footer small{grid-column:1/-1
   .fl{animation:fly 1.5s var(--out) var(--d,.85s) both}
   [data-r]{transition:transform 1s var(--out),opacity .7s linear;transition-delay:var(--d,0s)}
   [data-r]:not([data-in]){transform:translateY(3rem);opacity:0}
+  .panel[data-r]{transition:none;transform:none!important;opacity:1!important} .panel>*{transition:transform 1s var(--out),opacity .7s linear;transition-delay:var(--d,0s)} .panel:not([data-in])>*{transform:translateY(2rem);opacity:0}
   [data-pop]:not([data-in]) img{translate:-50% 5rem;scale:.7;opacity:0;transition:none}
   [data-pop] img{transition:translate .9s var(--spring),scale .9s var(--spring),rotate .8s var(--spring),opacity .25s;transition-delay:var(--d,0s)}
   [data-pop]:hover img{transition-delay:0s}

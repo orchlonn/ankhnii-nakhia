@@ -37,6 +37,10 @@
   --color-amber-top: #fff3da;
   --color-amber-end: #ffdc98;
 
+  /* Form fields: their outline, and the example text inside. */
+  --color-field: #6f948c;
+  --color-hint: #5c7a74;
+
   /* The logo keeps its own two greens. */
   --color-brand: #0a7937;
   --color-sprout: #2be477;
@@ -112,8 +116,9 @@
 }
 
 @layer base {
-  /* No background here: pages carry their own, so one can fade into the next. */
+  /* The only page background there is. On a page itself it would hide the panel in a page change. */
   html {
+    background: white;
     color: var(--color-body);
     font-size: 100%;
     -webkit-tap-highlight-color: transparent;
@@ -283,7 +288,7 @@
     display: block;
     width: 100%;
     min-height: 3.5rem;
-    border: 1.5px solid #6f948c;
+    border: 1.5px solid var(--color-field);
     border-radius: 1.25rem;
     background: white;
     padding: 0.875rem 1.25rem;
@@ -291,7 +296,7 @@
     transition: border-color 150ms ease-out;
 
     &::placeholder {
-      color: #5c7a74;
+      color: var(--color-hint);
     }
 
     &:focus {
@@ -867,18 +872,24 @@
   animation-timing-function: var(--ease-settle);
 }
 
-::view-transition-image-pair(.screen) {
+/* On the group, not on the pair of pictures in it: WebKit only rounds the corners there. */
+::view-transition-group(.screen) {
   overflow: clip;
   border-radius: var(--radius-panel);
 }
 
-/* The words on the old panel are gone before the new ones have risen. */
 ::view-transition-old(.screen),
 ::view-transition-new(.screen) {
   height: 100%;
   object-fit: cover;
   object-position: 0 0;
-  animation-duration: 200ms;
+  animation: none;
+}
+
+/* The new panel is whole from the start. The old one, with its words, fades off it. */
+::view-transition-old(.screen) {
+  z-index: 1;
+  animation: 160ms ease-out both fade-out;
 }
 
 ::view-transition-group(.object) {
@@ -898,12 +909,11 @@
   animation: none;
 }
 
-::view-transition-old(site-header) {
-  display: none;
-}
-
+/* Mostly the same bar twice. From further down a page the white pill fades into the glass one. */
+::view-transition-old(site-header),
 ::view-transition-new(site-header) {
-  animation: none;
+  animation-duration: 200ms;
+  animation-fill-mode: both;
 }
 
 @keyframes fade-out {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type CSSProperties } from "react";
 import type { StaticImageData } from "next/image";
 import { ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -25,6 +25,22 @@ interface NavItem extends NavLink {
 
 const linkSize = "flex min-h-11 items-center px-4 xl:px-5";
 
+/** Listens on the whole document, but only while `active`. */
+function useDocumentEvent<T extends "keydown" | "pointerdown">(
+  type: T,
+  active: boolean,
+  listener: (e: DocumentEventMap[T]) => void
+) {
+  const onEvent = useEffectEvent(listener);
+
+  useEffect(() => {
+    if (!active) return;
+    const handle = (e: DocumentEventMap[T]) => onEvent(e);
+    document.addEventListener(type, handle);
+    return () => document.removeEventListener(type, handle);
+  }, [type, active]);
+}
+
 function SubmenuIcon({ object }: { object: StaticImageData }) {
   return <Object3d src={object} sizes="48px" className="size-11 shrink-0 object-contain" />;
 }
@@ -32,6 +48,8 @@ function SubmenuIcon({ object }: { object: StaticImageData }) {
 function Submenu({ item, pathname }: { item: NavItem; pathname: string }) {
   const [open, setOpen] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pointedAt = useRef(false);
+  const root = useRef<HTMLLIElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const t = useTranslations("controls");
 
@@ -41,26 +59,36 @@ function Submenu({ item, pathname }: { item: NavItem; pathname: string }) {
 
   useEffect(() => cancelClose, []);
 
+  // Escape closes it even when it was opened by pointing and the focus is elsewhere.
+  useDocumentEvent("keydown", open, (e) => {
+    if (e.key !== "Escape") return;
+    setOpen(false);
+    if (root.current?.contains(document.activeElement)) toggle.current?.focus();
+  });
+
+  // Safari does not move the focus on a tap, so no blur would tell that one went elsewhere.
+  useDocumentEvent("pointerdown", open, (e) => {
+    if (!root.current?.contains(e.target as Node)) setOpen(false);
+  });
+
   return (
     <li
+      ref={root}
       className="relative"
       onPointerEnter={(e) => {
         if (e.pointerType !== "mouse") return;
         cancelClose();
+        pointedAt.current = true;
         setOpen(true);
       }}
       onPointerLeave={(e) => {
         if (e.pointerType !== "mouse") return;
+        pointedAt.current = false;
         // A short grace period, so a diagonal move to the panel keeps it open.
         closeTimer.current = setTimeout(() => setOpen(false), 150);
       }}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
-      }}
-      onKeyDown={(e) => {
-        if (e.key !== "Escape" || !open) return;
-        setOpen(false);
-        toggle.current?.focus();
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
       }}
     >
       <div
@@ -80,7 +108,8 @@ function Submenu({ item, pathname }: { item: NavItem; pathname: string }) {
           type="button"
           aria-expanded={open}
           aria-label={`${item.label}: ${t("submenu")}`}
-          onClick={() => setOpen((o) => !o)}
+          // A mouse has opened it by getting here, so its click leaves it open.
+          onClick={() => setOpen(pointedAt.current || !open)}
           className="grid h-11 w-9 cursor-pointer place-items-center rounded-e-full pr-1 xl:w-10"
         >
           <ChevronDown
@@ -158,6 +187,12 @@ export default function Header() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  useDocumentEvent("keydown", menuOpen, (e) => {
+    if (e.key !== "Escape") return;
+    closeMenu();
+    menuButton.current?.focus();
+  });
+
   const nav: NavItem[] = [
     { label: t("nav.home"), href: "/" },
     {
@@ -203,13 +238,7 @@ export default function Header() {
   const queue = () => ({ "--i": place++ }) as CSSProperties;
 
   return (
-    <div
-      onKeyDown={(e) => {
-        if (e.key !== "Escape" || !menuOpen) return;
-        closeMenu();
-        menuButton.current?.focus();
-      }}
-    >
+    <>
       <div ref={pageTop} aria-hidden className="absolute top-0 h-10 w-px" />
       <header
         ref={bar}
@@ -324,6 +353,6 @@ export default function Header() {
           className="absolute right-6 top-20 w-24 rotate-12"
         />
       </div>
-    </div>
+    </>
   );
 }

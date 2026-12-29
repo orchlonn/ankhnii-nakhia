@@ -69,6 +69,8 @@ export default async function ServiceDetail({
               height={photoHeight}
               previousLabel={controls("previous")}
               nextLabel={controls("next")}
+              pauseLabel={controls("pause")}
+              playLabel={controls("play")}
             />
           </div>
         </Reveal>

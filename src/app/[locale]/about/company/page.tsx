@@ -42,6 +42,8 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
               label={t("history.title")}
               previousLabel={controls("previous")}
               nextLabel={controls("next")}
+              pauseLabel={controls("pause")}
+              playLabel={controls("play")}
             />
           </div>
         </Reveal>

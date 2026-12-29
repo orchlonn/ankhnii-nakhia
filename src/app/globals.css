@@ -535,40 +535,80 @@
     display: flex;
     width: max-content;
     min-width: 200%;
-    animation: marquee var(--duration, 60s) linear infinite;
+    animation: pass-by var(--duration, 60s) linear forwards var(--endless, running);
 
     & > * {
       min-width: 50%;
     }
   }
 
-  .marquee[data-paused="true"] .marquee-track {
-    animation-play-state: paused;
-  }
-
-  @media (hover: hover) {
-    .marquee:hover .marquee-track {
-      animation-play-state: paused;
-    }
-  }
-
+  /*
+   * Photos that drift by, on top of a scroll area. PhotoStrip.tsx repeats them:
+   * --sets of them can be scrolled through, and one more follows the last.
+   */
   .strip {
+    --gap: 0.75rem;
+    /* How many seconds the row takes to move by its own height. */
+    --pace: 7;
+
     scrollbar-width: none;
 
     &::-webkit-scrollbar {
       display: none;
     }
+
+    @media (width >= 64rem) {
+      --gap: 1rem;
+    }
   }
 
-  /* Nothing keeps moving while it is off screen. Awake.tsx sets it. */
-  [data-asleep] * {
-    animation-play-state: paused;
+  .strip-track {
+    animation: pass-by calc(var(--ratio) * var(--pace) * 1s) linear forwards var(--endless, running);
+  }
+
+  /*
+   * Everything that moves without end takes its play state from --endless, so
+   * it can be held from outside: by Awake.tsx while it is off screen, by a
+   * button, by pointing at it, and the photos also by touch and by the keyboard.
+   */
+  [data-asleep],
+  .marquee[data-paused="true"],
+  .strip:is([data-paused="true"], [data-held], :focus-visible) {
+    --endless: paused;
+  }
+
+  @media (hover: hover) {
+    :is(.marquee, .strip):hover {
+      --endless: paused;
+    }
+  }
+
+  /*
+   * Held photos roll to a stop, and get going as gently. The drift itself can
+   * only stop dead, so the window around it takes over at the same speed and
+   * slows down evenly. That takes it as far as 300ms of drift.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .strip-window {
+      transition: translate 600ms cubic-bezier(0.333, 0.667, 0.667, 1);
+    }
+
+    .strip:is([data-paused="true"], [data-held], :focus-visible) .strip-window {
+      translate: calc(var(--strip-height) / var(--pace) * -0.3);
+    }
+
+    @media (hover: hover) {
+      .strip:hover .strip-window {
+        translate: calc(var(--strip-height) / var(--pace) * -0.3);
+      }
+    }
   }
 }
 
-@keyframes marquee {
+/* By one set of a row that repeats itself. startAgain.ts takes it from there. */
+@keyframes pass-by {
   to {
-    transform: translateX(-50%);
+    transform: translateX(calc(-100% / var(--sets, 2)));
   }
 }
 
@@ -650,21 +690,21 @@
   }
 
   [data-in] .capsule-hover {
-    animation: bob 5.5s ease-in-out 2.9s infinite alternate;
+    animation: bob 5.5s ease-in-out 2.9s infinite alternate var(--endless, running);
   }
 
   [data-in] .capsule-cap {
     transform-origin: var(--rim);
     animation:
       uncap 2.7s var(--ease-spring) both,
-      bob-cap 4.6s ease-in-out 2.9s infinite alternate;
+      bob-cap 4.6s ease-in-out 2.9s infinite alternate var(--endless, running);
   }
 
   [data-in] .capsule-sprout {
     transform-origin: var(--root);
     animation:
       grow 3s var(--ease-spring) both,
-      sway 4.1s ease-in-out 3s infinite alternate;
+      sway 4.1s ease-in-out 3s infinite alternate var(--endless, running);
   }
 
   /* The object on the other pages' panels. */
@@ -673,7 +713,7 @@
   }
 
   .hover {
-    animation: bob 5.5s ease-in-out infinite alternate;
+    animation: bob 5.5s ease-in-out infinite alternate var(--endless, running);
   }
 
   /* The small tablets and beads around it. */
@@ -682,7 +722,7 @@
   }
 
   .drift {
-    animation: drift var(--period, 7s) ease-in-out infinite alternate;
+    animation: drift var(--period, 7s) ease-in-out infinite alternate var(--endless, running);
   }
 
   /* Tied to the scroll position, where the browser can do that by itself. */

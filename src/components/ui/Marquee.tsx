@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, type CSSProperties, type ReactNode } from "react";
-import { Pause, Play } from "lucide-react";
 import Awake from "./Awake";
+import PauseButton from "./PauseButton";
+import { startAgain } from "./startAgain";
 
 /** A row that slides by without end. Hovering holds it, the button stops it. */
 export default function Marquee({
@@ -17,7 +18,6 @@ export default function Marquee({
   playLabel: string;
 }) {
   const [paused, setPaused] = useState(false);
-  const Icon = paused ? Play : Pause;
 
   return (
     <Awake>
@@ -26,7 +26,7 @@ export default function Marquee({
         className="marquee relative overflow-hidden"
         style={{ "--duration": `${seconds}s` } as CSSProperties}
       >
-        <div className="marquee-track">
+        <div className="marquee-track" onAnimationEnd={startAgain}>
           <div className="flex shrink-0 justify-around">{children}</div>
           <div aria-hidden className="marquee-copy flex shrink-0 justify-around">
             {children}
@@ -36,14 +36,13 @@ export default function Marquee({
         <div className="pointer-events-none absolute inset-y-0 left-0 w-[9vw] bg-linear-to-r from-white to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-[9vw] bg-linear-to-l from-white to-transparent" />
       </div>
-      <button
-        type="button"
-        onClick={() => setPaused(!paused)}
-        aria-label={paused ? playLabel : pauseLabel}
-        className="mx-auto mt-5 grid size-12 cursor-pointer place-items-center rounded-full text-deep ring-[1.5px] ring-line transition-colors duration-200 ring-inset hover:bg-mist motion-reduce:hidden"
-      >
-        <Icon aria-hidden className="size-4.5" />
-      </button>
+      <PauseButton
+        paused={paused}
+        onToggle={() => setPaused(!paused)}
+        pauseLabel={pauseLabel}
+        playLabel={playLabel}
+        className="mx-auto mt-5 size-12"
+      />
     </Awake>
   );
 }

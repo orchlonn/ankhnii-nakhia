@@ -50,6 +50,8 @@ export default async function SocialResponsibilityPage({
                   label={t("title")}
                   previousLabel={controls("previous")}
                   nextLabel={controls("next")}
+                  pauseLabel={controls("pause")}
+                  playLabel={controls("play")}
                 />
               </div>
             </Reveal>

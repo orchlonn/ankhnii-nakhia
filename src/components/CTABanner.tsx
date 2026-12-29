@@ -34,7 +34,7 @@ export default async function CTABanner({
         {/* Keeps the words readable where the heap's light ground reaches under them. */}
         <div className="absolute inset-0 hidden bg-linear-to-r from-sea-dark from-15% to-transparent to-62% lg:block" />
         <Reveal className="panel-shell relative pb-84 pt-14 lg:py-[clamp(4rem,9vw,8.5rem)]">
-          <h2 className="enter text-[clamp(2.6rem,5.2vw,5.25rem)] lg:max-w-[46vw] font-semibold leading-[1.02] tracking-[-0.045em] text-white">
+          <h2 className="enter text-[clamp(2.6rem,5.2vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-white lg:max-w-[46vw]">
             {title ?? t("title")}
           </h2>
           <p

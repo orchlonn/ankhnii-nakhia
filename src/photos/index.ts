@@ -2,7 +2,6 @@
 // public/. Imported rather than linked, so that ui/Photo knows their size, has
 // a tiny preview to show, and browsers can keep them for good.
 import awards from "./awards.webp";
-import building from "./building.webp";
 import center1 from "./center-1.webp";
 import center2 from "./center-2.webp";
 import center3 from "./center-3.webp";
@@ -43,7 +42,6 @@ import pharmacy9 from "./pharmacy-9.webp";
 import shelves from "./shelves.webp";
 import stockroom from "./stockroom.webp";
 import team from "./team.webp";
-import values from "./values.webp";
 import alphaPharma from "./partners/alpha-pharma.webp";
 import beatexpharm from "./partners/beatexpharm.webp";
 import daiTin from "./partners/dai-tin.webp";
@@ -55,17 +53,7 @@ import nizhpharm from "./partners/nizhpharm.webp";
 import truongTho from "./partners/truong-tho.webp";
 import vacopharm from "./partners/vacopharm.webp";
 
-export {
-  awards,
-  building,
-  ceo,
-  clipboard,
-  counter,
-  shelves,
-  stockroom,
-  team,
-  values,
-};
+export { awards, ceo, clipboard, counter, shelves, stockroom, team };
 
 export const companyPhotos = [company1, company3, team, company2];
 export const conferencePhotos = [

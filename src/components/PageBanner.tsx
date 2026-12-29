@@ -94,7 +94,7 @@ export default function PageBanner({
               </span>
             </h1>
             {subtitle && (
-              <p className="arrive mt-5 max-w-lg text-[1.0625rem] lg:max-xl:max-w-md leading-relaxed [--delay:200ms] lg:text-[1.1875rem]">
+              <p className="arrive mt-5 max-w-lg text-[1.0625rem] leading-relaxed [--delay:200ms] lg:text-[1.1875rem] lg:max-xl:max-w-md">
                 {subtitle}
               </p>
             )}

@@ -84,7 +84,6 @@
     },
     "servicesTitle": "Services",
     "serviceLinks": {
-      "pharmacyNetwork": "Pharmacy Network",
       "supply": "Pharmaceutical Supply",
       "import": "Medicine Import"
     },
@@ -151,7 +150,6 @@
     "mapTitle": "Ankhnii Nakhia LLC Location"
   },
   "about": {
-    "aboutUs": "About Us",
     "imagePlaceholder": "Image coming soon",
     "badge": "About Us",
     "heroTitle": "Mongolia's trusted",
@@ -335,7 +333,6 @@
     "heroTitle": "Team and",
     "heroHighlight": "teamwork",
     "heroDescription": "We create a positive work environment, professional growth, and sustainable development for every employee together.",
-    "openPositionsButton": "Open Positions",
     "policy": {
       "badge": "Policy",
       "title": "HR Policy",

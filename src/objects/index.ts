@@ -25,7 +25,6 @@ import sprout from "./sprout.webp";
 import stacks from "./stacks.webp";
 import tabletBlank from "./tablet-blank.webp";
 import tabletMint from "./tablet-mint.webp";
-import tabletTeal from "./tablet-teal.webp";
 import tabletWhite from "./tablet-white.webp";
 
 export {
@@ -54,6 +53,5 @@ export {
   stacks,
   tabletBlank,
   tabletMint,
-  tabletTeal,
   tabletWhite,
 };

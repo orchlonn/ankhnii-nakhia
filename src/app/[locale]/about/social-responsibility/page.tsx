@@ -1,79 +1,64 @@
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import type { CSSProperties } from "react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import CTABanner from "@/components/CTABanner";
 import PageBanner from "@/components/PageBanner";
-import ImageCarousel from "@/components/ImageCarousel";
-import { FadeInLeft, FadeInRight } from "@/components/motion";
-import { getTranslations } from "next-intl/server";
+import PageMain from "@/components/PageMain";
+import PhotoStrip from "@/components/ui/PhotoStrip";
+import Reveal from "@/components/ui/Reveal";
+import { balloons } from "@/objects";
+import { conferencePhotos, healthDayPhotos, paradePhotos } from "@/photos";
 
-const section1Images = [1, 2, 4, 5, 6, 7, 8].map(
-  (n) => `/About Us/Social responsibility/Paragraph 1 -${n}.JPG`
-);
+const chapters = [
+  { text: ["p1", "p1b"], photos: conferencePhotos },
+  { text: ["p2"], photos: healthDayPhotos },
+  { text: ["p3"], photos: paradePhotos },
+] as const;
 
-const section2Images = Array.from({ length: 6 }, (_, i) =>
-  `/About Us/Social responsibility/Paragraph 2 -${i + 1}.JPG`
-);
-
-const section3Images = [
-  "/About Us/Social responsibility/Paragraph 3 -1 .JPG",
-  "/About Us/Social responsibility/Paragraph 3 -2.JPG",
-];
-
-export default async function SocialResponsibilityPage() {
-  const t = await getTranslations("about");
+export default async function SocialResponsibilityPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale((await params).locale);
+  const t = await getTranslations("about.socialResponsibility");
+  const controls = await getTranslations("controls");
 
   return (
-    <>
-      <Header />
-      <main>
-        <PageBanner title={t("socialResponsibility.title")} />
-        <section className="bg-[#fbf9fa]">
-          {/* Section 1 */}
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 sm:py-20">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-              <FadeInLeft>
-                <div className="space-y-4 text-base sm:text-lg text-[#455A6F] leading-relaxed text-justify">
-                  <p>{t("socialResponsibility.p1")}</p>
-                  <p>{t("socialResponsibility.p1b")}</p>
-                </div>
-              </FadeInLeft>
-              <FadeInRight>
-                <ImageCarousel images={section1Images} alt={t("socialResponsibility.title")} />
-              </FadeInRight>
-            </div>
-          </div>
-
-          {/* Section 2 */}
-          <div className="bg-white">
-            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 sm:py-20">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-                <FadeInLeft>
-                  <ImageCarousel images={section2Images} alt={t("socialResponsibility.title")} />
-                </FadeInLeft>
-                <FadeInRight>
-                  <div className="text-base sm:text-lg text-[#455A6F] leading-relaxed text-justify">
-                    <p>{t("socialResponsibility.p2")}</p>
-                  </div>
-                </FadeInRight>
+    <PageMain>
+      <PageBanner title={t("title")} object={balloons} />
+      <div className="space-y-24 pt-28 lg:space-y-36 lg:pt-44">
+        {chapters.map(({ text, photos }, chapter) => (
+          <section key={text[0]}>
+            <Reveal
+              first={chapter === 0}
+              className="shell grid gap-6 lg:grid-cols-[7fr_5fr] lg:gap-[clamp(3rem,6vw,6rem)]"
+            >
+              {text.map((key, i) => (
+                <p
+                  key={key}
+                  className={`enter ${i ? "text-lg leading-relaxed" : "text-[clamp(1.25rem,1.75vw,1.5rem)] font-medium leading-normal tracking-[-0.015em] text-ink"}`}
+                  style={{ "--i": i } as CSSProperties}
+                >
+                  {t(key)}
+                </p>
+              ))}
+            </Reveal>
+            <Reveal className="mt-10 lg:mt-14">
+              <div className="enter">
+                <PhotoStrip
+                  photos={[...photos]}
+                  label={t("title")}
+                  previousLabel={controls("previous")}
+                  nextLabel={controls("next")}
+                  pauseLabel={controls("pause")}
+                  playLabel={controls("play")}
+                />
               </div>
-            </div>
-          </div>
-
-          {/* Section 3 */}
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 sm:py-20">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-              <FadeInLeft>
-                <div className="text-base sm:text-lg text-[#455A6F] leading-relaxed text-justify">
-                  <p>{t("socialResponsibility.p3")}</p>
-                </div>
-              </FadeInLeft>
-              <FadeInRight>
-                <ImageCarousel images={section3Images} alt={t("socialResponsibility.title")} />
-              </FadeInRight>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+            </Reveal>
+          </section>
+        ))}
+      </div>
+      <CTABanner />
+    </PageMain>
   );
 }

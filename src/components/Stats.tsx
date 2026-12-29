@@ -1,33 +1,29 @@
+import type { CSSProperties } from "react";
 import { getTranslations } from "next-intl/server";
-import { StaggerContainer, StaggerItem, AnimatedCounter } from "./motion";
+import Reveal from "./ui/Reveal";
 
-export default async function Stats() {
+const keys = ["founded", "experience", "branches", "staff", "medicines"] as const;
+
+/** The company in numbers, on one line where there is room. */
+export default async function Stats({ className = "" }: { className?: string }) {
   const t = await getTranslations("stats");
 
-  const stats = [
-    { value: t("founded.value"), label: t("founded.label") },
-    { value: t("experience.value"), label: t("experience.label") },
-    { value: t("branches.value"), label: t("branches.label") },
-    { value: t("staff.value"), label: t("staff.label") },
-    { value: t("medicines.value"), label: t("medicines.label") },
-  ];
-
   return (
-    <section className="py-16 sm:py-20 bg-white relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <StaggerContainer className="grid grid-cols-3 sm:grid-cols-5 gap-6 sm:gap-8" staggerDelay={0.15}>
-          {stats.map((stat) => (
-            <StaggerItem key={stat.label} className="text-center">
-              <div className="text-3xl sm:text-4xl font-bold text-[#00AC94]">
-                <AnimatedCounter value={stat.value} />
-              </div>
-              <div className="text-sm font-medium text-[#5a5a72] mt-1">
-                {stat.label}
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
-      </div>
-    </section>
+    <Reveal className={`shell ${className}`}>
+      <dl className="grid grid-cols-2 gap-x-8 gap-y-9 sm:grid-cols-3 lg:flex lg:justify-between">
+        {keys.map((key, i) => (
+          <div
+            key={key}
+            className="enter flex flex-col-reverse justify-end max-sm:first:col-span-2"
+            style={{ "--i": i } as CSSProperties}
+          >
+            <dt className="mt-1.5">{t(`${key}.label`)}</dt>
+            <dd className="text-[clamp(3rem,5vw,4.75rem)] font-semibold leading-none tracking-[-0.055em] text-deep">
+              {t(`${key}.value`)}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Reveal>
   );
 }

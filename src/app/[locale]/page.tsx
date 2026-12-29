@@ -1,37 +1,38 @@
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import Stats from "@/components/Stats";
+import type { CSSProperties } from "react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import CompanyIntro from "@/components/CompanyIntro";
-import Values from "@/components/Values";
-import Partners from "@/components/Partners";
 import CTABanner from "@/components/CTABanner";
-import Footer from "@/components/Footer";
-import HomeContent from "@/components/HomeContent";
-import ScrollReveal from "@/components/ScrollReveal";
+import Hero from "@/components/Hero";
+import PageMain from "@/components/PageMain";
+import Partners from "@/components/Partners";
+import Services from "@/components/Services";
+import Stats from "@/components/Stats";
+import Values from "@/components/Values";
+import Reveal from "@/components/ui/Reveal";
 
-export default function Home() {
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale);
+  const t = await getTranslations("services");
+
   return (
-    <HomeContent>
-      <Header />
-      <main>
-        <Hero />
-        <ScrollReveal animation="fade-up">
-          <Stats />
-        </ScrollReveal>
-        <ScrollReveal animation="fade-up" delay={100}>
-          <CompanyIntro />
-        </ScrollReveal>
-        <ScrollReveal animation="fade-up" delay={100}>
-          <Values />
-        </ScrollReveal>
-        <ScrollReveal animation="fade-up">
-          <Partners variant="scroll" />
-        </ScrollReveal>
-        <ScrollReveal animation="scale-up">
-          <CTABanner />
-        </ScrollReveal>
-      </main>
-      <Footer />
-    </HomeContent>
+    <PageMain>
+      <Hero />
+      <Stats className="pt-22 lg:pt-18" />
+      <CompanyIntro />
+      <section className="shell pb-28 pt-28 lg:pb-40 lg:pt-[clamp(10rem,14vw,13rem)]">
+        <Reveal className="grid gap-4 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-8">
+          <h2 className="enter text-title text-ink">{t("title")}</h2>
+          <p className="enter max-w-xl text-lg" style={{ "--i": 1 } as CSSProperties}>
+            {t("subtitle")}
+          </p>
+        </Reveal>
+        <Services />
+      </section>
+      <Values />
+      <div className="pt-24 lg:pt-36">
+        <Partners />
+      </div>
+      <CTABanner />
+    </PageMain>
   );
 }

@@ -1,46 +1,32 @@
-import Image from "next/image";
+import type { CSSProperties } from "react";
 import { getTranslations } from "next-intl/server";
-import { FadeInLeft, FadeInRight } from "./motion";
+import { capsuleTeal } from "@/objects";
+import { counter } from "@/photos";
+import MoreLink from "./ui/MoreLink";
+import NotchedPhoto from "./ui/NotchedPhoto";
 
 export default async function CompanyIntro() {
-  const t = await getTranslations("companyIntro");
+  const t = await getTranslations("about");
+  const intro = await getTranslations("companyIntro");
+  const nav = await getTranslations("header.nav.aboutDropdown");
+  const photos = await getTranslations("photos");
 
   return (
-    <section className="py-16 sm:py-24 bg-white">
-      <div className="max-w-[1088px] mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          {/* Text side */}
-          <FadeInLeft>
-            <div>
-              <div className="mb-6">
-                <span className="text-sm sm:text-base font-medium text-[#00AC94] italic tracking-wider">
-                  {t("badge")}
-                </span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#243342] leading-tight mb-3 font-roboto">
-                {t("title")}
-              </h2>
-              <p className="text-sm sm:text-base text-[#455A6F] leading-[1.8] font-medium font-roboto">
-                {t("description")}
-              </p>
-            </div>
-          </FadeInLeft>
-
-          {/* Image */}
-          <FadeInRight delay={0.2}>
-            <div className="relative">
-              <div className="aspect-[4/3] rounded-2xl overflow-hidden">
-                <Image
-                  src="/Home/About us in home photo.png"
-                  alt={t("title")}
-                  fill
-                  className="object-cover rounded-2xl hover:scale-105 transition-transform duration-700"
-                />
-              </div>
-            </div>
-          </FadeInRight>
+    <section className="shell pt-20 lg:pt-[clamp(8rem,12vw,11rem)]">
+      <NotchedPhoto photo={counter} alt={photos("counter")} object={capsuleTeal}>
+        <h2 className="enter text-title text-ink">
+          {t("heroTitle")} {t("heroHighlight")}
+        </h2>
+        <p
+          className="enter mt-6 max-w-[36rem] leading-relaxed"
+          style={{ "--i": 1 } as CSSProperties}
+        >
+          {intro("description")}
+        </p>
+        <div className="enter mt-6" style={{ "--i": 2 } as CSSProperties}>
+          <MoreLink href="/about/company">{nav("company")}</MoreLink>
         </div>
-      </div>
+      </NotchedPhoto>
     </section>
   );
 }

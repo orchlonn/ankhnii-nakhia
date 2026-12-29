@@ -1,246 +1,358 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import Image from "next/image";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { useEffect, useEffectEvent, useRef, useState, type CSSProperties } from "react";
+import type { StaticImageData } from "next/image";
+import { ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
+import { balloons, bear, box, capsuleLime, chat, compass, cross, halves, stacks } from "@/objects";
 import LanguageSwitcher from "./LanguageSwitcher";
+import Logo from "./ui/Logo";
+import Object3d from "./ui/Object3d";
 
-interface DropdownItem {
+interface NavLink {
   label: string;
   href: string;
 }
 
-interface NavItem {
-  label: string;
-  href: string;
-  dropdown?: DropdownItem[];
+interface SubLink extends NavLink {
+  object: StaticImageData;
 }
 
-function DesktopDropdown({ item, pathname, scrolled }: { item: NavItem; pathname: string; scrolled: boolean }) {
+interface NavItem extends NavLink {
+  children?: SubLink[];
+}
+
+const linkSize = "flex min-h-11 items-center px-4 xl:px-5";
+
+/** Listens on the whole document, but only while `active`. */
+function useDocumentEvent<T extends "keydown" | "pointerdown">(
+  type: T,
+  active: boolean,
+  listener: (e: DocumentEventMap[T]) => void
+) {
+  const onEvent = useEffectEvent(listener);
+
+  useEffect(() => {
+    if (!active) return;
+    const handle = (e: DocumentEventMap[T]) => onEvent(e);
+    document.addEventListener(type, handle);
+    return () => document.removeEventListener(type, handle);
+  }, [type, active]);
+}
+
+function SubmenuIcon({ object }: { object: StaticImageData }) {
+  return <Object3d src={object} sizes="48px" className="size-11 shrink-0 object-contain" />;
+}
+
+function Submenu({ item, pathname }: { item: NavItem; pathname: string }) {
   const [open, setOpen] = useState(false);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pointedAt = useRef(false);
+  const root = useRef<HTMLLIElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const t = useTranslations("controls");
 
-  const handleMouseEnter = () => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    setOpen(true);
+  const cancelClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
   };
 
-  const handleMouseLeave = () => {
-    timeoutRef.current = setTimeout(() => setOpen(false), 150);
-  };
+  useEffect(() => cancelClose, []);
 
-  const isActive = pathname === item.href || item.dropdown?.some((d) => pathname === d.href);
+  // Escape closes it even when it was opened by pointing and the focus is elsewhere.
+  useDocumentEvent("keydown", open, (e) => {
+    if (e.key !== "Escape") return;
+    setOpen(false);
+    if (root.current?.contains(document.activeElement)) toggle.current?.focus();
+  });
+
+  // Safari does not move the focus on a tap, so no blur would tell that one went elsewhere.
+  useDocumentEvent("pointerdown", open, (e) => {
+    if (!root.current?.contains(e.target as Node)) setOpen(false);
+  });
 
   return (
-    <div className="relative" onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
-      <button
-        className={`flex items-center gap-1 px-4 py-2 text-[17px] font-medium rounded-lg transition-all whitespace-nowrap ${
-          isActive
-            ? "text-[#00AC94] bg-[#00AC94]/5"
-            : scrolled ? "text-[#5a5a72] hover:text-[#1a1a2e] hover:bg-gray-50" : "text-white/90 hover:text-white hover:bg-white/10"
-        }`}
+    <li
+      ref={root}
+      className="relative"
+      onPointerEnter={(e) => {
+        if (e.pointerType !== "mouse") return;
+        cancelClose();
+        pointedAt.current = true;
+        setOpen(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType !== "mouse") return;
+        pointedAt.current = false;
+        // A short grace period, so a diagonal move to the panel keeps it open.
+        closeTimer.current = setTimeout(() => setOpen(false), 150);
+      }}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+    >
+      <div
+        data-inside={item.children!.some((child) => child.href === pathname)}
+        className="bar-link flex rounded-full"
       >
-        {item.label}
-        <ChevronDown className={`w-3.5 h-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
-      </button>
+        <Link
+          href={item.href}
+          onClick={() => setOpen(false)}
+          aria-current={pathname === item.href ? "page" : undefined}
+          className={`${linkSize} rounded-s-full pr-0! xl:pr-0!`}
+        >
+          {item.label}
+        </Link>
+        <button
+          ref={toggle}
+          type="button"
+          aria-expanded={open}
+          aria-label={`${item.label}: ${t("submenu")}`}
+          // A mouse has opened it by getting here, so its click leaves it open.
+          onClick={() => setOpen(pointedAt.current || !open)}
+          className="grid h-11 w-9 cursor-pointer place-items-center rounded-e-full pr-1 xl:w-10"
+        >
+          <ChevronDown
+            aria-hidden
+            strokeWidth={2.25}
+            className={`size-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          />
+        </button>
+      </div>
 
-      {open && (
-        <div className="absolute top-full left-0 pt-1 z-50">
-          <div className="w-64 bg-white rounded-xl shadow-lg shadow-black/10 border border-gray-100 py-2 animate-fade-in">
-            {item.dropdown!.map((sub) => (
+      <div
+        data-open={open}
+        inert={!open}
+        className="menu-panel absolute left-1/2 top-full -ml-44 w-88 pt-4"
+      >
+        <ul className="rounded-card bg-white p-2.5 text-ink shadow-float">
+          {item.children!.map(({ href, label, object }) => (
+            <li key={href}>
               <Link
-                key={sub.href}
-                href={sub.href as any}
+                href={href}
                 onClick={() => setOpen(false)}
-                className={`block px-4 py-2.5 text-sm transition-colors ${
-                  pathname === sub.href
-                    ? "text-[#00AC94] bg-[#00AC94]/5"
-                    : "text-[#5a5a72] hover:text-[#1a1a2e] hover:bg-gray-50"
-                }`}
+                aria-current={pathname === href ? "page" : undefined}
+                className="flex min-h-14 items-center gap-3 rounded-[1.5rem] px-3 leading-snug transition-colors duration-200 hover:bg-mist focus-visible:outline-deep aria-[current=page]:bg-mint"
               >
-                {sub.label}
+                <SubmenuIcon object={object} />
+                {label}
               </Link>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
   );
 }
 
 export default function Header() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const bar = useRef<HTMLElement>(null);
+  const pageTop = useRef<HTMLDivElement>(null);
   const t = useTranslations("header");
+  const footer = useTranslations("footer");
+  const controls = useTranslations("controls");
   const pathname = usePathname();
 
+  // The bar is see-through only while the top of the page is on screen.
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 10);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    if (!pageTop.current) return;
+    const io = new IntersectionObserver(([entry]) =>
+      bar.current?.setAttribute("data-scrolled", String(!entry.isIntersecting))
+    );
+    io.observe(pageTop.current);
+    return () => io.disconnect();
   }, []);
 
-  const aboutDropdown: DropdownItem[] = [
-    { label: t("nav.aboutDropdown.ceoMessage"), href: "/about/ceo-message" },
-    { label: t("nav.aboutDropdown.company"), href: "/about/company" },
-    { label: t("nav.aboutDropdown.partners"), href: "/about/partners" },
-    { label: t("nav.aboutDropdown.missionValues"), href: "/about/mission-values" },
-    { label: t("nav.aboutDropdown.socialResponsibility"), href: "/about/social-responsibility" },
-  ];
+  // While the menu covers the screen, the page behind it is out of reach.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const behind = document.querySelectorAll<HTMLElement>("#main, footer");
+    behind.forEach((el) => (el.inert = true));
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      behind.forEach((el) => (el.inert = false));
+      document.documentElement.style.overflow = "";
+    };
+  }, [menuOpen]);
 
-  const servicesDropdown: DropdownItem[] = [
-    { label: t("nav.servicesDropdown.distribution"), href: "/services/distribution" },
-    { label: t("nav.servicesDropdown.pharmacy"), href: "/services/pharmacy" },
-    { label: t("nav.servicesDropdown.childrenHospital"), href: "/services/children-hospital" },
-  ];
+  // Widening the window past the breakpoint puts the full navigation back.
+  useEffect(() => {
+    const wide = matchMedia("(min-width: 64rem)");
+    const close = () => setMenuOpen(false);
+    wide.addEventListener("change", close);
+    return () => wide.removeEventListener("change", close);
+  }, []);
 
-  const navItems: NavItem[] = [
+  const closeMenu = () => setMenuOpen(false);
+
+  useDocumentEvent("keydown", menuOpen, (e) => {
+    if (e.key !== "Escape") return;
+    closeMenu();
+    menuButton.current?.focus();
+  });
+
+  const nav: NavItem[] = [
     { label: t("nav.home"), href: "/" },
-    { label: t("nav.about"), href: "/about", dropdown: aboutDropdown },
-    { label: t("nav.services"), href: "/services", dropdown: servicesDropdown },
+    {
+      label: t("nav.about"),
+      href: "/about",
+      children: [
+        { label: t("nav.aboutDropdown.ceoMessage"), href: "/about/ceo-message", object: chat },
+        { label: t("nav.aboutDropdown.company"), href: "/about/company", object: stacks },
+        { label: t("nav.aboutDropdown.partners"), href: "/about/partners", object: halves },
+        {
+          label: t("nav.aboutDropdown.missionValues"),
+          href: "/about/mission-values",
+          object: compass,
+        },
+        {
+          label: t("nav.aboutDropdown.socialResponsibility"),
+          href: "/about/social-responsibility",
+          object: balloons,
+        },
+      ],
+    },
+    {
+      label: t("nav.services"),
+      href: "/services",
+      children: [
+        {
+          label: t("nav.servicesDropdown.distribution"),
+          href: "/services/distribution",
+          object: box,
+        },
+        { label: t("nav.servicesDropdown.pharmacy"), href: "/services/pharmacy", object: cross },
+        {
+          label: t("nav.servicesDropdown.childrenHospital"),
+          href: "/services/children-hospital",
+          object: bear,
+        },
+      ],
+    },
     { label: t("contactButton"), href: "/contact" },
   ];
 
-  return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-white/98 backdrop-blur-sm border-b border-gray-100/80 shadow-sm" : "bg-transparent border-b border-transparent"}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-[72px]">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <Image src="/Company Logo.png" alt={t("companyName")} width={200} height={200} className="group-hover:scale-105 transition-transform" />
-          </Link>
+  let place = 0;
+  const queue = () => ({ "--i": place++ }) as CSSProperties;
 
-          {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-0.5">
-            {navItems.map((item) =>
-              item.dropdown ? (
-                <DesktopDropdown key={item.href} item={item} pathname={pathname} scrolled={scrolled} />
+  return (
+    <>
+      <div ref={pageTop} aria-hidden className="absolute top-0 h-10 w-px" />
+      <header
+        ref={bar}
+        data-menu={menuOpen}
+        className="bar on-dark fixed inset-x-(--frame) top-(--frame) z-50 flex h-16 items-center justify-between gap-6 rounded-full pl-5 pr-2 lg:top-5 lg:h-18 lg:px-[calc(var(--edge)-var(--frame))]"
+        style={{ viewTransitionName: "site-header" }}
+      >
+        <Link href="/" onClick={closeMenu} className="shrink-0 rounded-full">
+          <span className="sr-only">{t("companyName")}</span>
+          <Logo className="h-auto w-[clamp(7rem,36vw,9rem)] sm:w-40 xl:w-44" />
+        </Link>
+
+        <nav className="bar-glass hidden rounded-full p-1.5 lg:block">
+          <ul className="flex items-center gap-0.5 whitespace-nowrap text-[0.975rem] font-medium">
+            {nav.map((item) =>
+              item.children ? (
+                <Submenu key={item.href} item={item} pathname={pathname} />
               ) : (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    className={`bar-link rounded-full ${linkSize}`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              )
+            )}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <LanguageSwitcher />
+          <button
+            ref={menuButton}
+            type="button"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? controls("closeMenu") : controls("openMenu")}
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="bar-glass relative size-12 cursor-pointer rounded-full lg:hidden"
+          >
+            {["-translate-y-[4px]", "translate-y-[4px]"].map((rest, i) => (
+              <span
+                key={rest}
+                aria-hidden
+                className={`absolute left-3.5 top-[23px] h-0.5 w-5 rounded-full bg-current transition-transform duration-300 ${
+                  menuOpen ? ["rotate-45", "-rotate-45"][i] : rest
+                }`}
+              />
+            ))}
+          </button>
+        </div>
+      </header>
+
+      <div
+        data-open={menuOpen}
+        inert={!menuOpen}
+        className="menu-sheet on-dark fixed inset-(--frame) z-40 overflow-y-auto overscroll-contain rounded-panel bg-night text-white lg:hidden"
+      >
+        <nav className="flex min-h-full flex-col justify-between gap-8 px-5 pb-5 pt-20">
+          <ul>
+            {nav.slice(0, -1).map((item) => (
+              <li key={item.href} style={queue()} className="mt-2">
                 <Link
-                  key={item.href}
-                  href={item.href as "/contact"}
-                  className={`px-4 py-2 text-[17px] font-medium rounded-lg transition-all whitespace-nowrap ${
-                    pathname === item.href
-                      ? "text-[#00AC94] bg-[#00AC94]/5"
-                      : scrolled ? "text-[#5a5a72] hover:text-[#1a1a2e] hover:bg-gray-50" : "text-white/90 hover:text-white hover:bg-white/10"
-                  }`}
+                  href={item.href}
+                  onClick={closeMenu}
+                  aria-current={pathname === item.href ? "page" : undefined}
+                  className="flex min-h-12 items-center text-2xl font-semibold tracking-[-0.03em] aria-[current=page]:text-lime"
                 >
                   {item.label}
                 </Link>
-              )
-            )}
-          </nav>
-
-          {/* Desktop Language Switcher */}
-          <div className="hidden lg:flex items-center">
-            <LanguageSwitcher scrolled={scrolled} />
-          </div>
-
-          {/* Mobile Toggle */}
-          <button
-            className="lg:hidden p-2 rounded-lg hover:bg-gray-50 transition"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
-          >
-            {mobileOpen ? (
-              <X className={`w-6 h-6 ${scrolled ? "text-[#1a1a2e]" : "text-white"}`} />
-            ) : (
-              <Menu className={`w-6 h-6 ${scrolled ? "text-[#1a1a2e]" : "text-white"}`} />
-            )}
-          </button>
-        </div>
-
-        {/* Mobile Nav */}
-        {mobileOpen && (
-          <nav className={`lg:hidden pb-6 pt-2 border-t animate-fade-in max-h-[calc(100vh-72px)] overflow-y-auto ${scrolled ? "border-gray-100" : "border-white/20"}`}>
-            <div className="flex flex-col gap-1">
-              {/* About Us with dropdown */}
-              <div>
-                <button
-                  onClick={() => setMobileAboutOpen(!mobileAboutOpen)}
-                  className={`w-full flex items-center justify-between px-4 py-3 text-sm font-medium rounded-lg transition-all ${
-                    pathname === "/about"
-                      ? "text-[#00AC94] bg-[#00AC94]/5"
-                      : scrolled ? "text-[#5a5a72] hover:text-[#1a1a2e] hover:bg-gray-50" : "text-white hover:text-white/80"
-                  }`}
-                >
-                  {t("nav.about")}
-                  <ChevronDown className={`w-4 h-4 transition-transform ${mobileAboutOpen ? "rotate-180" : ""}`} />
-                </button>
-                {mobileAboutOpen && (
-                  <div className="pl-4">
-                    {aboutDropdown.map((sub) => (
-                      <Link
-                        key={sub.href}
-                        href={sub.href as any}
-                        onClick={() => setMobileOpen(false)}
-                        className={`block px-4 py-2.5 text-sm rounded-lg transition-all ${
-                          scrolled ? "text-[#5a5a72] hover:text-[#00AC94] hover:bg-gray-50" : "text-white/80 hover:text-white"
-                        }`}
-                      >
-                        {sub.label}
-                      </Link>
+                {item.children && (
+                  <ul className="mb-3">
+                    {item.children.map(({ href, label, object }) => (
+                      <li key={href} style={queue()}>
+                        <Link
+                          href={href}
+                          onClick={closeMenu}
+                          aria-current={pathname === href ? "page" : undefined}
+                          className="flex min-h-12 items-center gap-3 text-[1.0625rem] leading-tight text-haze aria-[current=page]:text-lime"
+                        >
+                          <SubmenuIcon object={object} />
+                          {label}
+                        </Link>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 )}
-              </div>
-
-              {/* Services with dropdown */}
-              <div>
-                <button
-                  onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                  className={`w-full flex items-center justify-between px-4 py-3 text-sm font-medium rounded-lg transition-all ${
-                    pathname === "/services"
-                      ? "text-[#00AC94] bg-[#00AC94]/5"
-                      : scrolled ? "text-[#5a5a72] hover:text-[#1a1a2e] hover:bg-gray-50" : "text-white hover:text-white/80"
-                  }`}
-                >
-                  {t("nav.services")}
-                  <ChevronDown className={`w-4 h-4 transition-transform ${mobileServicesOpen ? "rotate-180" : ""}`} />
-                </button>
-                {mobileServicesOpen && (
-                  <div className="pl-4">
-                    {servicesDropdown.map((sub) => (
-                      <Link
-                        key={sub.href}
-                        href={sub.href as any}
-                        onClick={() => setMobileOpen(false)}
-                        className={`block px-4 py-2.5 text-sm rounded-lg transition-all ${
-                          scrolled ? "text-[#5a5a72] hover:text-[#00AC94] hover:bg-gray-50" : "text-white/80 hover:text-white"
-                        }`}
-                      >
-                        {sub.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Contact */}
-              <Link
-                href="/contact"
-                onClick={() => setMobileOpen(false)}
-                className={`px-4 py-3 text-sm font-medium rounded-lg transition-all ${
-                  pathname === "/contact"
-                    ? "text-[#00AC94] bg-[#00AC94]/5"
-                    : scrolled ? "text-[#5a5a72] hover:text-[#1a1a2e] hover:bg-gray-50" : "text-white hover:text-white/80"
-                }`}
-              >
+              </li>
+            ))}
+          </ul>
+          <ul className="grid gap-2">
+            <li style={queue()}>
+              <Link href="/contact" onClick={closeMenu} className="btn btn-white w-full">
                 {t("contactButton")}
               </Link>
-
-              <div className="mx-4 mt-3">
-                <LanguageSwitcher scrolled={scrolled} />
-              </div>
-            </div>
-          </nav>
-        )}
+            </li>
+            <li className="flex justify-between px-1" style={queue()}>
+              <a href="tel:+97698009898" className="flex min-h-11 items-center text-lg">
+                {footer("phone")}
+              </a>
+              <a href="tel:+97699822129" className="flex min-h-11 items-center text-lg">
+                {footer("phone2")}
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <Object3d
+          src={capsuleLime}
+          sizes="8rem"
+          className="absolute right-6 top-20 w-24 rotate-12"
+        />
       </div>
-    </header>
+    </>
   );
 }

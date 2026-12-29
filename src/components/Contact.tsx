@@ -1,269 +1,216 @@
 "use client";
 
-import { MapPin, Phone, Mail, Clock, Send } from "lucide-react";
-import { useState, type FormEvent } from "react";
-import { useTranslations } from "next-intl";
 import {
-  FadeInUp,
-  FadeInLeft,
-  FadeInRight,
-  StaggerContainer,
-  StaggerItem,
-} from "./motion";
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+  type ReactNode,
+} from "react";
+import { Check, ChevronDown } from "lucide-react";
+import { useTranslations } from "next-intl";
+import Reveal from "./ui/Reveal";
 
-export default function Contact() {
+const weekdays = ["monday", "tuesday", "wednesday", "thursday", "friday"] as const;
+
+function Field({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+  return (
+    <div>
+      <label htmlFor={id} className="mb-2 block font-medium text-ink">
+        {label}
+      </label>
+      {children}
+    </div>
+  );
+}
+
+function Form() {
   const [submitted, setSubmitted] = useState(false);
+  const successHeading = useRef<HTMLHeadingElement>(null);
   const t = useTranslations("contact");
 
-  const contactInfo = [
-    {
-      icon: MapPin,
-      label: t("address.label"),
-      value: t("address.value"),
-      href: undefined,
-    },
-    {
-      icon: Phone,
-      label: t("phone.label"),
-      value: t("phone.value"),
-      value2: t("phone2.value"),
-      href: "tel:+97670111234",
-      href2: "tel:+97699822129",
-    },
-    {
-      icon: Mail,
-      label: t("email.label"),
-      value: t("email.value"),
-      href: "mailto:info@ankhniinakhia.mn",
-    },
-  ];
-
-  const workHours = [
-    { day: t("hours.monday"), time: "09:00 - 18:00" },
-    { day: t("hours.tuesday"), time: "09:00 - 18:00" },
-    { day: t("hours.wednesday"), time: "09:00 - 18:00" },
-    { day: t("hours.thursday"), time: "09:00 - 18:00" },
-    { day: t("hours.friday"), time: "09:00 - 18:00" },
-    { day: t("hours.saturday"), time: t("hours.closed") },
-    { day: t("hours.sunday"), time: t("hours.closed") },
-  ];
+  // The form is gone after sending, so move focus to the confirmation.
+  useEffect(() => {
+    if (submitted) successHeading.current?.focus();
+  }, [submitted]);
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setSubmitted(true);
   }
 
-  return (
-    <section id="contact" className="py-12 sm:py-20 bg-white">
-      <div className="max-w-[1088px] mx-auto px-4 sm:px-6">
-        {/* Section Header */}
-        <FadeInUp>
-          <div className="text-center max-w-xl mx-auto mb-10 sm:mb-14">
-            <h2 className="text-xl sm:text-2xl md:text-[28px] font-semibold text-[#243342]">
-              {t("title")}
-            </h2>
-          </div>
-        </FadeInUp>
-
-        <div className="grid lg:grid-cols-5 gap-6 sm:gap-8">
-          {/* Contact Info */}
-          <FadeInLeft className="lg:col-span-2">
-            <StaggerContainer
-              className="space-y-3 sm:space-y-4"
-              staggerDelay={0.1}
-            >
-              {contactInfo.map((item) => (
-                <StaggerItem key={item.label}>
-                  <div className="flex items-start gap-3.5 p-4 rounded-xl bg-[#F9FAFB] border border-gray-100 hover:border-[#00AC94]/30 hover:shadow-md transition-all duration-300">
-                    <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center shrink-0 border border-gray-100">
-                      <item.icon className="w-4.5 h-4.5 text-[#00AC94]" />
-                    </div>
-                    <div>
-                      <p className="text-xs text-[#455A6F]/60 font-medium mb-0.5">
-                        {item.label}
-                      </p>
-                      {item.href ? (
-                        <a
-                          href={item.href}
-                          className="text-sm text-[#243342] font-medium hover:text-[#00AC94] transition-colors block"
-                        >
-                          {item.value}
-                        </a>
-                      ) : (
-                        <p className="text-sm text-[#243342] font-medium">
-                          {item.value}
-                        </p>
-                      )}
-                      {"value2" in item && item.value2 && (
-                        <a
-                          href={(item as { href2?: string }).href2}
-                          className="text-sm text-[#243342] font-medium hover:text-[#00AC94] transition-colors block"
-                        >
-                          {item.value2}
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </StaggerItem>
-              ))}
-
-              {/* Work Hours */}
-              <StaggerItem>
-                <div className="p-5 rounded-xl bg-[#F9FAFB] border border-gray-100 hover:border-[#00AC94]/30 hover:shadow-md transition-all duration-300">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center shrink-0 border border-gray-100">
-                      <Clock className="w-4.5 h-4.5 text-[#00AC94]" />
-                    </div>
-                    <p className="text-sm font-semibold text-[#243342]">
-                      {t("hours.label")}
-                    </p>
-                  </div>
-                  <div className="space-y-0.5">
-                    {workHours.slice(0, 5).map((item) => (
-                      <div
-                        key={item.day}
-                        className="flex items-center justify-between text-sm leading-tight"
-                      >
-                        <span className="text-[#243342] font-medium">
-                          {item.day}
-                        </span>
-                        <span className="text-[#455A6F]">{item.time}</span>
-                      </div>
-                    ))}
-                    <div className="flex items-center justify-between text-sm leading-tight">
-                      <span className="text-[#243342] font-medium">
-                        {t("hours.saturday")}, {t("hours.sunday")}
-                      </span>
-                      <span className="text-[#455A6F]">
-                        {t("hours.closed")}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </StaggerItem>
-            </StaggerContainer>
-          </FadeInLeft>
-
-          {/* Contact Form */}
-          <FadeInRight className="lg:col-span-3">
-            <div className="bg-[#F9FAFB] rounded-2xl border border-gray-100 p-5 sm:p-7">
-              {submitted ? (
-                <div className="text-center py-14">
-                  <div className="w-14 h-14 rounded-2xl bg-[#00AC94]/10 flex items-center justify-center mx-auto mb-4">
-                    <Send className="w-6 h-6 text-[#00AC94]" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-[#243342] mb-2">
-                    {t("success.title")}
-                  </h3>
-                  <p className="text-sm text-[#455A6F]">
-                    {t("success.description")}
-                  </p>
-                  <button
-                    onClick={() => setSubmitted(false)}
-                    className="mt-5 px-5 py-2 text-sm font-medium text-[#00AC94] hover:bg-[#00AC94]/5 rounded-lg transition-colors"
-                  >
-                    {t("success.resendButton")}
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-sm font-medium text-[#243342] mb-1.5">
-                        {t("form.nameLabel")}
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        placeholder={t("form.namePlaceholder")}
-                        className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 focus:border-[#00AC94] focus:ring-2 focus:ring-[#00AC94]/20 outline-none transition-all text-sm text-[#243342] placeholder:text-gray-400"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-[#243342] mb-1.5">
-                        {t("form.phoneLabel")}
-                      </label>
-                      <input
-                        type="tel"
-                        required
-                        placeholder={t("form.phonePlaceholder")}
-                        className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 focus:border-[#00AC94] focus:ring-2 focus:ring-[#00AC94]/20 outline-none transition-all text-sm text-[#243342] placeholder:text-gray-400"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-[#243342] mb-1.5">
-                      {t("form.emailLabel")}
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      placeholder={t("form.emailPlaceholder")}
-                      className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 focus:border-[#00AC94] focus:ring-2 focus:ring-[#00AC94]/20 outline-none transition-all text-sm text-[#243342] placeholder:text-gray-400"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-[#243342] mb-1.5">
-                      {t("form.subjectLabel")}
-                    </label>
-                    <select
-                      required
-                      className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 focus:border-[#00AC94] focus:ring-2 focus:ring-[#00AC94]/20 outline-none transition-all text-sm text-[#243342]"
-                      defaultValue=""
-                    >
-                      <option value="" disabled>
-                        {t("form.subjectPlaceholder")}
-                      </option>
-                      <option>{t("form.subjectProductInfo")}</option>
-                      <option>{t("form.subjectOrder")}</option>
-                      <option>{t("form.subjectPartnership")}</option>
-                      <option>{t("form.subjectOther")}</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-[#243342] mb-1.5">
-                      {t("form.messageLabel")}
-                    </label>
-                    <textarea
-                      required
-                      rows={4}
-                      placeholder={t("form.messagePlaceholder")}
-                      className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 focus:border-[#00AC94] focus:ring-2 focus:ring-[#00AC94]/20 outline-none transition-all text-sm text-[#243342] placeholder:text-gray-400 resize-none"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-[#00AC94] hover:bg-[#009882] hover:scale-[1.02] text-white text-sm font-medium rounded-xl transition-all duration-300"
-                  >
-                    <Send className="w-4 h-4" />
-                    {t("form.submitButton")}
-                  </button>
-                </form>
-              )}
-            </div>
-          </FadeInRight>
+  if (submitted) {
+    return (
+      <div className="grid min-h-[36rem] place-content-center justify-items-center text-center">
+        <div className="arrive grid size-20 place-items-center rounded-full bg-deep text-white">
+          <Check aria-hidden className="size-9" />
         </div>
-
-        {/* Google Maps */}
-        <FadeInUp delay={0.3}>
-          <div className="mt-10 sm:mt-14 rounded-2xl overflow-hidden border border-gray-100">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2341.8697246867496!2d106.88180416892887!3d47.90236452439272!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5d96933500a1bf57%3A0xd2ded91321348072!2z0LPRjdGA0Y3Qu9GCINOp0YDQs9Op06kg0YXQvtGC0YXQvtC9!5e1!3m2!1sen!2sus!4v1773011256927!5m2!1sen!2sus"
-              width="100%"
-              height="400"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title={t("mapTitle")}
-            />
-          </div>
-        </FadeInUp>
+        <h2 ref={successHeading} tabIndex={-1} className="mt-7 text-heading text-ink outline-none">
+          {t("success.title")}
+        </h2>
+        <p className="mt-3 text-lg">{t("success.description")}</p>
+        <button type="button" onClick={() => setSubmitted(false)} className="btn btn-white mt-8">
+          {t("success.resendButton")}
+        </button>
       </div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="grid gap-6">
+      <div className="grid gap-6 @lg:grid-cols-2">
+        <Field id="contact-name" label={t("form.nameLabel")}>
+          <input
+            id="contact-name"
+            type="text"
+            autoComplete="name"
+            required
+            placeholder={t("form.namePlaceholder")}
+            className="field"
+          />
+        </Field>
+        <Field id="contact-phone" label={t("form.phoneLabel")}>
+          <input
+            id="contact-phone"
+            type="tel"
+            autoComplete="tel"
+            required
+            placeholder={t("form.phonePlaceholder")}
+            className="field"
+          />
+        </Field>
+      </div>
+      <Field id="contact-email" label={t("form.emailLabel")}>
+        <input
+          id="contact-email"
+          type="email"
+          autoComplete="email"
+          required
+          placeholder={t("form.emailPlaceholder")}
+          className="field"
+        />
+      </Field>
+      <Field id="contact-subject" label={t("form.subjectLabel")}>
+        <div className="relative">
+          <select
+            id="contact-subject"
+            required
+            defaultValue=""
+            className="field appearance-none pr-14"
+          >
+            <option value="" disabled>
+              {t("form.subjectPlaceholder")}
+            </option>
+            <option>{t("form.subjectProductInfo")}</option>
+            <option>{t("form.subjectOrder")}</option>
+            <option>{t("form.subjectPartnership")}</option>
+            <option>{t("form.subjectOther")}</option>
+          </select>
+          <ChevronDown
+            aria-hidden
+            className="pointer-events-none absolute right-5 top-1/2 size-5 -translate-y-1/2 text-ink"
+          />
+        </div>
+      </Field>
+      <Field id="contact-message" label={t("form.messageLabel")}>
+        <textarea
+          id="contact-message"
+          required
+          rows={5}
+          placeholder={t("form.messagePlaceholder")}
+          className="field resize-y"
+        />
+      </Field>
+      <button type="submit" className="btn btn-deep @lg:justify-self-start @lg:px-12">
+        {t("form.submitButton")}
+      </button>
+    </form>
+  );
+}
+
+export default function Contact() {
+  const t = useTranslations("contact");
+
+  return (
+    <section className="shell pb-20 pt-28 lg:pb-28 lg:pt-40">
+      <div className="grid gap-14 lg:grid-cols-[5fr_7fr] lg:gap-[clamp(3rem,6vw,6rem)]">
+        <Reveal first>
+          <h2 className="sr-only">{t("phone.label")}</h2>
+          <p className="enter flex flex-col items-start gap-1 text-[clamp(2.125rem,3.7vw,3.5rem)] font-semibold leading-tight tracking-[-0.045em] text-deep">
+            {(["phone", "phone2"] as const).map((key) => (
+              <a
+                key={key}
+                href={`tel:${t(`${key}.value`).replaceAll(" ", "")}`}
+                className="whitespace-nowrap transition-colors duration-200 hover:text-ink"
+              >
+                {t(`${key}.value`)}
+              </a>
+            ))}
+          </p>
+          <dl className="mt-8 grid gap-8 lg:mt-12">
+            <div className="enter" style={{ "--i": 1 } as CSSProperties}>
+              <dt>{t("email.label")}</dt>
+              <dd className="mt-1 text-xl font-medium text-ink">
+                <a
+                  href={`mailto:${t("email.value")}`}
+                  className="inline-flex min-h-11 items-center break-all transition-colors duration-200 hover:text-deep"
+                >
+                  {t("email.value")}
+                </a>
+              </dd>
+            </div>
+            <div className="enter" style={{ "--i": 2 } as CSSProperties}>
+              <dt>{t("address.label")}</dt>
+              <dd className="mt-1 max-w-sm text-xl font-medium leading-snug text-ink">
+                {t("address.value")}
+              </dd>
+            </div>
+            <div className="enter" style={{ "--i": 3 } as CSSProperties}>
+              <dt>{t("hours.label")}</dt>
+              <dd className="mt-3">
+                <ul className="grid gap-2 text-lg text-ink">
+                  {weekdays.map((day) => (
+                    <li key={day} className="flex justify-between gap-4">
+                      <span>{t(`hours.${day}`)}</span>
+                      <span className="tabular-nums">09:00 - 18:00</span>
+                    </li>
+                  ))}
+                  <li className="flex justify-between gap-4 text-body">
+                    <span>
+                      {t("hours.saturday")}, {t("hours.sunday")}
+                    </span>
+                    <span>{t("hours.closed")}</span>
+                  </li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </Reveal>
+
+        <Reveal>
+          <div
+            className="enter @container rounded-panel bg-linear-to-b from-mint-top to-mint-end p-6 sm:p-10 lg:p-14"
+            style={{ "--i": 1 } as CSSProperties}
+          >
+            <Form />
+          </div>
+        </Reveal>
+      </div>
+
+      <Reveal className="mt-16 lg:mt-24">
+        {/* Corners stay modest: Google's own labels sit in them. */}
+        <div className="enter h-96 overflow-hidden rounded-3xl bg-mint lg:h-[32rem]">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2341.8697246867496!2d106.88180416892887!3d47.90236452439272!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5d96933500a1bf57%3A0xd2ded91321348072!2z0LPRjdGA0Y3Qu9GCINOp0YDQs9Op06kg0YXQvtGC0YXQvtC9!5e1!3m2!1sen!2sus!4v1773011256927!5m2!1sen!2sus"
+            className="block size-full border-0"
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            title={t("mapTitle")}
+          />
+        </div>
+      </Reveal>
     </section>
   );
 }

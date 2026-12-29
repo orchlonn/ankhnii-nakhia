@@ -1,101 +1,51 @@
-import Image from "next/image";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import type { CSSProperties } from "react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import CTABanner from "@/components/CTABanner";
 import PageBanner from "@/components/PageBanner";
-import { FadeInLeft, FadeInRight, ScaleIn } from "@/components/motion";
-import { getTranslations } from "next-intl/server";
+import PageMain from "@/components/PageMain";
+import NotchedPhoto from "@/components/ui/NotchedPhoto";
+import { capsuleLime, capsuleTeal, compass, softgel } from "@/objects";
+import { clipboard, shelves, stockroom } from "@/photos";
 
-export default async function MissionValuesPage() {
+const sections = [
+  { key: "mission", photo: clipboard, focus: "30% 50%", object: capsuleTeal },
+  { key: "vision", photo: stockroom, focus: "70% 40%", object: capsuleLime },
+  { key: "valuesSection", photo: shelves, focus: "30% 50%", object: softgel },
+] as const;
+
+export default async function MissionValuesPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale((await params).locale);
   const t = await getTranslations("about");
+  const nav = await getTranslations("header.nav.aboutDropdown");
 
   return (
-    <>
-      <Header />
-      <main>
-        <PageBanner title={`${t("mission.title")} & ${t("vision.title")}`} />
-        <section className="bg-[#fbf9fa]">
-          {/* Mission */}
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 sm:py-20">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-              <FadeInLeft>
-                <div>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-[#243342] mb-5 font-roboto">
-                    {t("mission.title")}
-                  </h2>
-                  <p className="text-base sm:text-lg text-[#455A6F] leading-relaxed text-justify">
-                    {t("mission.description")}
-                  </p>
-                </div>
-              </FadeInLeft>
-              <FadeInRight>
-                <div className="aspect-[4/3] rounded-2xl overflow-hidden relative group">
-                  <Image
-                    src="/About Us/Mission & Values/Mission.jpg"
-                    alt={t("mission.title")}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                </div>
-              </FadeInRight>
-            </div>
-          </div>
-
-          {/* Vision */}
-          <div className="bg-white">
-            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 sm:py-20">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-                <FadeInLeft>
-                  <div className="aspect-[4/3] rounded-2xl overflow-hidden relative group">
-                    <Image
-                      src="/About Us/Mission & Values/Vision.png"
-                      alt={t("vision.title")}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                  </div>
-                </FadeInLeft>
-                <FadeInRight>
-                  <div>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-[#243342] mb-5 font-roboto">
-                      {t("vision.title")}
-                    </h2>
-                    <p className="text-base sm:text-lg text-[#455A6F] leading-relaxed text-justify">
-                      {t("vision.description")}
-                    </p>
-                  </div>
-                </FadeInRight>
-              </div>
-            </div>
-          </div>
-
-          {/* Values */}
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 sm:py-20">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-              <FadeInLeft>
-                <div>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-[#243342] mb-5 font-roboto">
-                    {t("valuesSection.title")}
-                  </h2>
-                  <p className="text-base sm:text-lg text-[#455A6F] leading-relaxed text-justify">
-                    {t("valuesSection.description")}
-                  </p>
-                </div>
-              </FadeInLeft>
-              <FadeInRight>
-                <div className="aspect-[4/3] rounded-2xl overflow-hidden relative group">
-                  <Image
-                    src="/About Us/Mission & Values/Values.jpeg"
-                    alt={t("valuesSection.title")}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                </div>
-              </FadeInRight>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+    <PageMain>
+      <PageBanner title={nav("missionValues")} object={compass} />
+      <div className="shell grid gap-28 pt-28 lg:gap-44 lg:pb-14 lg:pt-44">
+        {sections.map(({ key, photo, focus, object }, i) => (
+          <section key={key}>
+            <NotchedPhoto
+              photo={photo}
+              focus={focus}
+              object={object}
+              side={i % 2 ? "left" : "right"}
+            >
+              <h2 className="enter text-title text-ink">{t(`${key}.title`)}</h2>
+              <p
+                className="enter mt-6 max-w-xl text-lg leading-relaxed"
+                style={{ "--i": 1 } as CSSProperties}
+              >
+                {t(`${key}.description`)}
+              </p>
+            </NotchedPhoto>
+          </section>
+        ))}
+      </div>
+      <CTABanner />
+    </PageMain>
   );
 }

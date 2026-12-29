@@ -1,66 +1,55 @@
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import type { CSSProperties } from "react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import CTABanner from "@/components/CTABanner";
 import PageBanner from "@/components/PageBanner";
-import { FadeInUp, FadeInLeft, FadeInRight } from "@/components/motion";
-import { getTranslations } from "next-intl/server";
+import PageMain from "@/components/PageMain";
+import Photo from "@/components/ui/Photo";
+import Reveal from "@/components/ui/Reveal";
+import { ceo } from "@/photos";
 
-export default async function CeoMessagePage() {
-  const t = await getTranslations("about");
+export default async function CeoMessagePage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale);
+  const t = await getTranslations("about.ceoMessage");
 
   return (
-    <>
-      <Header />
-      <main>
-        <PageBanner title={t("ceoMessage.title")} />
-        <section className="bg-[#fbf9fa]">
-          <div className="max-w-[1088px] mx-auto px-4 sm:px-6 py-14 sm:py-20">
-            <FadeInUp>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#243342] mb-10 text-center font-roboto">
-                {t("ceoMessage.title")}
-              </h2>
-            </FadeInUp>
-            <FadeInUp delay={0.2}>
-              <div className="bg-white rounded-2xl p-7 sm:p-10 border border-gray-100">
-                <div className="flex flex-col md:flex-row md:items-stretch gap-10">
-                  {/* CEO Image */}
-                  <FadeInLeft delay={0.3}>
-                    <div className="flex-shrink-0">
-                      <div className="w-72 sm:w-80 md:w-96 h-full rounded-xl bg-gray-100 border border-gray-200 overflow-hidden">
-                        <img
-                          src="/About Us/CEO message.png"
-                          alt={t("ceoMessage.name")}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                    </div>
-                  </FadeInLeft>
-                  {/* Text content */}
-                  <FadeInRight delay={0.4}>
-                    <div className="space-y-4 text-[15px] sm:text-base text-[#1a1a2e] leading-relaxed text-justify">
-                      <p>{t("ceoMessage.p1")}</p>
-                      <p>{t("ceoMessage.p2")}</p>
-                      <p>{t("ceoMessage.p3")}</p>
-                      <p>{t("ceoMessage.p4")}</p>
-                      <p>{t("ceoMessage.p5")}</p>
-                    </div>
-                  </FadeInRight>
-                </div>
-                <FadeInUp delay={0.5}>
-                  <div className="mt-6 pt-6 border-t border-gray-100 text-right">
-                    <p className="text-lg font-bold text-[#243342]">
-                      {t("ceoMessage.name")}
-                    </p>
-                    <p className="text-sm font-semibold text-[#455A6F]">
-                      {t("ceoMessage.position")}
-                    </p>
-                  </div>
-                </FadeInUp>
-              </div>
-            </FadeInUp>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+    <PageMain>
+      <PageBanner title={t("title")}>
+        <div className="relative aspect-4/5 overflow-clip rounded-card shadow-float">
+          <Photo
+            src={ceo}
+            alt={t("name")}
+            fill
+            loading="eager"
+            fetchPriority="high"
+            sizes="(min-width: 64rem) 25vw, 13rem"
+            className="object-cover object-[50%_60%]"
+          />
+        </div>
+      </PageBanner>
+      <section className="shell grid gap-10 pt-28 lg:grid-cols-[4fr_8fr] lg:gap-20 lg:pt-44">
+        <Reveal first className="order-2 lg:sticky lg:top-32 lg:order-none lg:self-start">
+          <p className="enter text-heading text-ink">{t("name")}</p>
+          <p
+            className="enter mt-2 max-w-xs text-lg leading-snug"
+            style={{ "--i": 1 } as CSSProperties}
+          >
+            {t("position")}
+          </p>
+        </Reveal>
+        <div>
+          <Reveal first>
+            <p className="enter text-lead text-ink">{t("p1")}</p>
+          </Reveal>
+          <Reveal className="mt-10 max-w-3xl space-y-6 text-lg leading-[1.75]">
+            {(["p2", "p3", "p4", "p5"] as const).map((key, i) => (
+              <p key={key} className="enter" style={{ "--i": i } as CSSProperties}>
+                {t(key)}
+              </p>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+      <CTABanner />
+    </PageMain>
   );
 }

@@ -84,7 +84,6 @@
     },
     "servicesTitle": "Services",
     "serviceLinks": {
-      "pharmacyNetwork": "Pharmacy Network",
       "supply": "Pharmaceutical Supply",
       "import": "Medicine Import"
     },
@@ -151,7 +150,6 @@
     "mapTitle": "Ankhnii Nakhia LLC Location"
   },
   "about": {
-    "aboutUs": "About Us",
     "imagePlaceholder": "Image coming soon",
     "badge": "About Us",
     "heroTitle": "Mongolia's trusted",
@@ -335,7 +333,6 @@
     "heroTitle": "Team and",
     "heroHighlight": "teamwork",
     "heroDescription": "We create a positive work environment, professional growth, and sustainable development for every employee together.",
-    "openPositionsButton": "Open Positions",
     "policy": {
       "badge": "Policy",
       "title": "HR Policy",
@@ -418,5 +415,21 @@
   "languageSwitcher": {
     "mn": "Монгол",
     "en": "English"
+  },
+  "controls": {
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "pause": "Pause",
+    "play": "Play",
+    "submenu": "submenu"
+  },
+  "photos": {
+    "building": "The Ankhnii Nakhia building",
+    "counter": "A pharmacist advising a customer",
+    "stockroom": "A pharmacist checking stock on the shelves",
+    "healthDay": "A health open day for the local community"
   }
 }

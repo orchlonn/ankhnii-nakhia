@@ -1,20 +1,17 @@
-import Header from "@/components/Header";
-import PageBanner from "@/components/PageBanner";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import { getTranslations } from "next-intl/server";
+import PageBanner from "@/components/PageBanner";
+import PageMain from "@/components/PageMain";
+import { chat } from "@/objects";
 
-export default async function ContactPage() {
+export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale);
   const t = await getTranslations("contact");
 
   return (
-    <>
-      <Header />
-      <main>
-        <PageBanner title={t("title")} />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+    <PageMain>
+      <PageBanner title={t("title")} subtitle={t("subtitle")} object={chat} />
+      <Contact />
+    </PageMain>
   );
 }

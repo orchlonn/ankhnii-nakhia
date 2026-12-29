@@ -1,259 +1,1005 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #1a1a2e;
-  --primary: #00AC94;
-  --primary-dark: #009882;
-  --primary-light: #e6f7f4;
-  --secondary: #1a1a2e;
-  --secondary-dark: #12121f;
-  --text-body: #5a5a72;
-  --card-bg: #ffffff;
-  --section-bg: #f8f9fc;
-  --navy: #1a1a2e;
-  --navy-light: #2d2d4a;
+/*
+ * The company's name means "first sprout". The home page shows one growing out
+ * of a medicine capsule, and the rest of the site is made of the same things:
+ * its teal, its round ends, and small 3D objects that hang in the air.
+ */
+@theme {
+  --color-ink: #06332c;
+  --color-body: #3f615b;
+  --color-deep: #00705f;
+  --color-deeper: #005c4e;
+  --color-night: #043b33;
+  --color-foam: #e4fffa;
+  --color-haze: #bfe6de;
+  --color-mint: #cdf3ea;
+  --color-mist: #f0faf7;
+  --color-line: #d3e9e4;
+  --color-lime: #a9dd52;
+  --color-amber: #ffb63a;
+
+  /* The dark panels, and the light in their corner. */
+  --color-night-glow: #0a7a69;
+
+  /* The teal panels, from their dark corner to the light behind the object. */
+  --color-sea-dark: #006a5a;
+  --color-sea: #00806f;
+  --color-sea-light: #00a890;
+  --color-glow: #2ccdb6;
+  --color-glow-light: #6df0db;
+
+  /* The coloured cards, from top to bottom. */
+  --color-mint-top: #d5f7ef;
+  --color-mint-end: #a9ecdc;
+  --color-lime-top: #eef9dc;
+  --color-lime-end: #d3f09c;
+  --color-amber-top: #fff3da;
+  --color-amber-end: #ffdc98;
+
+  /* Form fields: their outline, and the example text inside. */
+  --color-field: #6f948c;
+  --color-hint: #5c7a74;
+
+  /* The logo keeps its own two greens. */
+  --color-brand: #0a7937;
+  --color-sprout: #2be477;
+
+  --text-hero: clamp(3rem, 7.7vw, 8.25rem);
+  --text-hero--line-height: 0.99;
+  --text-hero--letter-spacing: -0.05em;
+  --text-hero--font-weight: 600;
+  --text-banner: clamp(2.625rem, 5.6vw, 5.75rem);
+  --text-banner--line-height: 1.02;
+  --text-banner--letter-spacing: -0.045em;
+  --text-banner--font-weight: 600;
+  --text-title: clamp(2.125rem, 4.5vw, 4.25rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.04em;
+  --text-title--font-weight: 600;
+  --text-heading: clamp(1.5rem, 2.1vw, 1.875rem);
+  --text-heading--line-height: 1.14;
+  --text-heading--letter-spacing: -0.03em;
+  --text-heading--font-weight: 600;
+  --text-lead: clamp(1.3125rem, 2.1vw, 1.875rem);
+  --text-lead--line-height: 1.4;
+  --text-lead--letter-spacing: -0.02em;
+  --text-lead--font-weight: 500;
+
+  --radius-panel: clamp(2rem, 1.65rem + 1.25vw, 2.75rem);
+  --radius-card: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+
+  --shadow-float: 0 0.5rem 2rem rgb(4 59 51 / 0.13);
+
+  /* Starts fast and settles for a long time. Everything that travels uses it. */
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Goes a little too far and comes back. For the 3D objects. */
+  --ease-spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141,
+    0.281 6.7%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017,
+    1.077,
+    1.121,
+    1.149 24.3%,
+    1.159,
+    1.163,
+    1.161,
+    1.154 29.9%,
+    1.129 32.8%,
+    1.051 39.6%,
+    1.017 43.1%,
+    0.991,
+    0.977 51%,
+    0.974 53.8%,
+    0.975 57.1%,
+    0.997 69.8%,
+    1.003 76.9%,
+    1.004 83.8%,
+    1
+  );
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-primary-dark: var(--primary-dark);
-  --color-primary-light: var(--primary-light);
-  --color-secondary: var(--secondary);
-  --color-secondary-dark: var(--secondary-dark);
-  --color-text-body: var(--text-body);
-  --color-navy: var(--navy);
-  --color-navy-light: var(--navy-light);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-playfair: var(--font-playfair);
-  --font-roboto: var(--font-roboto);
+  --font-sans: var(--ff-sans), system-ui, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-roboto), Arial, Helvetica, sans-serif;
-  font-weight: 500;
+:root {
+  /* From the edge of the screen to the text. Very wide screens get wider ones. */
+  --edge: max(clamp(1.25rem, 5vw, 4.75rem), 50vw - 50.25rem);
+  /* The white frame around the teal and dark panels. */
+  --frame: 0.75rem;
 }
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  /* The only page background there is. On a page itself it would hide the panel in a page change. */
+  html {
+    background: white;
+    color: var(--color-body);
+    font-size: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-deep);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-amber);
+  }
 }
 
-/* Custom animations */
-@keyframes fade-in-up {
+/* The side margins of every section. */
+@utility shell {
+  padding-inline: var(--edge);
+}
+
+/* The same margins for text on a panel, which starts one frame further in. */
+@utility panel-shell {
+  padding-inline: max(1.25rem, var(--edge) - var(--frame));
+}
+
+@layer components {
+  /*
+   * The teal panel at the top of every page, lit from behind the object on it.
+   * The light ends where the words begin, or white text would be lost in it.
+   */
+  .screen {
+    background:
+      radial-gradient(
+        var(--glow-size, 105% min(68vw, 24rem)) at var(--glow-at, 62% calc(100% - min(62vw, 22rem))),
+        var(--color-glow-light) 0%,
+        var(--color-glow) 38%,
+        transparent 80%
+      ),
+      linear-gradient(
+        165deg,
+        var(--color-sea-dark) 0%,
+        var(--color-sea) 58%,
+        var(--color-sea-light) 100%
+      );
+
+    @media (min-width: 64rem) {
+      background:
+        radial-gradient(
+          var(--glow-size, 30% 62%) at var(--glow-at, 75% 50%),
+          var(--color-glow-light) 0%,
+          var(--color-glow) 36%,
+          transparent 82%
+        ),
+        linear-gradient(
+          112deg,
+          var(--color-sea-dark) 0%,
+          var(--color-sea) 56%,
+          var(--color-sea-light) 100%
+        );
+    }
+  }
+
+  /* On a wide, low panel the light is behind the object at its right. */
+  .banner {
+    --glow-size: 80% 10.25rem;
+    --glow-at: 64% calc(100% - 8rem);
+
+    @media (min-width: 64rem) {
+      --glow-size: 31% 92%;
+      --glow-at: calc(100% - var(--edge) - clamp(12.5rem, 18vw, 18.5rem) + 0.5vw) 52%;
+    }
+  }
+
+  .night {
+    background: radial-gradient(60% 90% at 85% 0%, var(--color-night-glow), transparent)
+      var(--color-night);
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    border-radius: 999px;
+    padding: 0.75rem 1.9rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition:
+      background-color 200ms ease-out,
+      scale 500ms var(--ease-spring);
+
+    &:active {
+      scale: 0.96;
+    }
+  }
+
+  .btn-white {
+    background: white;
+    color: var(--color-deep);
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--color-foam);
+      }
+    }
+  }
+
+  .btn-line {
+    color: white;
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.6);
+
+    @media (hover: hover) {
+      &:hover {
+        background: rgb(255 255 255 / 0.12);
+      }
+    }
+  }
+
+  .btn-deep {
+    background: var(--color-deep);
+    color: white;
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--color-deeper);
+      }
+    }
+  }
+
+  /* A picture that fades out towards its upper edge, on small screens only. */
+  @media (max-width: 63.99rem) {
+    .fade-up {
+      mask-image: linear-gradient(transparent, black 40%);
+    }
+  }
+
+  /* The round arrow that says a thing can be opened. */
+  .go {
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    color: white;
+    transition: translate 500ms var(--ease-spring);
+  }
+
+  @media (hover: hover) {
+    :is(.goes, .card):hover .go {
+      translate: 0.35rem 0;
+    }
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3.5rem;
+    border: 1.5px solid var(--color-field);
+    border-radius: 1.25rem;
+    background: white;
+    padding: 0.875rem 1.25rem;
+    color: var(--color-ink);
+    transition: border-color 150ms ease-out;
+
+    &::placeholder {
+      color: var(--color-hint);
+    }
+
+    &:focus {
+      border-color: var(--color-deep);
+      outline: 2px solid var(--color-deep);
+      outline-offset: 0;
+    }
+  }
+
+  /*
+   * The bar at the top. Over the teal it is see-through with white text. Once
+   * the page has moved, Header sets data-scrolled and it turns into a white pill.
+   */
+  .bar {
+    --logo-mark: var(--color-lime);
+    --logo: white;
+    color: white;
+    transition: color 200ms ease-out;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: white;
+      box-shadow: var(--shadow-float);
+      content: "";
+      opacity: 0;
+      scale: 0.97 0.8;
+      transition:
+        opacity 200ms ease-out,
+        scale 450ms var(--ease-settle);
+    }
+
+    &[data-scrolled="true"]:not([data-menu="true"]) {
+      --logo-mark: var(--color-sprout);
+      --logo: var(--color-brand);
+      color: var(--color-ink);
+
+      &::before {
+        opacity: 1;
+        scale: 1;
+      }
+    }
+  }
+
+  /*
+   * What the bar's controls sit on: smoked glass over teal, pale mint over white.
+   * White text reads on the glass whatever floats behind it.
+   */
+  .bar-glass {
+    background: rgb(0 75 64 / 0.82);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+    transition:
+      background-color 200ms ease-out,
+      box-shadow 200ms ease-out;
+
+    .bar[data-scrolled="true"]:not([data-menu="true"]) & {
+      background: var(--color-mist);
+      box-shadow: inset 0 0 0 1px var(--color-line);
+    }
+  }
+
+  .bar-link {
+    transition: background-color 200ms ease-out;
+
+    &[aria-current="page"],
+    &[data-inside="true"],
+    &:has(> [aria-current="page"]) {
+      background: rgb(255 255 255 / 0.12);
+
+      .bar[data-scrolled="true"] & {
+        background: var(--color-mint);
+      }
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: rgb(255 255 255 / 0.12);
+
+        .bar[data-scrolled="true"] & {
+          background: var(--color-mint);
+        }
+      }
+    }
+  }
+
+  .logo path {
+    transition:
+      fill 200ms ease-out,
+      stroke 200ms ease-out;
+  }
+
+  /* Desktop submenu. */
+  .menu-panel {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.5rem) scale(0.97);
+    transform-origin: 50% 0;
+    transition:
+      opacity 140ms ease-out,
+      transform 140ms ease-out,
+      visibility 0s 140ms;
+
+    &[data-open="true"] {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 180ms ease-out,
+        transform 400ms var(--ease-settle),
+        visibility 0s;
+    }
+  }
+
+  /* The menu on small screens: a panel that drops in from above. */
+  .menu-sheet {
+    visibility: hidden;
+    transform: translateY(calc(-100% - 2rem));
+    transition:
+      transform 400ms cubic-bezier(0.6, 0, 0.2, 1),
+      visibility 0s 400ms;
+
+    & li {
+      opacity: 0;
+      transform: translateY(1.5rem);
+      transition:
+        opacity 200ms ease-out,
+        transform 200ms ease-out;
+    }
+
+    &[data-open="true"] {
+      visibility: visible;
+      transform: none;
+      transition:
+        transform 600ms var(--ease-settle),
+        visibility 0s;
+
+      & li {
+        opacity: 1;
+        transform: none;
+        transition:
+          opacity 400ms ease-out calc(120ms + var(--i, 0) * 35ms),
+          transform 700ms var(--ease-settle) calc(120ms + var(--i, 0) * 35ms);
+      }
+    }
+  }
+
+  /* A card with an object standing out of its top edge. */
+  .card,
+  .card-object {
+    transition:
+      translate 800ms var(--ease-spring),
+      rotate 800ms var(--ease-spring),
+      scale 500ms var(--ease-spring);
+  }
+
+  .card:has(a):active {
+    scale: 0.98;
+  }
+
+  @media (hover: hover) {
+    .card:has(a):hover .card-object {
+      translate: 0 -1.1rem;
+      rotate: -4deg;
+    }
+  }
+
+  /*
+   * Where a white panel is cut into a photo, the photo's two new corners are
+   * rounded like its others. The photo starts 4/7 along the panel (see
+   * NotchedPhoto) and ends 3.5rem above the panel's lower edge.
+   */
+  @media (min-width: 64rem) {
+    .notch-left,
+    .notch-right {
+      --corner: var(--radius-panel);
+
+      &::before,
+      &::after {
+        position: absolute;
+        width: var(--corner);
+        height: var(--corner);
+        content: "";
+      }
+
+      &::before {
+        bottom: 100%;
+      }
+
+      &::after {
+        bottom: 3.5rem;
+      }
+    }
+
+    .notch-left {
+      &::before,
+      &::after {
+        background: radial-gradient(
+          circle at 100% 0,
+          transparent calc(var(--corner) - 0.5px),
+          white var(--corner)
+        );
+      }
+
+      &::before {
+        left: calc(400% / 7);
+      }
+
+      &::after {
+        left: 100%;
+      }
+    }
+
+    .notch-right {
+      &::before,
+      &::after {
+        background: radial-gradient(
+          circle at 0 0,
+          transparent calc(var(--corner) - 0.5px),
+          white var(--corner)
+        );
+      }
+
+      &::before {
+        right: calc(400% / 7);
+      }
+
+      &::after {
+        right: 100%;
+      }
+    }
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    min-width: 200%;
+    animation: pass-by var(--duration, 60s) linear forwards var(--endless, running);
+
+    & > * {
+      min-width: 50%;
+    }
+  }
+
+  /*
+   * Photos that drift by, on top of a scroll area. PhotoStrip.tsx repeats them:
+   * --sets of them can be scrolled through, and one more follows the last.
+   */
+  .strip {
+    --gap: 0.75rem;
+    /* How many seconds the row takes to move by its own height. */
+    --pace: 7;
+
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (width >= 64rem) {
+      --gap: 1rem;
+    }
+  }
+
+  .strip-track {
+    animation: pass-by calc(var(--ratio) * var(--pace) * 1s) linear forwards var(--endless, running);
+  }
+
+  /*
+   * Everything that moves without end takes its play state from --endless, so
+   * it can be held from outside: by Awake.tsx while it is off screen, by a
+   * button, by pointing at it, and the photos also by touch and by the keyboard.
+   */
+  [data-asleep],
+  .marquee[data-paused="true"],
+  .strip:is([data-paused="true"], [data-held], :focus-visible) {
+    --endless: paused;
+  }
+
+  @media (hover: hover) {
+    :is(.marquee, .strip):hover {
+      --endless: paused;
+    }
+  }
+
+  /*
+   * Held photos roll to a stop, and get going as gently. The drift itself can
+   * only stop dead, so the window around it takes over at the same speed and
+   * slows down evenly. That takes it as far as 300ms of drift.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .strip-window {
+      transition: translate 600ms cubic-bezier(0.333, 0.667, 0.667, 1);
+    }
+
+    .strip:is([data-paused="true"], [data-held], :focus-visible) .strip-window {
+      translate: calc(var(--strip-height) / var(--pace) * -0.3);
+    }
+
+    @media (hover: hover) {
+      .strip:hover .strip-window {
+        translate: calc(var(--strip-height) / var(--pace) * -0.3);
+      }
+    }
+  }
+}
+
+/* By one set of a row that repeats itself. startAgain.ts takes it from there. */
+@keyframes pass-by {
+  to {
+    transform: translateX(calc(-100% / var(--sets, 2)));
+  }
+}
+
+/*
+ * Motion. Everything here moves with transform and opacity alone, so the
+ * browser can run it on the graphics card and scrolling never waits for it.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /*
+   * Scroll reveals. Reveal.tsx sets data-in on the wrapper once it is on screen
+   * and its pictures are ready; each .enter inside then travels home. --from is
+   * where it starts, --i its place in the queue.
+   */
+  .enter {
+    --turn: calc(var(--wait, 0ms) + var(--i, 0) * 90ms);
+
+    transition:
+      opacity 700ms ease-out var(--turn),
+      translate 1100ms var(--ease-settle) var(--turn);
+  }
+
+  [data-reveal]:not([data-in]) .enter,
+  .enter[data-reveal]:not([data-in]) {
+    opacity: 0;
+    translate: var(--from, 0 3rem);
+  }
+
+  /* Words on the first screen follow the title in, and wait for nothing else. */
+  [data-reveal="first"] {
+    --wait: 180ms;
+  }
+
+  @starting-style {
+    [data-reveal="first"] .enter {
+      opacity: 0;
+      translate: var(--from, 0 3rem);
+    }
+  }
+
+  /* An object that jumps up into place. */
+  [data-reveal]:not([data-in]) .pop {
+    opacity: 0;
+    translate: 0 5rem;
+    scale: 0.7;
+  }
+
+  .pop {
+    transition:
+      translate 900ms var(--ease-spring) calc(var(--i, 0) * 90ms),
+      scale 900ms var(--ease-spring) calc(var(--i, 0) * 90ms),
+      opacity 250ms linear calc(var(--i, 0) * 90ms);
+  }
+
+  /* First screen of a page. Plain keyframes, so it does not wait for scripts. */
+  .line-mask {
+    overflow: clip;
+    padding-block: 0.16em;
+    margin-block: -0.16em;
+  }
+
+  .line-mask > * {
+    animation: rise-line 1000ms var(--ease-settle) calc(var(--i, 0) * 90ms) both;
+  }
+
+  .arrive {
+    animation: arrive 900ms var(--ease-settle) var(--delay, 0ms) both;
+  }
+
+  /*
+   * The capsule. It lands closed, its cap lifts off, and the sprout grows out
+   * of it. Then all of it keeps swaying a little.
+   */
+  [data-reveal]:not([data-in]) :is(.capsule, .land, .floater) {
+    opacity: 0;
+  }
+
+  [data-in] .capsule {
+    animation: land 950ms var(--ease-settle) both;
+  }
+
+  [data-in] .capsule-hover {
+    animation: bob 5.5s ease-in-out 2.9s infinite alternate var(--endless, running);
+  }
+
+  [data-in] .capsule-cap {
+    transform-origin: var(--rim);
+    animation:
+      uncap 2.7s var(--ease-spring) both,
+      bob-cap 4.6s ease-in-out 2.9s infinite alternate var(--endless, running);
+  }
+
+  [data-in] .capsule-sprout {
+    transform-origin: var(--root);
+    animation:
+      grow 3s var(--ease-spring) both,
+      sway 4.1s ease-in-out 3s infinite alternate var(--endless, running);
+  }
+
+  /* The object on the other pages' panels. */
+  [data-in] .land {
+    animation: land 1100ms var(--ease-settle) both;
+  }
+
+  .hover {
+    animation: bob 5.5s ease-in-out infinite alternate var(--endless, running);
+  }
+
+  /* The small tablets and beads around it. */
+  [data-in] .floater {
+    animation: fly 1500ms var(--ease-settle) var(--delay, 0ms) both;
+  }
+
+  .drift {
+    animation: drift var(--period, 7s) ease-in-out infinite alternate var(--endless, running);
+  }
+
+  /* Tied to the scroll position, where the browser can do that by itself. */
+  @supports (animation-timeline: view()) {
+    .parallax {
+      animation: away linear both;
+      animation-timeline: scroll();
+      animation-range: 0 100svh;
+    }
+
+    .pan {
+      scale: 1.16;
+      animation: pan linear both;
+      animation-timeline: view();
+    }
+
+    .turn {
+      animation: turn linear both;
+      animation-timeline: view();
+    }
+
+    .zoom {
+      animation: zoom linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes rise-line {
+  from {
+    transform: translateY(125%);
+  }
+}
+
+@keyframes arrive {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(1.5rem);
   }
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(14%) rotate(-13deg) scale(0.82);
+  }
+}
+
+@keyframes uncap {
+  0%,
+  32% {
+    transform: var(--closed);
+    animation-timing-function: ease-out;
+  }
+
+  36% {
+    transform: var(--closed) translateY(0.9%);
+  }
+
   to {
+    transform: none;
+  }
+}
+
+@keyframes grow {
+  0%,
+  33% {
+    transform: scale(0.4, 0.5);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes bob {
+  from {
+    translate: 0 -0.55rem;
+    rotate: -0.7deg;
+  }
+
+  to {
+    translate: 0 0.55rem;
+    rotate: 0.7deg;
+  }
+}
+
+@keyframes bob-cap {
+  from {
+    translate: 0 -0.5rem;
+    rotate: -1.6deg;
+  }
+
+  to {
+    translate: 0.25rem 0.35rem;
+    rotate: 1.4deg;
+  }
+}
+
+@keyframes sway {
+  from {
+    rotate: -1.1deg;
+  }
+
+  to {
+    rotate: 1.3deg;
+  }
+}
+
+@keyframes fly {
+  from {
+    opacity: 0;
+    transform: translate(var(--from)) scale(0.2) rotate(-60deg);
+  }
+
+  30% {
     opacity: 1;
-    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  from {
+    translate: 0 -0.9rem;
+    rotate: -5deg;
+  }
+
+  to {
+    translate: 0.3rem 0.9rem;
+    rotate: 6deg;
+  }
+}
+
+@keyframes away {
+  to {
+    transform: translateY(var(--depth));
+  }
+}
+
+@keyframes pan {
+  from {
+    transform: translateY(-6%);
+  }
+
+  to {
+    transform: translateY(6%);
+  }
+}
+
+@keyframes turn {
+  from {
+    rotate: -38deg;
+  }
+
+  to {
+    rotate: 26deg;
+  }
+}
+
+@keyframes zoom {
+  from {
+    transform: scale(1.14);
+  }
+}
+
+/*
+ * Moving between pages. The old page dissolves into the new one, the header
+ * stays put, the teal panel changes size, and its object turns into the next
+ * page's. A service's object travels there from its card.
+ */
+::view-transition {
+  background: white;
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-old(.page) {
+  animation: 220ms ease-in-out both fade-out;
+}
+
+::view-transition-new(.page) {
+  animation: 320ms ease-out 40ms both fade-in;
+}
+
+::view-transition-group(.screen),
+::view-transition-group(.object) {
+  animation-duration: 600ms;
+  animation-timing-function: var(--ease-settle);
+}
+
+/* On the group, not on the pair of pictures in it: WebKit only rounds the corners there. */
+::view-transition-group(.screen) {
+  overflow: clip;
+  border-radius: var(--radius-panel);
+}
+
+::view-transition-old(.screen),
+::view-transition-new(.screen) {
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+  animation: none;
+}
+
+/* The new panel is whole from the start. The old one, with its words, fades off it. */
+::view-transition-old(.screen) {
+  z-index: 1;
+  animation: 160ms ease-out both fade-out;
+}
+
+::view-transition-group(.object) {
+  z-index: 1;
+}
+
+::view-transition-old(.object) {
+  animation-duration: 180ms;
+}
+
+::view-transition-new(.object) {
+  animation-duration: 300ms;
+}
+
+::view-transition-group(site-header) {
+  z-index: 2;
+  animation: none;
+}
+
+/* Mostly the same bar twice. From further down a page the white pill fades into the glass one. */
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+  animation-duration: 200ms;
+  animation-fill-mode: both;
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
   }
 }
 
 @keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slide-in-left {
   from {
     opacity: 0;
-    transform: translateX(-40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
   }
 }
 
-@keyframes slide-in-right {
-  from {
-    opacity: 0;
-    transform: translateX(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes count-up {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.8s ease-out forwards;
-}
-
-.animate-fade-in {
-  animation: fade-in 0.6s ease-out forwards;
-}
-
-.animate-slide-in-left {
-  animation: slide-in-left 0.8s ease-out forwards;
-}
-
-.animate-slide-in-right {
-  animation: slide-in-right 0.8s ease-out forwards;
-}
-
-.animation-delay-200 {
-  animation-delay: 0.2s;
-  opacity: 0;
-}
-
-.animation-delay-400 {
-  animation-delay: 0.4s;
-  opacity: 0;
-}
-
-.animation-delay-600 {
-  animation-delay: 0.6s;
-  opacity: 0;
-}
-
-/* Card hover effect */
-.card-hover {
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
-}
-
-.card-hover:hover {
-  box-shadow: 0px 8px 32px rgba(0, 0, 0, 0.08);
-  transform: translateY(-2px);
-}
-
-/* Partner logos scroll */
-@keyframes scroll-left {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-scroll-left {
-  animation: scroll-left 60s linear infinite;
-}
-
-/* Floating bubbles */
-@keyframes bubbleFloat {
-  0% {
-    transform: translateY(100%) scale(1);
-    opacity: 0;
-  }
-  10% {
-    opacity: var(--tw-bg-opacity, 0.1);
-  }
-  90% {
-    opacity: var(--tw-bg-opacity, 0.1);
-  }
-  100% {
-    transform: translateY(-200%) scale(0.6);
-    opacity: 0;
-  }
-}
-
-/* Decorative blur circles */
-.blur-circle {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  pointer-events: none;
-}
-
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, var(--primary) 0%, #00d4aa 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Page transition */
-.page-hidden {
-  opacity: 0;
-}
-
-.page-revealed {
-  opacity: 1;
-  transition: opacity 0.5s ease-out;
-}
-
-/* Hero reveal animations */
-.hero-reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-}
-
-.hero-reveal.revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.hero-word {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
-}
-
-.hero-word.revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Scroll reveal */
-.scroll-reveal {
-  transition-property: opacity, transform;
-  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.scroll-reveal.fade-up {
-  opacity: 0;
-  transform: translateY(40px);
-}
-
-.scroll-reveal.fade-in {
-  opacity: 0;
-}
-
-.scroll-reveal.fade-left {
-  opacity: 0;
-  transform: translateX(-40px);
-}
-
-.scroll-reveal.fade-right {
-  opacity: 0;
-  transform: translateX(40px);
-}
-
-.scroll-reveal.scale-up {
-  opacity: 0;
-  transform: scale(0.95) translateY(20px);
-}
-
-.scroll-reveal.scroll-revealed {
-  opacity: 1;
-  transform: translateY(0) translateX(0) scale(1);
-}
-
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .page-hidden,
-  .page-revealed,
-  .hero-reveal,
-  .hero-reveal.revealed,
-  .hero-word,
-  .hero-word.revealed,
-  .scroll-reveal,
-  .scroll-reveal.scroll-revealed {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+  /* The moving row becomes a still list. */
+  .marquee-track {
+    width: auto;
+    min-width: 0;
+
+    & > * {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+
+  .marquee-copy {
+    display: none;
+  }
+
+  *,
+  ::before,
+  ::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation: none !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
+
+@media print {
+  :is(.enter, .pop, .capsule, .land, .floater) {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
   }
 }

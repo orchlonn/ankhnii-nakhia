@@ -1,51 +1,22 @@
-import Image from "next/image";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import PageBanner from "@/components/PageBanner";
-import { FadeInUp } from "@/components/motion";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import ServiceDetail from "@/components/ServiceDetail";
+import { hospitalPhotos } from "@/photos";
 
-export default async function ChildrenHospitalPage() {
-  const t = await getTranslations("services");
+export default async function ChildrenHospitalPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale((await params).locale);
+  const t = await getTranslations("services.childrenHospitalPage");
 
   return (
-    <>
-      <Header />
-      <main>
-        <PageBanner title={t("childrenHospital.title")} />
-        <section className="bg-[#fbf9fa]">
-          <div className="max-w-[1088px] mx-auto px-4 sm:px-6 py-14 sm:py-20">
-            <FadeInUp>
-              <h2 className="text-xl sm:text-2xl md:text-[28px] font-semibold text-[#1a1a2e] mb-14 text-center font-roboto">
-                {t("childrenHospitalPage.heading")}
-              </h2>
-            </FadeInUp>
-            <FadeInUp delay={0.2}>
-              <div className="space-y-5 text-base sm:text-lg text-[#455A6F] leading-relaxed text-justify">
-                <p>{t("childrenHospitalPage.p1")}</p>
-                <p>{t("childrenHospitalPage.p2")}</p>
-                <p>{t("childrenHospitalPage.p3")}</p>
-              </div>
-            </FadeInUp>
-
-            {/* Auto-scrolling Images */}
-            <FadeInUp delay={0.4}>
-              <div className="mt-14 overflow-hidden">
-                <div className="flex gap-5 animate-scroll-left" style={{ width: "max-content" }}>
-                  {[1, 2, 3, 1, 2, 3].map((num, i) => (
-                    <div key={i} className="flex-shrink-0 w-[350px] sm:w-[400px]">
-                      <div className="aspect-[4/3] rounded-2xl bg-gray-100 border border-gray-200 overflow-hidden relative group">
-                        <Image src={`/Our services/hospital/Children's hospital-${num}.jpg`} alt={`Children Hospital ${num}`} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </FadeInUp>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+    <ServiceDetail
+      service="childrenHospital"
+      heading={t("heading")}
+      text={[t("p1"), t("p2"), t("p3")]}
+      photos={hospitalPhotos}
+      photoHeight="13rem"
+    />
   );
 }

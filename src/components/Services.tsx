@@ -1,69 +1,59 @@
-import { Truck, Building2, Stethoscope, ArrowRight } from "lucide-react";
+/// <reference types="react/canary" />
+import { ViewTransition } from "react";
+import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { bannerSizes } from "./PageBanner";
+import { services, type ServiceKey } from "./services-data";
+import Object3d from "./ui/Object3d";
+import ObjectCard from "./ui/ObjectCard";
+import Reveal from "./ui/Reveal";
 
-export default async function Services() {
+/** The services, a card each. A card's object travels along to its page. */
+export default async function Services({
+  except,
+  heading: Heading = "h3",
+}: {
+  except?: ServiceKey;
+  heading?: "h2" | "h3";
+}) {
   const t = await getTranslations("services");
-
-  const services = [
-    {
-      id: "distribution",
-      icon: Truck,
-      title: t("distributionCenter.title"),
-      desc: t("distributionCenter.desc"),
-    },
-    {
-      id: "pharmacy",
-      icon: Building2,
-      title: t("pharmacy.title"),
-      desc: t("pharmacy.desc"),
-    },
-    {
-      id: "children-hospital",
-      icon: Stethoscope,
-      title: t("childrenHospital.title"),
-      desc: t("childrenHospital.desc"),
-    },
-  ];
+  const shown = services.filter((service) => service.key !== except);
 
   return (
-    <section id="services" className="py-16 sm:py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="mb-12 sm:mb-16">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#1a1a2e] mb-4">
-            {t("title")}
-          </h2>
-          <p className="text-[#5a5a72] text-base sm:text-lg max-w-2xl">
-            {t("subtitle")}
-          </p>
-        </div>
-
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {services.map((service) => (
-            <div
-              id={service.id}
-              key={service.title}
-              className="scroll-mt-[72px] group bg-[#f8f9fc] hover:bg-white rounded-2xl p-7 sm:p-8 border border-transparent hover:border-gray-100 hover:shadow-lg hover:shadow-black/[0.04] transition-all duration-300 cursor-pointer"
+    <Reveal
+      className={`grid gap-x-5 gap-y-30 pt-26 md:grid-cols-2 ${
+        shown.length > 2 ? "lg:grid-cols-3" : ""
+      }`}
+    >
+      {shown.map(({ key, href, object, tone }, i) => (
+        <ObjectCard
+          key={key}
+          tone={tone}
+          place={i}
+          object={
+            <ViewTransition name={`object-${key}`} share="object" default="none">
+              <Object3d src={object} sizes={bannerSizes} className="h-auto w-full" />
+            </ViewTransition>
+          }
+        >
+          <Heading className="mt-auto text-[1.75rem] font-semibold leading-tight tracking-[-0.035em] text-ink">
+            {/* The title is the link, stretched over the whole card. */}
+            <Link
+              href={href}
+              className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-offset-3 focus-visible:after:outline-deep"
             >
-              <div className="flex items-start justify-between gap-4 mb-5">
-                <div className="w-12 h-12 rounded-2xl bg-[#00AC94]/10 group-hover:bg-[#00AC94] flex items-center justify-center transition-colors duration-300">
-                  <service.icon className="w-6 h-6 text-[#00AC94] group-hover:text-white transition-colors duration-300" />
-                </div>
-                <div className="w-9 h-9 rounded-full border border-gray-200 group-hover:border-[#00AC94] group-hover:bg-[#00AC94]/10 flex items-center justify-center transition-all duration-300 opacity-0 group-hover:opacity-100">
-                  <ArrowRight className="w-4 h-4 text-[#00AC94]" />
-                </div>
-              </div>
-              <h3 className="text-lg font-semibold text-[#1a1a2e] mb-2">
-                {service.title}
-              </h3>
-              <p className="text-sm text-[#5a5a72] leading-relaxed">
-                {service.desc}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+              {t(`${key}.title`)}
+            </Link>
+          </Heading>
+          <p className="mt-3 grow">{t(`${key}.desc`)}</p>
+          <span aria-hidden className="mt-6">
+            <span className="go size-13 bg-ink">
+              <ArrowRight className="size-5.5" strokeWidth={2.25} />
+            </span>
+          </span>
+        </ObjectCard>
+      ))}
+    </Reveal>
   );
 }

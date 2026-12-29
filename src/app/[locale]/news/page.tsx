@@ -1,34 +1,30 @@
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import type { CSSProperties } from "react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import CTABanner from "@/components/CTABanner";
 import PageBanner from "@/components/PageBanner";
-import { Newspaper } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import PageMain from "@/components/PageMain";
+import Reveal from "@/components/ui/Reveal";
+import { megaphone } from "@/objects";
 
-export default async function NewsPage() {
+export default async function NewsPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale);
   const t = await getTranslations("news");
 
   return (
-    <>
-      <Header />
-      <main>
-        <PageBanner title={t("badge")} />
-        <section className="bg-[#fbf9fa]">
-          <div className="max-w-[1088px] mx-auto px-4 sm:px-6 py-20 sm:py-28">
-            <div className="flex flex-col items-center justify-center py-16 text-center">
-              <div className="w-16 h-16 rounded-2xl bg-[#00AC94]/10 flex items-center justify-center mb-5">
-                <Newspaper className="w-8 h-8 text-[#00AC94]" />
-              </div>
-              <h3 className="text-lg font-semibold text-[#243342] mb-2">
-                {t("comingSoon")}
-              </h3>
-              <p className="text-sm text-[#455A6F]">
-                {t("comingSoonDesc")}
-              </p>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+    <PageMain>
+      <PageBanner title={t("badge")} subtitle={t("heroDescription")} object={megaphone} />
+      <Reveal first className="shell pt-28 lg:pt-44">
+        <div className="enter rounded-panel bg-linear-to-b from-mint-top to-mint-end px-7 py-14 lg:px-16 lg:py-24">
+          <h2 className="text-title text-ink">{t("comingSoon")}</h2>
+          <p
+            className="enter mt-4 max-w-xl text-lg leading-relaxed"
+            style={{ "--i": 1 } as CSSProperties}
+          >
+            {t("comingSoonDesc")}
+          </p>
+        </div>
+      </Reveal>
+      <CTABanner />
+    </PageMain>
   );
 }

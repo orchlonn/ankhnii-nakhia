@@ -1,20 +1,17 @@
-import Header from "@/components/Header";
-import PageBanner from "@/components/PageBanner";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import About from "@/components/About";
-import Footer from "@/components/Footer";
-import { getTranslations } from "next-intl/server";
+import PageBanner from "@/components/PageBanner";
+import PageMain from "@/components/PageMain";
+import { sprout } from "@/objects";
 
-export default async function AboutPage() {
-  const t = await getTranslations("header");
+export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale);
+  const t = await getTranslations("header.nav");
 
   return (
-    <>
-      <Header />
-      <main>
-        <PageBanner title={t("nav.about")} />
-        <About />
-      </main>
-      <Footer />
-    </>
+    <PageMain>
+      <PageBanner title={t("about")} object={sprout} />
+      <About />
+    </PageMain>
   );
 }

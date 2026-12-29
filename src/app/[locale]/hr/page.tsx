@@ -1,20 +1,21 @@
-import Header from "@/components/Header";
-import PageBanner from "@/components/PageBanner";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import HR from "@/components/HR";
-import Footer from "@/components/Footer";
-import { getTranslations } from "next-intl/server";
+import PageBanner from "@/components/PageBanner";
+import PageMain from "@/components/PageMain";
+import { badge } from "@/objects";
 
-export default async function HRPage() {
+export default async function HRPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale);
   const t = await getTranslations("hr");
 
   return (
-    <>
-      <Header />
-      <main>
-        <PageBanner title={t("badge")} />
-        <HR />
-      </main>
-      <Footer />
-    </>
+    <PageMain>
+      <PageBanner
+        title={`${t("heroTitle")} ${t("heroHighlight")}`}
+        subtitle={t("heroDescription")}
+        object={badge}
+      />
+      <HR />
+    </PageMain>
   );
 }
